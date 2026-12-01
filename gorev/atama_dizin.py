@@ -109,8 +109,10 @@ def yaz(kok=None):
     for kimlik, liste in raflar.items():
         ad, grup = RAF_AD.get(kimlik, ("Diğer kurumlar", M.G_DIG))
         veri = {"surum": 1, "id": kimlik, "ad": ad, "say": len(liste), "a": liste}
-        if kimlik in bakanlar:
-            veri["bakanlar"] = bakanlar[kimlik]
+        if kimlik in bakanlar:  # en yeni baslangic en ustte
+            b = dict(bakanlar[kimlik])
+            b["liste"] = sorted(b.get("liste", []), key=lambda x: x["bas"][6:] + x["bas"][3:5] + x["bas"][:2], reverse=True)
+            veri["bakanlar"] = b
         boyut = _yaz(os.path.join(kok, CIKTI, "r", kimlik + ".json"), veri)
         ozet.append({"id": kimlik, "ad": ad, "grup": grup, "say": len(liste), "son": liste[0]["t"], "boyut": boyut})
     sira = {g: i for i, g in enumerate(M.GRUPLAR)}
