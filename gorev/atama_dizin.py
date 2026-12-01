@@ -62,7 +62,7 @@ def uret(kok=None):
         b = re.search(r"(?is)<h2[^>]*>\s*Atamalar.*?</h2>(.*?)(?=<h2|\Z)", s)
         if not b:
             continue
-        sayi = re.search(r"Sayı[^0-9<]{0,12}(\d{5})", s)
+        sayi = re.search(r"(\d{3,6})\s+Sayılı", s)  # yayinla.arama_kaydi ile ayni kalip
         dogrulanamadi = 1 if (durum.get(t) or {}).get("kaynak") == "kisa" else 0
         satirlar = re.findall(r"(?is)<tr[^>]*>(.*?)</tr>", b.group(1))
         for tr in satirlar[1:]:
