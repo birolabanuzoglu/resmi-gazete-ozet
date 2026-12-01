@@ -1254,3 +1254,20 @@ html.dark .at-top{color:#FFD77A;background:#3A2F12}
 html.dark .at-warn{color:#FFB98A;background:#3D2417}
 /* İş 14 (madde 2): arşiv etiketi ve Hakkında'daki çubuk */
 .mv-cov2.lbl .r{justify-content:flex-start}
+/* İş 14 (madde 1): aynı kurumun art arda 3+ kararı tek açılır grup kartında */
+.kgrp{margin:0 0 10px}
+.kgrp>.kg-h{display:flex;flex-direction:column;align-items:stretch;gap:8px;margin:0;padding:13px 15px;cursor:pointer;
+  border-left:5px solid var(--k,var(--brand))}
+.kgrp[open]>.kg-h{margin:0 0 10px}
+.kg-tt{display:flex;align-items:baseline;justify-content:space-between;gap:10px;font-size:14.5px;line-height:1.35;color:var(--ink)}
+.kg-n{flex:none;padding:2px 10px;border-radius:99px;font-size:12px;font-weight:800;color:var(--k,var(--brand));background:var(--kt,var(--brand-t))}
+.kg-c{display:flex;flex-wrap:wrap;gap:5px}
+.kg-c i{font-style:normal;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:2px 9px;border-radius:9px;
+  font-size:11.5px;font-weight:700;color:var(--ink2);background:var(--bg)}
+.kg-more{display:inline-flex;align-items:center;gap:3px;align-self:flex-start;padding:4px 8px 4px 12px;border-radius:99px;
+  font-size:12.5px;font-weight:800;color:var(--ink2);background:#F3EFEA}
+.kg-more svg.i{font-size:17px}
+.kg-x,.kgrp[open] .kg-o{display:none}
+.kgrp[open] .kg-x{display:inline}
+.kgrp[open]>.kg-h .kg-more svg.i{transform:rotate(180deg)}
+html.dark .kg-more{background:#2A2E34}

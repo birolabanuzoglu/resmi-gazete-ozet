@@ -530,6 +530,32 @@ const noteBox = note => note
   ? `<button class="unote" type="button" data-note><span class="unote-h">📝 Notunuz</span><span class="unote-e">Düzenle</span><span class="unote-t">${esc(note)}</span></button>`
   : `<button class="unote add" type="button" data-note>📝 Not ekle</button>`;
 
+// İş 14 (madde 1): kurul ve yargı kararlarında aynı kurumun art arda 3+ kararı tek açılır grup kartında
+const KG_MIN = 3, KG_CHIPS = 6;
+const UNKNOWN_KURUM = /^(belirtilmem|bilinmiyor|yok\b|[-—–]+$)/;
+/** Kararın grup anahtarı: kurum satırı ("Belirtilmemiş" değilse), yoksa başlığın ilk rakama kadarki kısmı */
+function kgKey(item) {
+  const k = low((itemParts(item).kurum || "").trim());
+  if (k && !UNKNOWN_KURUM.test(k)) return k;
+  const head = low(item.title.split(/\d/)[0].trim());
+  return head.length >= 8 ? head : "";
+}
+/** Ayırt edici kısa etiketler: esas no ("E. 2025/254") ya da başlıkların ortak baş/son sözcükleri atılınca kalan kısım */
+function kgChips(titles) {
+  const esas = /(?:\bE\s*[.:]\s*|Esas\s*(?:No|Sayısı)?\s*[.:]?\s*)(\d{4}\/\d+)|(\d{4}\/\d+)\s*(?:E\.|Esas)/i;
+  const words = titles.map(t => t.split(/\s+/).filter(Boolean));
+  const shortest = Math.min(...words.map(w => w.length));
+  let pre = 0, suf = 0;
+  while (pre < shortest && words.every(w => w[pre] === words[0][pre])) pre++;
+  while (pre + suf < shortest && words.every(w => w[w.length - 1 - suf] === words[0][words[0].length - 1 - suf])) suf++;
+  return titles.map((t, i) => { const m = t.match(esas); return m ? "E. " + (m[1] || m[2]) : words[i].slice(pre, words[i].length - suf).join(" "); })
+    .map(x => x.replace(/^[\s,;.]+|[\s,;.]+$/g, "")).filter(Boolean).map(x => x.length > 30 ? x.slice(0, 29).trimEnd() + "…" : x);
+}
+/** Öğenin içinde bulunduğu bütün kapalı <details>'leri açar (grup kartı ve kartın kendi ayrıntıları) */
+function openDetails(el) {
+  for (let d = el && el.closest("details"); d; d = d.parentElement && d.parentElement.closest("details")) d.open = true;
+}
+
 function itemHtml(item, g, n, archive) {
   const p = itemParts(item);
   const pers = p.pers || p.aud.length > 0;
@@ -571,7 +597,24 @@ function maddeler(sec, groups, archive) {
   let n = 0;
   groups.forEach((g, i) => {
     s += `<div class="grp k-${g.kind}" id="g-${i}" data-fk="${filterKeyOf(g.label, g.kind)}"><h3><span class="chip">${ic(KIND_ICON[g.kind])}${esc(g.label)}</span><span class="n">${groupCount(g)}</span></h3>`;
-    for (const it of g.items) s += itemHtml(it, g, ++n, archive);
+    const groupable = g.kind === "yargi" || (g.kind === "karar" && !filterKeyOf(g.label, g.kind));
+    for (let a = 0; a < g.items.length;) {
+      const key = groupable ? kgKey(g.items[a]) : "";
+      let b = a + 1;
+      if (key) while (b < g.items.length && kgKey(g.items[b]) === key) b++;
+      if (key && b - a >= KG_MIN) {
+        const its = g.items.slice(a, b), kurum = (itemParts(its[0]).kurum || "").trim();
+        const name = kurum && !UNKNOWN_KURUM.test(low(kurum)) ? kurum : g.label;
+        const noun = its.every(it => low(it.title).includes("karar")) ? "Karar" : "Düzenleme";
+        const chips = kgChips(its.map(it => it.title));
+        s += `<details class="kgrp"><summary class="kg-h card"><span class="kg-tt"><b>${esc(name)}</b><span class="kg-n">${its.length} ${noun}</span></span>` +
+          (chips.length ? `<span class="kg-c">${chips.slice(0, KG_CHIPS).map(c => `<i>${esc(c)}</i>`).join("")}${chips.length > KG_CHIPS ? `<i>+${chips.length - KG_CHIPS}</i>` : ""}</span>` : "") +
+          `<span class="kg-more"><span class="kg-o">Kararları göster</span><span class="kg-x">Kararları gizle</span>${ic("expand")}</span></summary>`;
+        for (const it of its) s += itemHtml(it, g, ++n, archive);
+        s += `</details>`;
+        a = b;
+      } else { s += itemHtml(g.items[a], g, ++n, archive); a++; }
+    }
     if (g.extra.length) {
       const lists = g.extra.filter(el => ["ul", "ol"].includes(tag(el)));
       const others = g.extra.filter(el => !["ul", "ol"].includes(tag(el)));
@@ -746,7 +789,7 @@ async function showDay(k, q, madde) {
     });
     if (hits) $app.querySelector(".hero").insertAdjacentHTML("beforeend", `<a class="hero-cal" href="#" data-radar>🎯 <span>Takip ettiklerin ${hits} maddede geçiyor</span></a>`);
     const jump = $app.querySelector("[data-radar]");
-    if (jump) jump.addEventListener("click", e => { e.preventDefault(); const f = $app.querySelector(".item .m-radar"); if (f) f.closest(".item").scrollIntoView({ block: "center" }); });
+    if (jump) jump.addEventListener("click", e => { e.preventDefault(); const f = $app.querySelector(".item .m-radar"); if (f) { openDetails(f); f.closest(".item").scrollIntoView({ block: "center" }); } });
   }
   if (q) highlight(q);
   if (madde) {
@@ -754,6 +797,7 @@ async function showDay(k, q, madde) {
     const it = [...$app.querySelectorAll(".item")].find(el => el.dataset.title === madde);
     if (it) {
       if (it.style.display === "none") { const all = $app.querySelector('.site-flt button[data-f="all"]'); if (all) all.click(); }
+      openDetails(it);
       it.classList.add("flash");
       setTimeout(() => it.scrollIntoView({ block: "center" }), 80);
       setTimeout(() => it.classList.remove("flash"), 2800);
@@ -797,6 +841,13 @@ function setupFilters() {
     $app.querySelectorAll("#sec-mad .grp").forEach(g => {
       const its = [...g.querySelectorAll(".item")];
       g.style.display = its.length && its.every(i => i.style.display === "none") ? "none" : "";
+    });
+    // Karar grupları: eşleşen kararı olmayan grup gizlenir; süzgeç açıkken eşleşenler görünsün diye grup açılır
+    const anyF = st.pers || st.kinds.size || st.kurum || st.aud;
+    $app.querySelectorAll("#sec-mad .kgrp").forEach(k => {
+      const vis = [...k.querySelectorAll(".item")].some(i => i.style.display !== "none");
+      k.style.display = vis ? "" : "none";
+      if (anyF && vis) k.open = true;
     });
     $app.querySelectorAll("#sec-mad .grp-strip .gs").forEach(a => {
       const g = $app.querySelector(a.getAttribute("href"));
@@ -959,7 +1010,7 @@ function highlight(q) {
     frag.append(text.slice(last));
     node.replaceWith(frag);
   }
-  $app.querySelectorAll("mark.hit").forEach(m => { const det = m.closest("details"); if (det) det.open = true; });
+  $app.querySelectorAll("mark.hit").forEach(openDetails);
   const n = $app.querySelector(".hitbar .hn");
   if (n) n.textContent = count ? `${count} eşleşme` : "bu sayfada geçmiyor";
   const first = $app.querySelector("mark.hit");
@@ -2422,7 +2473,7 @@ function openFind() {
     findState.cur = (findState.cur + d + findState.hits.length) % findState.hits.length;
     findState.hits.forEach((m, i) => m.classList.toggle("cur", i === findState.cur));
     const m = findState.hits[findState.cur];
-    const det = m.closest("details"); if (det) det.open = true;
+    openDetails(m);
     m.scrollIntoView({ block: "center", behavior: "smooth" });
     cnt.textContent = `${findState.cur + 1}/${findState.hits.length}`;
   };
@@ -2504,6 +2555,7 @@ function jumpTo(id) {
   // Atlamadan önce Geçmiş listesinin bütün ayları gerçek boyuyla çizilir; tahmini boylar kalırsa hedef kayar
   const days = el.closest("#days");
   if (days && !days.classList.contains("full")) { days.classList.add("full"); void days.offsetHeight; }
+  openDetails(el);
   const jump = () => el.scrollIntoView({ behavior: "instant", block: "start" });
   jump();
   requestAnimationFrame(() => { jump(); setTimeout(jump, 150); });
