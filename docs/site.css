@@ -372,3 +372,14 @@ html.dark .rd-all a.on{color:#9BE0B3;background:#17301F;box-shadow:inset 0 0 0 1
 .share.img{top:58px}
 .brief-img{display:block;width:100%;height:auto;margin:6px 0 12px;border-radius:14px;box-shadow:0 2px 12px rgba(0,0,0,.14)}
 a.sbtn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+/* İş 14 (madde 7): hazır profil penceresi ve düğmeleri */
+.ready-row{display:flex;align-items:center;gap:12px;width:100%;margin:0 0 8px;padding:11px 13px;border:1px solid var(--line);
+  border-radius:14px;background:var(--bg);color:var(--ink);text-align:left;font:inherit;cursor:pointer}
+.ready-row:hover{border-color:var(--brand)}
+.ready-row .e{flex:none;font-size:24px}
+.ready-row .l{display:flex;flex-direction:column;gap:3px;min-width:0}
+.ready-row b{font-size:15px}
+.ready-row small{font-size:12.5px;line-height:1.4;color:var(--mut)}
+.rd-ready{display:inline-flex;align-items:center;gap:6px;margin:12px 0 2px;padding:7px 13px;border:0;border-radius:99px;
+  font:inherit;font-size:13px;font-weight:800;color:var(--brand);background:var(--brand-t);cursor:pointer}
+.ready-open{margin-top:10px}

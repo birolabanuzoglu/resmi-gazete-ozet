@@ -1224,6 +1224,7 @@ function filterBlock() {
     `<a href="#" data-flt="${key}" class="${on ? "on" : ""}" style="--fc:${color}"><span class="e">${emoji}</span><span class="l">${esc(label)}</span>${on ? `<span class="ok">✓</span>` : ""}</a>`;
   return `<div class="flt-grid">` + cell("", "🗂️", "Tümü", "#4A4440", !keys.length) +
     FILTERS.map(f => cell(f.key, f.emoji, f.chip, f.color, keys.includes(f.key))).join("") + `</div>` +
+    `<button type="button" class="tur-c ready-open" data-ready-open>🧩 Hazır profil şablonu uygula</button>` +
     `<p class="hint">Her sayfa açılışında hangi süzgeçler açık olsun; birden çok seçebilirsiniz, seçimler bu tarayıcıda saklanır. Gün sayfasındaki SÜZGEÇ satırından istediğiniz an değiştirebilirsiniz. Personel açıkken Geçmiş, arama ve Yürürlük Takvimi yalnızca kamu personeline ilişkin düzenlemeleri gösterir.</p>`;
 }
 /** Kayıtlarım bölümü: kaydedilen maddeler ve notlar, yedek indirme ve yükleme */
@@ -2134,7 +2135,8 @@ function radarRender(words, searches, agencies, job) {
     `<form class="rd-form" data-radd><label class="rd-in"><span>#</span><input name="k" type="text" maxlength="120" autocomplete="off" enterkeyhint="done" placeholder="kelime ya da meslek yaz"></label><button type="submit">＋ Ekle</button></form>`) +
     `<p class="rd-hint">Virgülle birden çok kelime yazabilirsin. Kelimenin başı yeter: "tarım" "tarımsal"ı da bulur; büyük-küçük harf ve ı/i farkı önemsizdir. En çok ${RADAR_MAX} kelime.</p>` +
     `<div class="rd-sl">Mesleğin ne? Dokun, sana uygun kelimeleri ve kurumları önereyim</div><div class="rd-jobs">` +
-    PROFESSIONS.map(p => `<a class="${p[0] === job ? "on" : ""}" href="#" data-job="${p[0] === job ? "" : p[0]}"><i>${p[1]}</i>${esc(p[2])}${p[0] === job ? " ✓" : ""}</a>`).join("") + `</div>`;
+    PROFESSIONS.map(p => `<a class="${p[0] === job ? "on" : ""}" href="#" data-job="${p[0] === job ? "" : p[0]}"><i>${p[1]}</i>${esc(p[2])}${p[0] === job ? " ✓" : ""}</a>`).join("") + `</div>` +
+    `<button type="button" class="rd-ready" data-ready-open>🧩 Hazır profil şablonu uygula</button>`;
   if (sug.length && words.length < RADAR_MAX) {
     s += `<div class="rd-sl">${prof ? esc(prof[2]) + " için öneriler" : "Öneriler"} · dokun, eklensin</div><div class="rd-sugs">` +
       sug.map(w => `<a href="#" data-wadd="${esc(w)}"><i>＋</i>${esc(w)}</a>`).join("");
@@ -2767,6 +2769,49 @@ function setTheme(t) {
   try { localStorage.setItem("tema", t); } catch (e) { /* gizli sekme */ }
   applyTheme();
 }
+// ------------------------------------------------------------------ hazır profil (İş 14, madde 7; uygulamadaki READY_PROFILES ile aynı)
+
+const READY = [
+  { key: "kamu", emoji: "🏢", name: "Kamu Personeli", f: ["pers", "ata", "yon", "cbk"],
+    w: ["Görevde yükselme", "Tayin", "Kadro", "Memur maaş", "Sözleşmeli personel"],
+    detail: "Süzgeç: Personel, Atama, Yönetmelik, CB Kararnamesi · Radar: Görevde yükselme, Tayin, Kadro, Memur maaş, Sözleşmeli personel" },
+  { key: "hukuk", emoji: "⚖️", name: "Hukuk ve Mali Müşavirlik", f: ["kanun", "yon", "teb", "cbkr", "aym", "yargi"],
+    w: ["Vergi", "KDV", "Harç", "İhale", "Anayasa Mahkemesi", "Usul ve esaslar"],
+    detail: "Süzgeç: Kanun, Yönetmelik, Tebliğ, CB Kararı, AYM ve Yargı kararı · Radar: Vergi, KDV, Harç, İhale, Anayasa Mahkemesi, Usul ve esaslar" },
+  { key: "genel", emoji: "📰", name: "Genel Okuyucu", f: [], w: [], detail: "Bütün maddeler; günün öne çıkanları odakta. Süzgeç ve radar eklenmez." },
+];
+/** İlk ziyaret mi: profil sorulmamış; süzgeç, radar, kurum, kayıtlı arama ve meslek kaydı da yok */
+const needsProfile = () => !pref("hazir_profil", "") && !prefKeys().length && !watchWords().length && !followed().length &&
+  !savedSearches().length && !pref("meslek", "");
+
+/** "Resmî Gazete'yi hangi amaçla takip ediyorsunuz?" penceresi; seçim var olan kayıtları silmez, süzgeç ve radar kelimesi ekler */
+function openReadyProfiles(firstRun) {
+  // İlk ziyarette pencere seçim yapılmadan kapatılsa da yeniden sorulmaz
+  if (firstRun) setPref("hazir_profil", "atla");
+  const m = openModal(`<div class="sheet-grip"></div><h3>Resmî Gazete'yi hangi amaçla takip ediyorsunuz?</h3>` +
+    `<p class="sheet-sub">Seçiminiz yalnızca bu tarayıcıda kalır. Süzgeçler ve Bildirim Radarı kelimeleri eklenir; var olan kayıtlarınız silinmez. Sonra sol menüdeki Süzgeçler'den ve Radar'dan değiştirebilirsiniz.</p>` +
+    READY.map(p => `<button type="button" class="ready-row" data-ready="${p.key}"><span class="e">${p.emoji}</span><span class="l"><b>${esc(p.name)}</b><small>${esc(p.detail)}</small></span></button>`).join("") +
+    `<button type="button" class="sbtn ghost" data-close>${firstRun ? "Atla, tümünü göster" : "Vazgeç"}</button>`, "ready");
+  m.querySelectorAll("[data-ready]").forEach(b => b.addEventListener("click", () => {
+    const p = READY.find(x => x.key === b.dataset.ready);
+    setPref("hazir_profil", p.key);
+    if (p.f.length) { const cur = prefKeys(); setPref("suzgec", FILTERS.map(f => f.key).filter(k => cur.includes(k) || p.f.includes(k)).join(",")); }
+    if (p.w.length) { const cur = watchWords(), known = new Set(cur.map(fold)); setWatch([...cur, ...p.w.filter(w => !known.has(fold(w)))].slice(0, RADAR_MAX)); }
+    closeModal();
+    toast(p.f.length || p.w.length ? `${p.name} profili uygulandı` : "Genel görünüm: bütün maddeler gösterilir");
+    route();
+  }));
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-ready-open]");
+  if (!b) return;
+  e.preventDefault();
+  closeDrawer();
+  openReadyProfiles(false);
+});
+
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change", applyTheme);
 applyTheme();
 route();
+// İlk ziyarette (hiç kayıt yoksa) hazır profil penceresi bir kez
+if (needsProfile()) setTimeout(() => { if (needsProfile() && !document.querySelector(".site-modal")) openReadyProfiles(true); }, 900);
