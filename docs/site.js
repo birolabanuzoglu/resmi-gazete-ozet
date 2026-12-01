@@ -1154,7 +1154,7 @@ const drSec = (key, icon, title, detail, body, n) =>
 
 function drawerBody() {
   const q = new URLSearchParams(location.search);
-  const page = ["mevzuat", "gecmis", "ara", "takvim", "bulten", "hakkinda", "radar"].find(k => q.has(k)) || "";
+  const page = ["mevzuat", "atamalar", "gecmis", "ara", "takvim", "bulten", "hakkinda", "radar"].find(k => q.has(k)) || "";
   const nSaved = Object.keys(saved()).length, keys = prefKeys();
   const radar = [...watchWords(), ...followed().map(x => agencyLabel(x[0], x[1])), ...savedSearches()];
   const filt = keys.length ? FILTERS.filter(f => keys.includes(f.key)).map(f => f.chip).join(", ") : "Özetler bütün maddelerle açılır";
@@ -1162,6 +1162,7 @@ function drawerBody() {
   const fName = (FONTS.find(x => x[0] === pref("yazi", "1")) || FONTS[1])[1].toLowerCase();
   return drRow("./", "doc", "Bugünün özeti", "En güncel günün özeti", !page, " data-nav") +
     drRow("?mevzuat", "book", "Mevzuat", "Kurumlara göre düzenlemeler", page === "mevzuat", " data-nav") +
+    drRow("?atamalar", "person", "Atamalar", "Kurumlara göre atamalar, eski bakanlar", page === "atamalar", " data-nav") +
     drRow("?gecmis", "history", "Geçmiş", "Arşivde ara, eski günleri aç", page === "gecmis" || page === "ara", " data-nav") +
     drRow("?takvim", "cal", "Yürürlük takvimi", "Yaklaşan yürürlük tarihleri", page === "takvim", " data-nav") +
     drRow("?bulten=7", "pie", "Haftalık &amp; Aylık Bülten", "Personel mevzuatı, öne çıkanlar, atamalar", page === "bulten", " data-nav") +
@@ -1762,6 +1763,186 @@ function mevList(id, shelf, entries, tur, q, yil) {
   setMeta(`Mevzuat: ${title} | Resmî Gazete Özeti`, feed ? "Resmî Gazete'de yayımlanan en yeni düzenlemeler, bütün kurumlardan." : `${shelf.ad} tarafından Resmî Gazete'de yayımlanan düzenlemeler: yönetmelik, tebliğ, karar ve kanun özetleri.`, mevUrl(id, "", "", 0));
 }
 
+// ------------------------------------------------------------------ Atamalar (uygulamadaki Atamalar ekranının web hâli; 2.8.5, İş 13)
+// Raflar, depodaki atamalar/ klasöründen okunur (gorev/atama_dizin.py her yayında üretir): raflar.json, yeni.json, r/<kimlik>.json.
+// Satır alanları: t tarih, n sayı, k kurum, g görev, y yeni, e eski, q eski görevlinin kaynağı, d kaynakla doğrulanamadı, r raf.
+
+const ATM_PAGE = 40;
+const ATM = { shelves: null, data: {}, all: null, allP: null, redraw: null };
+let atmClick = null;
+const atmUrl = (id, q, ust, unvan) => `?atamalar${id ? `=${id}` : ""}${ust ? "&ust=1" : ""}${unvan ? `&unvan=${unvan}` : ""}${q ? `&ara=${encodeURIComponent(q)}` : ""}`;
+const atmPos = e => `${e.k} · ${e.g}`;
+const atmDay = e => `?gun=${isoOf(e.t)}#sec-ata`;
+const DMY = /^\d{2}\.\d{2}\.\d{4}$/;
+const ATM_NOTE = `<p class="note">Atamalar, bu sitenin hazırladığı Resmî Gazete özetlerindeki atama tablolarından derlenir; resmî bir kayıt değildir ve kişi bazında sayfa içermez. Esas olan Resmî Gazete'deki metindir. <b>Kaynakla doğrulanamadı</b> etiketi, o günün adlarının indirilen resmî metinle karşılaştırılamadığını gösterir.</p>`;
+
+async function atmData(id) {
+  if (!ATM.data[id]) ATM.data[id] = JSON.parse(await getText(id === "yeni" ? "atamalar/yeni.json" : `atamalar/r/${id}.json`, true));
+  return ATM.data[id];
+}
+/** Bütün rafların atamaları (yalnızca raf listesindeki arama için; bir kez iner) */
+function atmAll() {
+  if (!ATM.allP) {
+    ATM.allP = Promise.all(ATM.shelves.raflar.map(r => atmData(r.id).then(d => (d.a || []).map(e => ({ ...e, r: r.id })))))
+      .then(parts => { ATM.all = parts.flat().sort((a, b) => b.t.localeCompare(a.t)); return ATM.all; })
+      .catch(e => { ATM.allP = null; throw e; });
+  }
+  return ATM.allP;
+}
+
+function atmGroups(list, today) {
+  let s = "", group = "";
+  for (const r of list) {
+    if (r.grup !== group) { if (group) s += `</div>`; group = r.grup; s += `<h2 class="free mv-grp">${esc(r.grup)}</h2><div class="mv-grid">`; }
+    s += `<a class="mv-tile" href="?atamalar=${r.id}" data-nav><span class="e">${mevEmoji(r.id, r.grup)}</span><span class="l">${esc(r.ad)}<small>${sayi(r.say)} atama${r.son ? ` · son ${shortDay(r.son)}` : ""}</small></span>` +
+      (r.son && daysBetween(r.son, today) <= 14 ? `<i class="mv-dot"></i>` : "") + `</a>`;
+  }
+  return s + (group ? `</div>` : "");
+}
+
+function atmMatches(entries, q, ust, unvan) {
+  const words = fold(q).split(/\s+/).filter(Boolean);
+  return entries.filter(e => (!ust || isSenior(atmPos(e))) && (!unvan || ataTitleOf(atmPos(e)) === unvan) &&
+    (!words.length || words.every(w => fold(`${e.y} ${e.e || ""} ${e.g} ${e.k}`).includes(w))));
+}
+
+function atmItem(e, orgLink, today) {
+  const t = ataTitleOf(atmPos(e)), label = (t !== "diger" && (ATA_TITLES.find(x => x[0] === t) || [])[1]) || "Atama";
+  return `<article class="card mv-item k-ata at-item"><a class="mv-open" href="${atmDay(e)}" data-nav><div class="mv-chips"><span class="mv-type">${esc(label)}</span>` +
+    (daysBetween(e.t, today) <= 14 ? `<span class="mv-new">Yeni</span>` : "") + (isSenior(atmPos(e)) ? `<span class="at-top">⭐ Üst düzey</span>` : "") +
+    (e.d ? `<span class="at-warn">⚠ Kaynakla doğrulanamadı</span>` : "") + `</div><h4>${esc(e.g)}</h4>` +
+    `<div class="at-who"><span class="k">Yeni</span><b>${esc(e.y)}</b></div>` +
+    (e.e ? `<div class="at-who o"><span class="k">Eski</span><span>${esc(e.e)}${e.q && !/^[—-]$/.test(e.q) ? ` <i class="at-src">(${esc(e.q)})</i>` : ""}</span></div>` : "") +
+    `<div class="mv-meta"><span>📰 RG ${shortDay(e.t)}${e.n ? ` · Sayı ${esc(e.n)}` : ""}</span></div></a>` +
+    (e.k ? `<div class="mv-foot">` + (orgLink && mevOk(e.r) ? `<a class="mv-org" href="?atamalar=${e.r}" data-nav>${ic("bank")}${esc(e.k)} ›</a>` : `<span class="mv-org">${ic("bank")}${esc(e.k)}</span>`) + `</div>` : "") +
+    `<div class="mv-acts2"><a href="${atmDay(e)}" data-nav>${ic("list")}Özette aç</a>` +
+    `<a href="https://www.resmigazete.gov.tr/eskiler/${e.t.slice(0, 4)}/${e.t.slice(4, 6)}/${e.t}.htm" target="_blank" rel="noopener">${ic("doc")}Resmî Gazete</a></div></article>`;
+}
+
+/** Üst düzey hapı, ünvan çipleri (sayılar arama ve öteki süzgece göre) ve kartlar */
+function atmBody(entries, st, orgLink, today) {
+  const forT = atmMatches(entries, st.q, st.ust, ""), cnt = {};
+  for (const e of forT) { const k = ataTitleOf(atmPos(e)); cnt[k] = (cnt[k] || 0) + 1; }
+  let s = `<div class="mv-types"><a class="mv-chip k-ata${st.ust ? " on" : ""}" href="#" data-ust>⭐ Sadece üst düzey <b>${atmMatches(entries, st.q, true, st.unvan).length}</b></a></div>` +
+    `<div class="mv-types sm"><a class="mv-chip${st.unvan ? "" : " on"}" href="#" data-u="">Bütün ünvanlar <b>${forT.length}</b></a>` +
+    ATA_TITLES.filter(([k]) => cnt[k] || k === st.unvan).map(([k, l]) => `<a class="mv-chip${st.unvan === k ? " on" : ""}" href="#" data-u="${k}">${l} <b>${cnt[k] || 0}</b></a>`).join("") + `</div>`;
+  const list = atmMatches(entries, st.q, st.ust, st.unvan);
+  if (!list.length) return s + `<section class="card cal-empty"><div class="big">🔎</div><h2>Sonuç yok</h2><p>${entries.length ? "Aramanıza ya da seçtiğiniz süzgece uyan atama bulunamadı." : "Bu rafta henüz atama yok."}</p></section>`;
+  s += `<p class="mv-count">${sayi(list.length)} atama</p>` + list.slice(0, st.limit).map(e => atmItem(e, orgLink, today)).join("");
+  if (list.length > st.limit) s += `<button type="button" class="mv-more" data-more>Daha fazla göster · ${sayi(list.length - st.limit)} kaldı</button>`;
+  return s;
+}
+
+/** Bakanlık rafındaki "Eski Bakanlar": resmî siteden alınmış liste, kaynağı ve alınma tarihi */
+function atmMinisters(b) {
+  const ok = b && Array.isArray(b.liste) && /^https:\/\//.test(b.kaynak || "");
+  const list = ok ? b.liste.filter(x => x.ad && DMY.test(x.bas) && DMY.test(x.son)) : [];
+  return `<details class="card at-bak"><summary><span class="e">🏛️</span><span class="l"><b>Eski Bakanlar</b><small>${list.length ? `${list.length} kayıt · 2000'den bu yana` : "Resmî listede bulunamadı"}</small></span><span class="go">›</span></summary>` +
+    (list.length ? `<ol class="at-bl">${list.map(x => `<li><b>${esc(x.ad)}</b><span>${esc(x.bas)} – ${esc(x.son)}</span></li>`).join("")}</ol>` +
+      `<p class="at-bsrc">Kaynak: <a href="${esc(b.kaynak)}" target="_blank" rel="noopener">bakanlığın resmî sitesi</a>${b.alinma ? ` · alınma tarihi ${esc(b.alinma)}` : ""}. Adlar ve tarihler sitedeki gibidir; aynı kişinin ayrı dönemleri ayrı satırdadır.</p>`
+      : `<p class="at-bsrc">Bu bakanlığın resmî sitesinde eski bakanlar listesi bulunamadı. Bakan atamaları, arşiv tamamlandıkça aşağıdaki listede ⭐ Üst düzey olarak görünür.</p>`) + `</details>`;
+}
+
+function atmWire(id, st) {
+  const input = document.getElementById("mv-q"), form = $app.querySelector(".mv-in");
+  const sync = () => { history.replaceState(null, "", atmUrl(id, st.q, st.ust, st.unvan)); lastSearch = location.search; };
+  let timer = 0;
+  const apply = () => { st.q = input.value.trim(); st.limit = ATM_PAGE; sync(); ATM.redraw(); };
+  form.addEventListener("submit", e => { e.preventDefault(); clearTimeout(timer); apply(); input.blur(); });
+  input.addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(apply, 250); });
+  // Tek işleyici: başka bir rafa geçilince eskisi kaldırılır
+  if (atmClick) $app.removeEventListener("click", atmClick);
+  atmClick = e => {
+    if (!document.getElementById("at-body")) return;
+    if (e.target.closest("[data-ust]")) { e.preventDefault(); st.ust = !st.ust; st.limit = ATM_PAGE; sync(); ATM.redraw(); return; }
+    const u = e.target.closest("[data-u]");
+    if (u) { e.preventDefault(); st.unvan = u.dataset.u; st.limit = ATM_PAGE; sync(); ATM.redraw(); return; }
+    if (e.target.closest("[data-more]")) { st.limit += ATM_PAGE; ATM.redraw(); }
+  };
+  $app.addEventListener("click", atmClick);
+}
+
+async function showAtamalar(id, q, ust, unvan) {
+  loading("Atamalar yükleniyor…");
+  try { if (!ATM.shelves) ATM.shelves = JSON.parse(await getText("atamalar/raflar.json", true)); } catch (e) { return showError(e, () => showAtamalar(id, q, ust, unvan)); }
+  if (!mevOk(id)) id = "";
+  const shelf = id && id !== "yeni" ? ATM.shelves.raflar.find(r => r.id === id) : null;
+  if (id && id !== "yeni" && !shelf) id = "";
+  const st = { q, ust: !!ust, unvan: ATA_TITLES.some(t => t[0] === unvan) ? unvan : "", limit: ATM_PAGE };
+  if (!id) {
+    let feed = null;
+    try { feed = (await atmData("yeni")).a || []; } catch (e) { /* önizleme olmadan da çalışır */ }
+    return atmHome(st, feed);
+  }
+  let data;
+  try { data = await atmData(id); } catch (e) { return showError(e, () => showAtamalar(id, q, ust, unvan)); }
+  atmList(id, shelf, data.a || [], data.bakanlar, st);
+}
+
+/** Raf listesi: kapak (arama, sayaçlar), son 30 gün, bütün raflar; arama yapılınca kurum rafları ve bütün raflardaki atamalar */
+function atmHome(st, feed) {
+  const sh = ATM.shelves, today = todayKey();
+  const total = sh.raflar.reduce((n, r) => n + (r.say || 0), 0);
+  $app.innerHTML = `<a class="back" href="./" data-nav>${ic("arrow")}Özete dön</a>` +
+    `<section class="card hero mv-hero2">` + mvTop(ic("person"), "", "ATAMALAR", "Kurumlara göre atamalar") +
+    `<p class="mv-lead">Resmî Gazete'de yayımlanan atama kararları kurum kurum raflarda. Ad, görev ya da kurumla arayabilirsiniz.</p>` +
+    `<form class="mv-sbox mv-in" role="search">${ic("search")}<input type="search" id="mv-q" name="ara" placeholder="Ad, görev ya da kurum ara…" value="${esc(st.q)}" autocomplete="off" enterkeyhint="search"></form>` +
+    mvStats([[sayi(sh.raflar.length), "kurum rafı", "s1", "#at-raflar"], [sayi(total), "atama", "s3", "#at-raflar"],
+      [sayi(sh.yeni.say), "son 30 günde", "s2", "?atamalar=yeni"],
+      feed ? [sayi(feed.filter(e => isSenior(atmPos(e))).length), "üst düzey · 30 gün", "s4", "?atamalar=yeni&ust=1"] : null]) +
+    `</section><div id="at-body"></div>` + ATM_NOTE;
+  const body = document.getElementById("at-body");
+  ATM.redraw = async () => {
+    const words = fold(st.q).split(/\s+/).filter(Boolean);
+    if (words.length) {
+      const found = sh.raflar.filter(r => words.every(w => fold(r.ad + " " + r.grup).includes(w)));
+      const head = (found.length ? `<h3 class="mv-h">KURUM RAFLARI<span>${found.length}</span></h3>` + atmGroups(found, today) : "") +
+        `<h3 class="mv-h">BÜTÜN RAFLARDA ATAMALAR</h3>`;
+      if (!ATM.all) {
+        body.innerHTML = head + `<section class="card cal-empty"><div class="spin" role="progressbar" aria-label="Yükleniyor"></div><p>Bütün raflar taranıyor…</p></section>`;
+        try { await atmAll(); } catch (e) {
+          body.innerHTML = head + `<section class="card cal-empty"><div class="big">📡</div><h2>Raflar alınamadı</h2><p>İnternet bağlantınızı kontrol edip yeniden deneyin.</p></section>`;
+          return;
+        }
+        if (document.getElementById("at-body") === body) ATM.redraw();
+        return;
+      }
+      body.innerHTML = head + atmBody(ATM.all, st, true, today);
+      return;
+    }
+    let s = `<h3 class="mv-h">SON 30 GÜN<a href="?atamalar=yeni" data-nav>Tümü · ${sh.yeni.say} ›</a></h3><section class="card mv-latest">`;
+    if (!feed) s += `<p class="hint">Son atamalar yüklenemedi.</p>`;
+    else if (!feed.length) s += `<p class="hint">Son 30 günde atama yok.</p>`;
+    else for (const e of feed.slice(0, 5)) {
+      s += `<a class="mv-lrow k-ata" href="${atmDay(e)}" data-nav><span class="d"><b>${dayOf(e.t)}</b>${up(monOf(e.t).slice(0, 3))}</span>` +
+        `<span class="t"><b>${esc(e.y)}</b><small>${esc(e.g)}${e.k ? ` · ${esc(e.k)}` : ""}</small></span></a>`;
+    }
+    s += `</section><h3 class="mv-h" id="at-raflar">BÜTÜN RAFLAR<span>${sh.raflar.length}</span></h3>` + atmGroups(sh.raflar, today);
+    body.innerHTML = s;
+  };
+  atmWire("", st);
+  ATM.redraw();
+  setMeta("Atamalar: kurumlara göre atamalar | Resmî Gazete Özeti", "Resmî Gazete'de yayımlanan atama kararları kurumlara göre; bakanlıklarda eski bakanlar listesi.", "?atamalar");
+}
+
+/** Bir rafın (ya da son 30 günün) sayfası: kapak (arama, sayaçlar), bakanlıklarda eski bakanlar, süzgeçler, kartlar */
+function atmList(id, shelf, entries, bak, st) {
+  const feed = id === "yeni", today = todayKey();
+  const title = feed ? "Son 30 günün atamaları" : shelf.ad;
+  const stats = [[sayi(entries.length), "atama", "s1", "#at-body"],
+    feed ? [sayi(new Set(entries.map(e => e.r)).size), "kurum", "s3", "#at-body"] : [sayi(entries.filter(e => daysBetween(e.t, today) < 30).length), "son 30 günde", "s2", "#at-body"],
+    [sayi(entries.filter(e => isSenior(atmPos(e))).length), "üst düzey", "s4", "#at-body"]];
+  $app.innerHTML = `<a class="back" href="?atamalar" data-nav>${ic("arrow")}Raflar</a>` +
+    `<section class="card hero mv-hero2 shelf">` + mvTop(feed ? "🆕" : mevEmoji(id, shelf.grup), "e", feed ? "TÜM KURUMLAR" : up(shelf.grup), title) +
+    `<form class="mv-sbox mv-in" role="search">${ic("search")}<input type="search" id="mv-q" name="ara" placeholder="${feed ? "Son 30 günde ara…" : "Bu rafta ara…"}" value="${esc(st.q)}" autocomplete="off" enterkeyhint="search"></form>` +
+    mvStats(stats) + `</section>` + (!feed && shelf.grup === "Bakanlıklar" ? atmMinisters(bak) : "") + `<div id="at-body"></div>` + ATM_NOTE;
+  const body = document.getElementById("at-body");
+  ATM.redraw = () => { body.innerHTML = atmBody(entries, st, feed, today); };
+  atmWire(id, st);
+  ATM.redraw();
+  setMeta(`Atamalar: ${title} | Resmî Gazete Özeti`, feed ? "Resmî Gazete'de son 30 günde yayımlanan atama kararları, bütün kurumlardan." : `${shelf.ad} ile ilgili Resmî Gazete'de yayımlanan atama kararları.`, atmUrl(id, "", false, ""));
+}
+
 // ------------------------------------------------------------------ Bildirim Radarı sayfası (uygulamadakinin web uyarlaması)
 
 const RADAR = { key: "", hits: null, pick: false };
@@ -2323,12 +2504,13 @@ async function route() {
   if (mevBtn) mevBtn.classList.toggle("on", q.has("mevzuat"));
   const abBtn = document.getElementById("ab-btn");
   if (abBtn) abBtn.classList.toggle("on", q.has("hakkinda"));
-  $app.classList.toggle("about", q.has("hakkinda") || q.has("takvim") || q.has("bulten") || q.has("mevzuat") || q.has("radar"));
+  $app.classList.toggle("about", q.has("hakkinda") || q.has("takvim") || q.has("bulten") || q.has("mevzuat") || q.has("atamalar") || q.has("radar"));
   applyFont();
   MISS = null;
   if (q.has("hakkinda")) { showAbout(); return; }
   // Eski "Araçlar" adresi: ana sayfa açılır, ayarlar sol menüde
   if (q.has("araclar")) { history.replaceState(null, "", "./"); await route(); openDrawer("gorunum"); return; }
+  if (q.has("atamalar")) { await showAtamalar(q.get("atamalar") || "", (q.get("ara") || "").trim(), q.get("ust") === "1", q.get("unvan") || ""); return; }
   if (q.has("mevzuat")) { await showMevzuat(q.get("mevzuat") || "", q.get("tur") || "", (q.get("ara") || "").trim(), q.get("yil") || ""); return; }
   if (q.has("radar")) { try { await loadIndex(); } catch (e) { return showError(e, route); } await showRadar(); return; }
   if (q.has("takvim")) { await showCalendar(); return; }
