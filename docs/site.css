@@ -365,3 +365,6 @@ html.dark .tbtn.on{color:#861717}
 .rd-all a::before{content:none}
 html.dark .rd-all a.on{color:#9BE0B3;background:#17301F;box-shadow:inset 0 0 0 1.5px #2F6B46}
 .dr-row .dr-n{margin-left:auto}
+/* İş 14 (madde 2): arşiv etiketi ve Hakkında'daki çubuk */
+.arsiv-bar small{display:block;margin-top:8px;font-size:12px;line-height:1.45;color:var(--ink2)}
+#ab-arsiv{margin:12px 0}

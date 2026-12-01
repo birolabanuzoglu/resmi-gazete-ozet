@@ -1252,3 +1252,5 @@ html.dark .mv-cta .e{color:#FFD36B}
 .at-bsrc{margin:0;padding:8px 14px 12px;font-size:12px;line-height:1.5;color:var(--mut)}
 html.dark .at-top{color:#FFD77A;background:#3A2F12}
 html.dark .at-warn{color:#FFB98A;background:#3D2417}
+/* İş 14 (madde 2): arşiv etiketi ve Hakkında'daki çubuk */
+.mv-cov2.lbl .r{justify-content:flex-start}

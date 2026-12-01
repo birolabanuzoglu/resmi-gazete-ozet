@@ -984,6 +984,26 @@ function showMissing(k) {
   setMeta("Özet bulunamadı | Resmî Gazete Özeti", "", ok ? dayUrl(k) : "./");
 }
 
+// ------------------------------------------------------------------ arşiv etiketi ve çubuğu (İş 14, madde 2)
+
+/** Mevzuat ve Geçmiş'in üstündeki sade etiket: "🗄️ Arşiv · 2009–2026 · 3.242 gün · 33.796 düzenleme" (sayılar dizinden) */
+function arsivEtiket(regs) {
+  const t = INDEX && INDEX.tarihler;
+  if (!t || !t.length) return "";
+  let ilk = t[0], son = t[0];
+  for (const k of t) { if (k < ilk) ilk = k; if (k > son) son = k; }
+  const yil = ilk.slice(0, 4) === son.slice(0, 4) ? son.slice(0, 4) : `${ilk.slice(0, 4)}–${son.slice(0, 4)}`;
+  return `<div class="mv-cov2 lbl"><div class="r"><span>🗄️ Arşiv · ${yil} · ${sayi(t.length)} gün${regs ? ` · ${sayi(regs)} düzenleme` : ""}</span></div></div>`;
+}
+/** Hakkında'daki teknik ilerleme: yazılan arşiv günü / 2000'den bu yana bütün günler */
+function arsivCubuk() {
+  if (!INDEX) return "";
+  const total = Math.round((ARSIV_SON - ARSIV_BAS) / 864e5) + 1, done = Math.min(total, new Set(INDEX.arsiv_gunleri || []).size);
+  const pct = done / total * 100;
+  return `<div class="arsiv-bar"><div><span>🗄️ <b>Arşiv</b> · 2000'den bu yana</span><span>${sayi(done)} / ${sayi(total)} gün · %${pct.toLocaleString("tr-TR", { maximumFractionDigits: 1 })}</span></div>` +
+    `<i><s style="width:${Math.max(1, pct).toFixed(2)}%"></s></i><small>Özetler 01.01.2000'e kadar geriye doğru tamamlanıyor; arşiv büyüdükçe Mevzuat, Atamalar ve Geçmiş de büyür.</small></div>`;
+}
+
 // ------------------------------------------------------------------ geçmiş ve arama
 
 async function showList(q, tur) {
@@ -991,8 +1011,6 @@ async function showList(q, tur) {
   try { await loadParts(); } catch (e) { return showError(e, () => showList(q, tur)); }
   const all = INDEX.tarihler.slice().sort().reverse();
   const arch = new Set(INDEX.arsiv_gunleri || []);
-  const total = Math.round((ARSIV_SON - ARSIV_BAS) / 864e5) + 1;
-  const done = arch.size;
   const years = [...new Set(all.map(k => k.slice(0, 4)))];
   const today = keyOf(Date.now() + 3 * 3600e3);
 
@@ -1004,8 +1022,7 @@ async function showList(q, tur) {
       `<a class="fchip${tur === v ? " on" : ""}" href="?gecmis${v ? `&tur=${v}` : ""}${q ? `&ara=${encodeURIComponent(q)}` : ""}" data-nav data-keep>${t}</a>`).join("") +
     `<label class="fchip date" id="tarih">${ic("cal")}Tarih seç<input type="date" min="2000-01-01" max="${isoOf(today)}"></label>` +
     `<button type="button" class="fchip" data-ssave>${ic("radar")}Aramayı kaydet</button></div>` +
-    `<div class="arsiv-bar"><div><span>🗄️ <b>Arşiv</b> · 2000'den bu yana</span><span>${sayi(done)} / ${sayi(total)} gün</span></div>` +
-    `<i><s style="width:${Math.max(1, (done / total) * 100).toFixed(2)}%"></s></i></div>` +
+    arsivEtiket(Object.values(PARTS || {}).reduce((n, p) => n + ((p && p.duzenleme) || 0), 0)) +
     (years.length > 1 ? `<div class="years">${years.map(y => `<a class="yr" href="#y-${y}">${y}</a>`).join("")}</div>` : "") +
     `</section><div id="days"></div>`;
 
@@ -1580,7 +1597,6 @@ async function showMevzuat(id, tur, q, yil) {
 function mevGrid(q, feed) {
   const sh = MEV.shelves, today = todayKey(), fol = followed().map(x => x[0]);
   const total = sh.raflar.reduce((n, r) => n + (r.say || 0), 0);
-  const days = INDEX ? INDEX.tarihler.length : 0, all = Math.round((ARSIV_SON - ARSIV_BAS) / 864e5) + 1;
   $app.innerHTML = `<a class="back" href="./" data-nav>${ic("arrow")}Özete dön</a>` +
     `<section class="card hero mv-hero2">` + mvTop(ic("book"), "", "MEVZUAT KÜTÜPHANESİ", "Kurumlara göre düzenlemeler") +
     `<p class="mv-lead">Resmî Gazete'de yayımlanan kanun, yönetmelik, tebliğ ve kararlar kurum kurum raflarda.</p>` +
@@ -1588,8 +1604,7 @@ function mevGrid(q, feed) {
     mvStats([[sayi(sh.raflar.length), "kurum rafı", "s1", "#mv-raflar"], [sayi(total), "düzenleme", "s3", "#mv-raflar"],
       feed ? [sayi(feed.filter(e => daysBetween(e.t, today) < 7).length), "son 7 günde", "s2", "?mevzuat=yeni"] : null,
       [sayi(fol.length), "takipte", "s4", "#mv-takip"]]) +
-    (days ? `<div class="mv-cov2"><div class="r"><span>🗄️ Arşiv · 2000'den bu yana</span><b>${sayi(days)} / ${sayi(all)} gün</b></div>` +
-      `<i class="bar"><i style="width:${Math.min(100, Math.max(1, days / all * 100)).toFixed(1)}%"></i></i><small>Raflar arşivle birlikte büyür; özetler tamamlandıkça eski düzenlemeler de eklenir.</small></div>` : "") +
+    arsivEtiket(total) +
     `</section><div id="mv-body"></div>` + MV_NOTE;
   const body = document.getElementById("mv-body");
   const draw = text => {
@@ -2371,6 +2386,7 @@ function showAbout() {
     `</ol>` +
     `<div class="trans-box ab-warn">${ic("warn")}<div>Resmî bir kamu sitesi değildir. Özetler bilgilendirme amaçlıdır; ` +
     `bağlayıcı olan, Resmî Gazete'de yayımlanan asıl metindir.</div></div>` +
+    `<div id="ab-arsiv"></div>` +
     `<section class="card links">` +
     link("#", "📤", "Siteyi arkadaşlarınla paylaş", ` data-paylas`) +
     link("https://www.linkedin.com/in/birolabanuzoglu", "💼", "LinkedIn: linkedin.com/in/birolabanuzoglu", ` target="_blank" rel="noopener"`) +
@@ -2379,6 +2395,8 @@ function showAbout() {
     link("https://github.com/birolabanuzoglu/resmi-gazete-ozet#telif-ve-kullan%C4%B1m", "©️", "Telif ve kullanım", ` target="_blank" rel="noopener"`) +
     `</section><p class="note ab-foot">Web sitesi · © 2026 · Simgeler: Material Icons (Apache 2.0)</p>`;
   $app.querySelector("[data-paylas]").addEventListener("click", e => { e.preventDefault(); shareSite(); });
+  const arsivDoldur = () => { const box = document.getElementById("ab-arsiv"); if (box && INDEX) box.innerHTML = arsivCubuk(); };
+  if (INDEX) arsivDoldur(); else loadIndex().then(arsivDoldur).catch(() => { /* çubuk olmadan da çalışır */ });
   setMeta("Hakkında | Resmî Gazete Özeti", "Bu siteyi kim, neden ve nasıl hazırlıyor.", "?hakkinda");
 }
 
