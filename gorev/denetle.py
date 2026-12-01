@@ -176,6 +176,15 @@ def kaynak_metni(tarih):
     return _kok(duz(" ".join(parcalar))), tam
 
 
+KAYNAK_ALT = 1500  # bundan kisa kaynak metniyle adlar denetlenmez (taranmis PDF, eksik indirme)
+
+
+def kaynak_yeterli(tarih):
+    """Ozetteki adlar kaynakla denetlenebilir mi (kaynak_dogrula ile ayni kosul). Is 13: durum.json "kaynak"."""
+    kaynak, tam = kaynak_metni(tarih)
+    return len(kaynak) >= KAYNAK_ALT and tam
+
+
 def kaynak_dogrula(ozet, tarih):
     """Modelin uydurma yapip yapmadigini kaynakla karsilastirir (model bagimsiz).
 
@@ -185,7 +194,7 @@ def kaynak_dogrula(ozet, tarih):
     """
     hatalar, uyarilar = [], []
     kaynak, tam = kaynak_metni(tarih)
-    if len(kaynak) < 1500 or not tam:
+    if len(kaynak) < KAYNAK_ALT or not tam:
         return hatalar, uyarilar  # taranmis PDF ya da eksik okuma: kaynakla karsilastirilamaz
     bolum = re.search(r"(?is)<h2[^>]*>\s*Atamalar.*?</h2>(.*?)(?=<h2|\Z)", ozet)
     eksik = []

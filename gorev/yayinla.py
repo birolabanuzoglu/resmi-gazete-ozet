@@ -25,7 +25,7 @@ def git(*args, check=True, capture=False):
     return subprocess.run(["git", "-C", KOK] + list(args), check=check, capture_output=capture, text=True)
 
 
-def gonder_dene(hedef, deneme=6):
+def gonder_dene(hedef, deneme=6, tarih=None):
     """HEAD'i hedef dala gonderir; baska bir is ayni anda gonderdiyse (reddedildi) rebase edip yeniden dener.
 
     Uretilen dizin dosyalari (index.json, arama*) ve durum.json cakisirsa uzaktaki surum alinir, dizin
@@ -44,8 +44,11 @@ def gonder_dene(hedef, deneme=6):
         if git("rebase", "--autostash", "-X", "ours", "FETCH_HEAD", check=False).returncode != 0:
             git("rebase", "--abort", check=False)
             continue
+        if tarih and kaynak_isaretle(tarih):  # durum.json cakismasinda uzaktaki alindi; isaret yeniden yazilir
+            git("add", "arsiv/durum.json", check=False)
         index_yaz()
         git("add", "index.json", "arama.json", "arama", "mevzuat", check=False)
+        git("add", "-A", "--", "atamalar", check=False)
         if hedef == "main":
             git("add", "-A", "--", *SITE_YOLLARI, check=False)
         if git("diff", "--cached", "--quiet", check=False).returncode != 0:
@@ -197,6 +200,41 @@ def index_yaz():
     sayfalar_yaz(gunler)
 
 
+def kaynak_isaretle(tarih):
+    """Is 13: gunun adlari kaynakla denetlenebildi mi; arsiv/durum.json gunler[tarih]["kaynak"] = "tam" | "kisa".
+
+    Yalniz bu calismada indirilen belgeler (calisma/<tarih>/) varsa yazilir; atama_dizin "kisa" gunlerin
+    atamalarini "kaynakla dogrulanamadi" diye isaretler. Hata yayini engellemez. Dosya degistiyse True.
+    """
+    try:
+        if not os.path.isdir(os.path.join(KOK, "calisma", tarih)):
+            return False
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import denetle
+        deger = "tam" if denetle.kaynak_yeterli(tarih) else "kisa"
+        yol = os.path.join(KOK, "arsiv", "durum.json")
+        try:
+            with open(yol, encoding="utf-8") as f:
+                veri = json.load(f)
+        except (OSError, ValueError):
+            veri = {}
+        if not isinstance(veri, dict) or not isinstance(veri.get("gunler"), dict):
+            veri = {"gunler": {}}
+        kayit = veri["gunler"].setdefault(tarih, {})
+        if kayit.get("kaynak") == deger:
+            return False
+        kayit["kaynak"] = deger
+        veri["gunler"] = dict(sorted(veri["gunler"].items(), reverse=True))  # arsiv.durum_yaz ile ayni bicim
+        os.makedirs(os.path.dirname(yol), exist_ok=True)
+        with open(yol, "w", encoding="utf-8", newline="\n") as f:
+            json.dump(veri, f, ensure_ascii=False, indent=1, sort_keys=True)
+            f.write("\n")
+        return True
+    except Exception as hata:
+        print("UYARI kaynak isareti yazilamadi:", hata)
+        return False
+
+
 def atama_yaz():
     """Is 13 (01.12.2026): "Atamalar" ekraninin kurum raflarini (atamalar/) yeniden yazar. Yazilamazsa yayin engellenmez."""
     try:
@@ -252,10 +290,14 @@ def main():
     if not re.fullmatch(r"[A-Za-z0-9._/-]+", hedef) or hedef.startswith("-"):
         sys.exit("Gecersiz dal adi: " + hedef)
 
+    kaynak_degisti = kaynak_isaretle(tarih)  # dizin "kaynakla dogrulanamadi" isaretini buradan okur
     index_yaz()
 
     # "arama" klasoru: yeni ve degisen aylik parcalar ile (varsa) silinen parca birlikte eklenir
     git("add", "index.json", "arama.json", "arama", "mevzuat", "ozetler/" + tarih + ".html")
+    git("add", "-A", "--", "atamalar", check=False)
+    if kaynak_degisti:
+        git("add", "arsiv/durum.json", check=False)
     if hedef == "main":
         git("add", "-A", "--", *SITE_YOLLARI, check=False)
     # Yeniden denemede (onceki calistirma commit etmis olabilir) ikinci kez commit etme
@@ -265,7 +307,7 @@ def main():
             kimlik = ["-c", "user.name=Resmi Gazete Ozet", "-c", "user.email=resmi-gazete-ozet@users.noreply.github.com"]
         git(*kimlik, "commit", "-m", "Ozet " + tarih)
 
-    if not gonder_dene(hedef):
+    if not gonder_dene(hedef, tarih=tarih):
         print("GONDERILEMEDI", hedef)
         sys.exit(1)
     print("YAYINLANDI", tarih, hedef)
