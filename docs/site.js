@@ -602,7 +602,9 @@ function maddeler(sec, groups, archive) {
   }
   let n = 0;
   groups.forEach((g, i) => {
-    s += `<div class="grp k-${g.kind}" id="g-${i}" data-fk="${filterKeyOf(g.label, g.kind)}"><h3><span class="chip">${ic(KIND_ICON[g.kind])}${esc(g.label)}</span><span class="n">${groupCount(g)}</span></h3>`;
+    // İş 14 (madde 6): mükerrer sayının ilk grubunda asıl sayının maddelerine dönüş
+    const mukBack = i === groups.findIndex(x => /Mükerrer/i.test(x.label)) ? `<a class="muk-back" href="#sec-mad">↑ Asıl sayıya dön</a>` : "";
+    s += `<div class="grp k-${g.kind}" id="g-${i}" data-fk="${filterKeyOf(g.label, g.kind)}"><h3><span class="chip">${ic(KIND_ICON[g.kind])}${esc(g.label)}</span>${mukBack}<span class="n">${groupCount(g)}</span></h3>`;
     const groupable = g.kind === "yargi" || (g.kind === "karar" && !filterKeyOf(g.label, g.kind));
     for (let a = 0; a < g.items.length;) {
       const key = groupable ? kgKey(g.items[a]) : "";
@@ -744,6 +746,13 @@ async function showDay(k, q, madde) {
   const official = d.official || `https://www.resmigazete.gov.tr/eskiler/${k.slice(0, 4)}/${k.slice(4, 6)}/${k}.htm`;
   s += `<a class="cta" href="${esc(official)}" target="_blank" rel="noopener"><span class="cta-ic">${ic("bank")}</span>` +
     `<span class="cta-tx"><b>Resmî Gazete'de aç</b><small>Sayının aslı · resmigazete.gov.tr</small></span><span class="cta-go">${ic("arrow")}</span></a></section>`;
+  // İş 14 (madde 6): aynı tarihte mükerrer sayı(lar) da varsa kapağın altında ilk mükerrer grubuna atlayan şerit
+  const mukFirst = groups.findIndex(g => /Mükerrer/i.test(g.label));
+  if (mukFirst >= 0) {
+    const nums = [...new Set(groups.map(g => (g.label.match(/(\d+)\.\s*Mükerrer/i) || [])[1]).filter(Boolean))];
+    const what = nums.length > 1 ? `${nums.join(", ")}. Mükerrer sayılar` : `${nums[0] || "1"}. Mükerrer sayı`;
+    s += `<a class="muk-strip" href="#g-${mukFirst}"><span class="e">📑</span><span class="l">Bu tarihte <b>${esc(what)}</b> da yayımlandı</span><span class="go">İncele ›</span></a>`;
+  }
 
   for (const sec of secs) {
     if (sec.kind === "ozet") {

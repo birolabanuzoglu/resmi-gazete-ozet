@@ -383,3 +383,11 @@ a.sbtn{display:inline-flex;align-items:center;justify-content:center;text-decora
 .rd-ready{display:inline-flex;align-items:center;gap:6px;margin:12px 0 2px;padding:7px 13px;border:0;border-radius:99px;
   font:inherit;font-size:13px;font-weight:800;color:var(--brand);background:var(--brand-t);cursor:pointer}
 .ready-open{margin-top:10px}
+/* İş 14 (madde 6): mükerrer sayı şeridi ve asıl sayıya dönüş */
+.muk-strip{display:flex;align-items:center;gap:10px;margin:0 0 14px;padding:11px 14px;border-radius:16px;text-decoration:none;
+  color:#7A3E00;background:#FFF1DC;box-shadow:inset 0 0 0 1px #F6D2A0;font-size:14px;line-height:1.4}
+.muk-strip .e{font-size:20px}
+.muk-strip .l{flex:1}
+.muk-strip .go{flex:none;font-weight:800}
+.muk-back{margin-left:auto;font-size:12px;font-weight:800;color:var(--brand);white-space:nowrap;text-decoration:none}
+html.dark .muk-strip{color:#FFD7A8;background:#3A2A14;box-shadow:inset 0 0 0 1px #5C4320}
