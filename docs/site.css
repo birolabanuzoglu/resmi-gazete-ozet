@@ -368,3 +368,7 @@ html.dark .rd-all a.on{color:#9BE0B3;background:#17301F;box-shadow:inset 0 0 0 1
 /* İş 14 (madde 2): arşiv etiketi ve Hakkında'daki çubuk */
 .arsiv-bar small{display:block;margin-top:8px;font-size:12px;line-height:1.45;color:var(--ink2)}
 #ab-arsiv{margin:12px 0}
+/* İş 14 (madde 4): kapakta Paylaş'ın altında özet görseli düğmesi ve önizleme */
+.share.img{top:58px}
+.brief-img{display:block;width:100%;height:auto;margin:6px 0 12px;border-radius:14px;box-shadow:0 2px 12px rgba(0,0,0,.14)}
+a.sbtn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}

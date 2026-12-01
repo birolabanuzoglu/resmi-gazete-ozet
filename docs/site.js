@@ -23,6 +23,7 @@ const P = {
   bank: "M4 10v7h3v-7H4zm6 0v7h3v-7h-3zM2 22h19v-3H2v3zm14-12v7h3v-7h-3zm-4.5-9L2 6v2h19V6l-9.5-5z",
   arrow: "M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z",
   expand: "M16.59 8.59L12 13.17 7.41 8.59 6 10l6 6 6-6z",
+  image: "M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z",
   chev: "M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z",
   book: "M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 4h5v8l-2.5-1.5L6 12V4z",
   rule: "M19 3h-4.18C14.4 1.84 13.3 1 12 1c-1.3 0-2.4.84-2.82 2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 0c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zm2 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z",
@@ -725,7 +726,8 @@ async function showDay(k, q, madde) {
   s += `<section class="card hero"><div class="hero-top">${calBadge(k)}<div class="hero-txt">` +
     `<div class="kicker">RESMÎ GAZETE ÖZETİ</div><h1>${longOf(k)}</h1>` +
     `<div class="sub">${wdOf(k)}${d.issue ? `<span class="pill">Sayı ${esc(d.issue)}</span>` : ""}</div></div>` +
-    `<button class="share" type="button" aria-label="Paylaş" title="Paylaş">${ic("share")}</button></div>` +
+    `<button class="share" type="button" aria-label="Paylaş" title="Paylaş">${ic("share")}</button>` +
+    `<button class="share img" type="button" aria-label="Özet görseli" title="Özet görseli">${ic("image")}</button></div>` +
     daynav(k) +
     stats([
       { n: items, t: "düzenleme", c: "s1", h: "#sec-mad" }, { n: hl, t: "öne çıkan", c: "s2", h: "#sec-one" },
@@ -954,6 +956,20 @@ function wireDay(k, d, ozet) {
       set(true);
     });
   }
+  // İş 14 (madde 4): günün özet görseli (1080×1350 PNG; tarayıcıda canvas ile)
+  const imgBtn = $app.querySelector(".share.img");
+  if (imgBtn) imgBtn.addEventListener("click", () => {
+    const one = CURP.d.sections.find(x => x.kind === "one");
+    const heads = one ? one.nodes.filter(el => ["ul", "ol"].includes(tag(el))).flatMap(el => [...el.children])
+      .map(li => ((li.querySelector("b,strong") || li).textContent || "").replace(/\s+/g, " ").trim().replace(/[.:;]+$/, "")).filter(Boolean) : [];
+    const all = CURP.groups.flatMap(g => g.items.map(it => it.title));
+    const ata = CURP.d.sections.find(x => x.kind === "ata");
+    openBriefing({
+      k, issue: CURP.d.issue, items: all.length, ata: ata ? appointmentRows(ata.nodes).length : 0,
+      heads: (heads.length ? heads : all).slice(0, 4), fromHl: heads.length > 0, hlN: heads.length,
+      official: CURP.d.official || `https://www.resmigazete.gov.tr/eskiler/${k.slice(0, 4)}/${k.slice(4, 6)}/${k}.htm`,
+    }).catch(() => toast("Görsel hazırlanamadı"));
+  });
   const share = $app.querySelector(".share");
   if (share) {
     share.addEventListener("click", async () => {
@@ -2351,6 +2367,115 @@ function closeModal() {
   if (m) m.remove();
   document.body.classList.remove("site-noscroll", "printing-note");
 }
+// ------------------------------------------------------------------ özet görseli (İş 14, madde 4)
+
+/** Köşeleri yuvarlak dikdörtgen yolu (eski tarayıcılarda roundRect olmayabilir) */
+function rrPath(c, x, y, w, h, r) {
+  c.beginPath(); c.moveTo(x + r, y);
+  c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r);
+  c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath();
+}
+/** Metni en çok [max] satıra böler; sığmayan son satır "…" ile biter */
+function wrapLines(c, text, width, max) {
+  const words = String(text).split(/\s+/).filter(Boolean), lines = [];
+  let line = "", i = 0;
+  for (; i < words.length; i++) {
+    const t = line ? line + " " + words[i] : words[i];
+    if (c.measureText(t).width <= width || !line) { line = t; continue; }
+    lines.push(line); line = words[i];
+    if (lines.length === max) break;
+  }
+  if (lines.length < max && line) { lines.push(line); i = words.length; }
+  if (i < words.length) {
+    let last = lines[max - 1];
+    while (last && c.measureText(last + "…").width > width) last = last.slice(0, -1);
+    lines[max - 1] = last.trimEnd() + "…";
+  }
+  return lines;
+}
+/** Yazı genişliğe sığmıyorsa boyu küçültür (en çok %25) */
+function fitFont(c, text, width, px, weight, family) {
+  let size = px;
+  do { c.font = `${weight} ${size}px ${family}`; size -= 1; } while (c.measureText(text).width > width && size > px * 0.75);
+}
+
+/**
+ * 1080×1350 (4:5) özet görseli: üstte simge ve ad, Resmî Gazete'nin tarihi ve sayısı, sayaçlar; ortada "Öne çıkanlar"dan
+ * ilk dört başlık; altta site adresi, resmî metin adresi ve "bilgilendirme amaçlıdır" notu. Uygulamadaki BriefingImage ile aynı düzen.
+ */
+async function drawBriefing(cv, B) {
+  const W = 1080, H = 1350, m = 64, c = cv.getContext("2d");
+  const P = isDark()
+    ? { bg: "#121417", card: "#1C1F24", ink: "#E8EAED", ink2: "#C4C8CE", mut: "#9AA0A8", line: "#30353C", brand: "#FF8A80", badge: "#F08C4A" }
+    : { bg: "#F6F3EE", card: "#FFFFFF", ink: "#1F2328", ink2: "#444A52", mut: "#7B8088", line: "#E7E0D6", brand: "#B3261E", badge: "#E8590C" };
+  const FAM = `system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif`;
+  const F = (px, w = 400) => `${w} ${px}px ${FAM}`;
+  c.fillStyle = P.bg; c.fillRect(0, 0, W, H);
+  const g = c.createLinearGradient(0, 0, W, 470); g.addColorStop(0, "#D32F2F"); g.addColorStop(1, "#8E1414");
+  c.fillStyle = g; rrPath(c, 0, -60, W, 530, 72); c.fill();
+  c.fillStyle = "#fff"; rrPath(c, m, 60, 112, 112, 28); c.fill();
+  try { const im = new Image(); im.src = "icon.png"; await im.decode(); c.drawImage(im, m + 6, 66, 100, 100); } catch (e) { /* simgesiz de olur */ }
+  c.textBaseline = "alphabetic"; c.textAlign = "left";
+  c.fillStyle = "#fff"; c.font = F(54, 700); c.fillText("Özet RG", m + 140, 112);
+  c.fillStyle = "rgba(255,255,255,.9)"; c.font = F(30); c.fillText("Günlük Resmî Gazete ve Mevzuat Özeti", m + 140, 156);
+  c.fillStyle = "#fff"; c.font = F(88, 700); c.fillText(longOf(B.k), m, 300);
+  c.fillStyle = "rgba(255,255,255,.94)"; c.font = F(36);
+  c.fillText(["Resmî Gazete", wdOf(B.k), B.issue ? `Sayı ${B.issue}` : ""].filter(Boolean).join(" · "), m, 360);
+  const st = [[B.items, "düzenleme"], [B.fromHl ? B.hlN : 0, "öne çıkan"], [B.ata, "atama"]].filter(x => x[0] > 0);
+  if (st.length) {
+    const gap = 24, w = (W - 2 * m - gap * (st.length - 1)) / st.length;
+    st.forEach(([n, label], i) => {
+      const x = m + i * (w + gap);
+      c.fillStyle = P.card; rrPath(c, x, 410, w, 130, 30); c.fill();
+      c.strokeStyle = P.line; c.lineWidth = 3; c.stroke();
+      c.textAlign = "center";
+      c.fillStyle = P.brand; c.font = F(60, 700); c.fillText(String(n), x + w / 2, 482);
+      c.fillStyle = P.mut; c.font = F(28, 700); c.fillText(label, x + w / 2, 522);
+      c.textAlign = "left";
+    });
+  }
+  c.fillStyle = P.brand; c.font = F(30, 700);
+  c.fillText((B.fromHl ? "ÖNE ÇIKANLAR" : "BU SAYIDA").split("").join(String.fromCharCode(8202)), m, 620);
+  const footerTop = 1150;
+  let y = 660;
+  B.heads.forEach((h, i) => {
+    c.font = F(38, 700);
+    const lines = wrapLines(c, h, W - 2 * m - 84, 3), lh = 48, tall = Math.max(lines.length * lh, 62);
+    if (y + tall > footerTop - 20) return;
+    c.fillStyle = P.badge; rrPath(c, m, y + 2, 58, 58, 18); c.fill();
+    c.fillStyle = "#fff"; c.textAlign = "center"; c.font = F(34, 700); c.fillText(String(i + 1), m + 29, y + 45);
+    c.textAlign = "left"; c.fillStyle = P.ink; c.font = F(38, 700);
+    lines.forEach((ln, j) => c.fillText(ln, m + 84, y + 40 + j * lh));
+    y += tall + 34;
+  });
+  c.strokeStyle = P.line; c.lineWidth = 3; c.beginPath(); c.moveTo(m, footerTop); c.lineTo(W - m, footerTop); c.stroke();
+  c.fillStyle = P.brand; c.font = F(32, 700); c.fillText("birolabanuzoglu.github.io/resmi-gazete-ozet", m, footerTop + 58);
+  const resmi = "Resmî metin: " + B.official.replace(/^https?:\/\/(www\.)?/, "");
+  c.fillStyle = P.ink2; fitFont(c, resmi, W - 2 * m, 26, 400, FAM); c.fillText(resmi, m, footerTop + 106);
+  const note = "Bu özet bilgilendirme amaçlıdır; resmî metnin yerine geçmez.";
+  c.fillStyle = P.mut; fitFont(c, note, W - 2 * m, 26, 400, FAM); c.fillText(note, m, footerTop + 150);
+}
+
+/** Özet görselini üretir ve önizleme penceresinde "PNG İndir" ve (destekleyen cihazda) "Paylaş" sunar */
+async function openBriefing(B) {
+  const cv = document.createElement("canvas");
+  cv.width = 1080; cv.height = 1350;
+  await drawBriefing(cv, B);
+  const blob = await new Promise((ok, no) => cv.toBlob(b => b ? ok(b) : no(new Error("png")), "image/png"));
+  const url = URL.createObjectURL(blob), name = `ozet-rg-${B.k}.png`;
+  const file = typeof File === "function" ? new File([blob], name, { type: "image/png" }) : null;
+  const canShare = !!(file && navigator.canShare && navigator.canShare({ files: [file] }));
+  const m = openModal(`<div class="sheet-grip"></div><h3>🖼️ Özet görseli</h3><p class="sheet-sub">${esc(longOf(B.k))} · 1080×1350 PNG</p>` +
+    `<img class="brief-img" src="${url}" alt="${esc(longOf(B.k))} Resmî Gazete özet görseli">` +
+    `<div class="sheet-btns"><a class="sbtn" href="${url}" download="${name}">PNG İndir</a>` +
+    (canShare ? `<button type="button" class="sbtn alt" data-act="share">Paylaş</button>` : "") + `</div>` +
+    `<button type="button" class="sbtn ghost" data-close>Kapat</button>`, "brief");
+  const sh = m.querySelector('[data-act="share"]');
+  if (sh) sh.addEventListener("click", async () => {
+    try { await navigator.share({ files: [file], title: `Resmî Gazete özeti · ${longOf(B.k)}` }); } catch (e) { /* vazgeçildi */ }
+  });
+}
+
 function openModal(html, cls = "") {
   closeModal();
   document.body.insertAdjacentHTML("beforeend", `<div class="site-modal ${cls}" role="dialog" aria-modal="true"><div class="site-sheet">${html}</div></div>`);
