@@ -548,7 +548,12 @@ function kgChips(titles) {
   let pre = 0, suf = 0;
   while (pre < shortest && words.every(w => w[pre] === words[0][pre])) pre++;
   while (pre + suf < shortest && words.every(w => w[w.length - 1 - suf] === words[0][words[0].length - 1 - suf])) suf++;
-  return titles.map((t, i) => { const m = t.match(esas); return m ? "E. " + (m[1] || m[2]) : words[i].slice(pre, words[i].length - suf).join(" "); })
+  // Kurul kararlarında karar sayısı: "… Tarihli ve 14958 Sayılı Kararı" -> "No. 14958"
+  const no = /(\d+(?:[-/]\d+)*)\s+Sayılı/i;
+  return titles.map((t, i) => {
+    const m = t.match(esas), n = m ? null : t.match(no);
+    return m ? "E. " + (m[1] || m[2]) : n ? "No. " + n[1] : words[i].slice(pre, words[i].length - suf).join(" ");
+  })
     .map(x => x.replace(/^[\s,;.]+|[\s,;.]+$/g, "")).filter(Boolean).map(x => x.length > 30 ? x.slice(0, 29).trimEnd() + "…" : x);
 }
 /** Öğenin içinde bulunduğu bütün kapalı <details>'leri açar (grup kartı ve kartın kendi ayrıntıları) */
@@ -1403,22 +1408,39 @@ async function showCalendar() {
       if (at && at >= today) found.push({ at, day: k, title: it.title, kind: g.kind, kurum: p.kurum, pers: p.pers || p.aud.length > 0, href: it.href });
     }
   }));
-  found.sort((a, b) => a.at.localeCompare(b.at) || a.title.localeCompare(b.title, "tr"));
+  // Aynı gün içinde kuruma göre: aynı kurumun kararları art arda gelir ve gruplanabilir (İş 14, madde 1)
+  found.sort((a, b) => a.at.localeCompare(b.at) || (a.kurum || "").localeCompare(b.kurum || "", "tr") || a.title.localeCompare(b.title, "tr"));
   const only = pref("personel") === "1";
   const list = only ? found.filter(x => x.pers) : found;
   let s = `<a class="back" href="./" data-nav>${ic("arrow")}Özete dön</a><section class="card hero cal-hero"><div class="kicker">YÜRÜRLÜK TAKVİMİ</div>` +
     `<h1>Yürürlüğe girecek düzenlemeler</h1><div class="sub">Son ${days.length} günün özetlerinde yürürlük tarihi ileride olanlar${only ? " · 👤 yalnızca personel" : ""}</div></section>`;
   if (!list.length) s += `<section class="card cal-empty"><div class="big">📅</div><p><b>Yaklaşan yürürlük tarihi yok</b></p><p>Son günlerin özetlerinde ileri tarihli yürürlük bulunmuyor${only ? " (Sadece Personel açık; sol menüdeki Süzgeçler'den kapatabilirsiniz)" : ""}.</p></section>`;
   let month = "";
-  for (const x of list) {
-    const m = x.at.slice(0, 6);
-    if (m !== month) { month = m; s += `<div class="cal-month">${monOf(x.at)} ${x.at.slice(0, 4)}</div>`; }
+  const card = x => {
     const left = daysBetween(today, x.at);
     const due = left === 0 ? `<span class="due now">Bugün</span>` : left === 1 ? `<span class="due now">Yarın</span>` : `<span class="due${left <= 7 ? " soon" : ""}">${left} gün kaldı</span>`;
-    s += `<article class="card up k-${x.kind}${x.pers ? " pers" : ""}"><div class="up-date"><span>${mon3(x.at)}</span><b>${dayOf(x.at)}</b><small>${wdOf(x.at).slice(0, 3)}</small></div>` +
+    return `<article class="card up k-${x.kind}${x.pers ? " pers" : ""}"><div class="up-date"><span>${mon3(x.at)}</span><b>${dayOf(x.at)}</b><small>${wdOf(x.at).slice(0, 3)}</small></div>` +
       `<div class="up-body"><div class="up-chips">${due}${x.pers ? `<span class="tagp">${ic("person")}Personel</span>` : ""}</div><h4>${esc(x.title)}</h4>` +
       `<div class="up-src">${x.kurum ? esc(x.kurum) + " · " : ""}${longOf(x.day)} sayısı</div><div class="up-acts">` +
       `<a href="${dayUrl(x.day)}" data-nav>${ic("arrow")}Özete git</a><a class="rem" href="#" data-ics="${esc(x.at + "|" + x.title)}">${ic("cal")}Takvime ekle</a></div></div></article>`;
+  };
+  // İş 14 (madde 1): aynı yürürlük günü, aynı kurum ve aynı türden 3+ düzenleme tek açılır grup kartında
+  const calKey = x => { const k = low((x.kurum || "").trim()); return k && !UNKNOWN_KURUM.test(k) ? `${x.at}|${k}|${x.kind}` : ""; };
+  for (let a = 0; a < list.length;) {
+    const x = list[a];
+    const m = x.at.slice(0, 6);
+    if (m !== month) { month = m; s += `<div class="cal-month">${monOf(x.at)} ${x.at.slice(0, 4)}</div>`; }
+    const key = calKey(x);
+    let b = a + 1;
+    if (key) while (b < list.length && calKey(list[b]) === key) b++;
+    if (!key || b - a < KG_MIN) { s += card(x); a++; continue; }
+    const its = list.slice(a, b), noun = its.every(it => low(it.title).includes("karar")) ? "Karar" : "Düzenleme";
+    const chips = kgChips(its.map(it => it.title));
+    s += `<details class="kgrp up-grp k-${x.kind}"><summary class="kg-h card"><span class="kg-tt"><b>${esc(x.kurum)}</b><span class="kg-n">${its.length} ${noun} · ${dayOf(x.at)} ${mon3(x.at)} ${x.at.slice(0, 4)}</span></span>` +
+      (chips.length ? `<span class="kg-c">${chips.slice(0, KG_CHIPS).map(c => `<i>${esc(c)}</i>`).join("")}${chips.length > KG_CHIPS ? `<i>+${chips.length - KG_CHIPS}</i>` : ""}</span>` : "") +
+      `<span class="kg-more"><span class="kg-o">${noun}ları göster</span><span class="kg-x">${noun}ları gizle</span>${ic("expand")}</span></summary>` +
+      its.map(card).join("") + `</details>`;
+    a = b;
   }
   $app.innerHTML = s;
   $app.querySelectorAll("[data-ics]").forEach(a => a.addEventListener("click", e => {
