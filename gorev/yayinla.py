@@ -193,7 +193,18 @@ def index_yaz():
             f, separators=(",", ":"),
         )
     mevzuat_yaz()
+    atama_yaz()
     sayfalar_yaz(gunler)
+
+
+def atama_yaz():
+    """Is 13 (01.12.2026): "Atamalar" ekraninin kurum raflarini (atamalar/) yeniden yazar. Yazilamazsa yayin engellenmez."""
+    try:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import atama_dizin
+        atama_dizin.yaz(KOK)
+    except Exception as hata:  # raflar ozetten turetilir; bir sonraki yayinda yeniden yazilir
+        print("UYARI atama raflari yazilamadi:", hata)
 
 
 def mevzuat_yaz():
