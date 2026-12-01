@@ -1833,13 +1833,18 @@ function atmBody(entries, st, orgLink, today) {
   return s;
 }
 
-/** Bakanlık rafındaki "Eski Bakanlar": resmî siteden alınmış liste, kaynağı ve alınma tarihi */
+/**
+ * Bakanlık rafındaki "Eski Bakanlar": liste, kaynağı ve alınma tarihi. Resmî sitesinde liste olmayan bakanlıklarda kaynak
+ * Vikipedi'dir ("kaynak_adi"); bu açıkça "resmî olmayan kaynak" diye yazılır. "unvan": bakanlığın o dönemki adı.
+ */
 function atmMinisters(b) {
   const ok = b && Array.isArray(b.liste) && /^https:\/\//.test(b.kaynak || "");
   const list = ok ? b.liste.filter(x => x.ad && DMY.test(x.bas) && DMY.test(x.son)) : [];
-  return `<details class="card at-bak"><summary><span class="e">🏛️</span><span class="l"><b>Eski Bakanlar</b><small>${list.length ? `${list.length} kayıt · 2000'den bu yana` : "Resmî listede bulunamadı"}</small></span><span class="go">›</span></summary>` +
-    (list.length ? `<ol class="at-bl">${list.map(x => `<li><b>${esc(x.ad)}</b><span>${esc(x.bas)} – ${esc(x.son)}</span></li>`).join("")}</ol>` +
-      `<p class="at-bsrc">Kaynak: <a href="${esc(b.kaynak)}" target="_blank" rel="noopener">bakanlığın resmî sitesi</a>${b.alinma ? ` · alınma tarihi ${esc(b.alinma)}` : ""}. Adlar ve tarihler sitedeki gibidir; aynı kişinin ayrı dönemleri ayrı satırdadır.</p>`
+  const resmi = ok && !b.kaynak_adi;
+  return `<details class="card at-bak"><summary><span class="e">🏛️</span><span class="l"><b>Eski Bakanlar</b><small>${list.length ? `${list.length} kayıt · 2000'den bu yana${resmi ? "" : ` · kaynak: ${esc(b.kaynak_adi)}`}` : "Resmî listede bulunamadı"}</small></span><span class="go">›</span></summary>` +
+    (list.length ? `<ol class="at-bl">${list.map(x => `<li><b>${esc(x.ad)}</b><span>${x.unvan ? `${esc(x.unvan)} · ` : ""}${esc(x.bas)} – ${esc(x.son)}</span></li>`).join("")}</ol>` +
+      `<p class="at-bsrc">Kaynak: <a href="${esc(b.kaynak)}" target="_blank" rel="noopener">${resmi ? "bakanlığın resmî sitesi" : `${esc(b.kaynak_adi)} (resmî olmayan kaynak; bakanlığın sitesinde liste bulunamadı)`}</a>${b.alinma ? ` · alınma tarihi ${esc(b.alinma)}` : ""}. ` +
+      `Adlar ve tarihler kaynaktaki gibidir; aynı kişinin ayrı dönemleri ayrı satırdadır.</p>`
       : `<p class="at-bsrc">Bu bakanlığın resmî sitesinde eski bakanlar listesi bulunamadı. Bakan atamaları, arşiv tamamlandıkça aşağıdaki listede ⭐ Üst düzey olarak görünür.</p>`) + `</details>`;
 }
 
