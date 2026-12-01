@@ -196,6 +196,7 @@ def index_yaz():
             f, separators=(",", ":"),
         )
     mevzuat_yaz()
+    iliski_yaz()
     atama_yaz()
     sayfalar_yaz(gunler)
 
@@ -233,6 +234,16 @@ def kaynak_isaretle(tarih):
     except Exception as hata:
         print("UYARI kaynak isareti yazilamadi:", hata)
         return False
+
+
+def iliski_yaz():
+    """İş 14 (madde 3 ve 6): mevzuat değişiklik zincirleri ve düzeltme bağları (mevzuat/iliski/YYYYMM.json). Hata yayını engellemez."""
+    try:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import iliski_dizin
+        iliski_dizin.yaz(KOK)
+    except Exception as hata:  # ilişkiler özetlerden türetilir; bir sonraki yayında yeniden yazılır
+        print("UYARI mevzuat ilişkileri yazılamadı:", hata)
 
 
 def atama_yaz():
