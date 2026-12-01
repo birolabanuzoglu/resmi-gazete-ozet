@@ -284,10 +284,7 @@ def isaret_satiri(cikti: str) -> str:
 
 
 def main() -> int:
-    if date.today() >= date(2026, 12, 1):
-        print("Bilgi: 1 Aralık 2026 ücretsiz kampanya dönemi sona erdi. Kredi koruması nedeniyle durduruldu.")
-        return 0
-
+    # 01.12.2026: 1 Aralik tarih korumasi kullanicinin istegiyle kaldirildi.
     evren_key = os.environ.get("EVREN_API_KEY", "").strip()
     if not evren_key:
         print("HATA: EVREN_API_KEY tanımlı değil.", file=sys.stderr)
