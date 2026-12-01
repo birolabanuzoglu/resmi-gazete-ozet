@@ -391,3 +391,16 @@ a.sbtn{display:inline-flex;align-items:center;justify-content:center;text-decora
 .muk-strip .go{flex:none;font-weight:800}
 .muk-back{margin-left:auto;font-size:12px;font-weight:800;color:var(--brand);white-space:nowrap;text-decoration:none}
 html.dark .muk-strip{color:#FFD7A8;background:#3A2A14;box-shadow:inset 0 0 0 1px #5C4320}
+/* İş 14 (madde 3 ve 6): mevzuat geçmişi ve düzeltme bandı */
+.duz-band{display:block;margin:0 0 10px;padding:9px 12px;border-radius:12px;font-size:13px;line-height:1.45;font-weight:700;
+  text-decoration:none;color:#7A3E00;background:#FFF1DC;box-shadow:inset 0 0 0 1px #F6D2A0}
+.mz{margin:10px 0 4px}
+.mz>summary{cursor:pointer;font-size:13px;font-weight:800;color:var(--brand)}
+.mz-list{margin:8px 0 4px;padding:0 0 0 4px;list-style:none;border-left:3px solid var(--line)}
+.mz-list li{display:flex;gap:10px;padding:5px 0 5px 10px;font-size:13px;line-height:1.4}
+.mz-list .d{flex:none;width:84px;color:var(--mut);font-variant-numeric:tabular-nums}
+.mz-list .t{color:var(--ink);text-decoration:none}
+.mz-list a.t:hover{text-decoration:underline}
+.mz-list li.self .t{font-weight:800}
+.mz-note{margin:4px 0 0;font-size:11.5px;color:var(--mut)}
+html.dark .duz-band{color:#FFD7A8;background:#3A2A14;box-shadow:inset 0 0 0 1px #5C4320}

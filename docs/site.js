@@ -793,6 +793,7 @@ async function showDay(k, q, madde) {
 
   wireDay(k, d, ozet);
   setupFilters();
+  addRelations(k);
   const ww = trackedTerms();
   if (ww.length) {
     let hits = 0;
@@ -2378,6 +2379,44 @@ function closeModal() {
   if (m) m.remove();
   document.body.classList.remove("site-noscroll", "printing-note");
 }
+// ------------------------------------------------------------------ mevzuat geçmişi ve düzeltme bağları (İş 14, madde 3 ve 6)
+// Depodaki mevzuat/iliski/YYYYMM.json (gorev/iliski_dizin.py her yayında üretir): c zincirler, z madde -> zincir, d madde -> düzeltme.
+
+const REL = {};
+const relKey = href => String(href || "").replace(/^https?:\/\/(www\.)?/, "").toLowerCase();
+const dmyOf = t => `${t.slice(6, 8)}.${t.slice(4, 6)}.${t.slice(0, 4)}`;
+
+/** Gün sayfası çizildikten sonra: o ayın ilişki dosyası indirilir; zinciri olan karta "Mevzuat geçmişi", düzeltilmiş karta uyarı bandı */
+async function addRelations(k) {
+  const ay = k.slice(0, 6);
+  try {
+    if (!(ay in REL)) REL[ay] = JSON.parse(await getText(`mevzuat/iliski/${ay}.json`, true));
+  } catch (e) { REL[ay] = null; }
+  const R = REL[ay];
+  if (!R || CUR_DAY !== k) return;
+  for (const art of $app.querySelectorAll("#sec-mad .item[data-href]")) {
+    if (art.querySelector(".mz, .duz-band")) continue;
+    const key = relKey(art.dataset.href);
+    const duz = R.d && R.d[key];
+    if (duz) {
+      art.insertAdjacentHTML("afterbegin", `<a class="duz-band" href="?gun=${isoOf(duz[0])}&madde=${encodeURIComponent(duz[2])}" data-nav>` +
+        `⚠️ Bu düzenlemeye ${dmyOf(duz[0])} tarihli${duz[1] ? ` ve ${esc(duz[1])} sayılı` : ""} Resmî Gazete'de düzeltme yayımlandı <b>›</b></a>`);
+    }
+    const zid = R.z && R.z[key], zin = zid && R.c && R.c[zid];
+    if (zin && zin.length > 1) {
+      const rows = zin.map(([t, , b, h]) => {
+        const self = relKey(h) === key;
+        return `<li${self ? ` class="self"` : ""}><span class="d">${dmyOf(t)}</span>` +
+          (self ? `<span class="t">${esc(b)} <i>(bu madde)</i></span>` : `<a class="t" href="?gun=${isoOf(t)}&madde=${encodeURIComponent(b)}" data-nav>${esc(b)}</a>`) + `</li>`;
+      }).join("");
+      const html = `<details class="mz"><summary>📚 Mevzuat geçmişi · ${zin.length} kayıt</summary><ol class="mz-list">${rows}</ol>` +
+        `<p class="mz-note">Arşivdeki özetlerden derlenir; arşiv tamamlandıkça uzar. En yeni başta${zin.length >= 20 ? ", en çok 20 kayıt" : ""}.</p></details>`;
+      const acts = art.querySelector(".item-actions");
+      if (acts) acts.insertAdjacentHTML("beforebegin", html); else art.insertAdjacentHTML("beforeend", html);
+    }
+  }
+}
+
 // ------------------------------------------------------------------ özet görseli (İş 14, madde 4)
 
 /** Köşeleri yuvarlak dikdörtgen yolu (eski tarayıcılarda roundRect olmayabilir) */
