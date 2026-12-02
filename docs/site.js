@@ -86,7 +86,6 @@ const mon3 = k => up(monOf(k).slice(0, 3));
 const normKey = s => { const d = String(s || "").replace(/\D/g, ""); return d.length === 8 ? d : ""; };
 const dayUrl = (k, q) => `?gun=${isoOf(k)}` + (q ? `&ara=${encodeURIComponent(q)}` : "");
 
-/** Özetteki satır içi biçimi güvenli biçimde yeniden yazar: yalnızca bilinen etiketler, bağlantılar http(s). */
 /** Öne çıkan satırı: kalın başlığın sonundaki nokta gösterilmez (patronun 02.12.2026 isteği); "…" ve ":" kalır */
 function hlInl(li) {
   const b = li.firstElementChild;
@@ -94,10 +93,21 @@ function hlInl(li) {
   const c = li.cloneNode(true), w = document.createTreeWalker(c.firstElementChild, NodeFilter.SHOW_TEXT);
   let last = null;
   for (let n = w.nextNode(); n; n = w.nextNode()) if (n.nodeValue.trim()) last = n;
-  if (last && /[^.…]\.\s*$/.test(last.nodeValue)) last.nodeValue = last.nodeValue.replace(/\.\s*$/, "");
+  if (last && /(^|[^.…])\.\s*$/.test(last.nodeValue)) last.nodeValue = last.nodeValue.replace(/\.\s*$/, "");
   return inl(c);
 }
 
+/** Öne çıkan satırının düz metni: kalın başlığın sonunda noktalama yoksa (yeni biçim) başlıktan sonra nokta konur */
+function hlPlain(li) {
+  const t = plainOf(li), b = li.firstElementChild;
+  if (!b || !["b", "strong"].includes(tag(b))) return t;
+  const h = b.textContent.replace(/\s+/g, " ").trim();
+  if (!h || /[.:;!?…]$/.test(h) || !t.startsWith(h)) return t;
+  const r = t.slice(h.length).trim();
+  return r ? `${h}. ${r}` : h;
+}
+
+/** Özetteki satır içi biçimi güvenli biçimde yeniden yazar: yalnızca bilinen etiketler, bağlantılar http(s). */
 function inl(el) {
   let s = "";
   for (const n of el.childNodes) {
@@ -2372,7 +2382,7 @@ function dayText(P, compact) {
   for (const sec of d.sections) {
     if (sec.kind !== "ozet" && sec.kind !== "one") continue;
     sb.push("\n" + up(sec.title));
-    sec.nodes.forEach(el => { if (["ul", "ol"].includes(tag(el))) [...el.children].forEach(li => sb.push("- " + plainOf(li))); else sb.push(plainOf(el)); });
+    sec.nodes.forEach(el => { if (["ul", "ol"].includes(tag(el))) [...el.children].forEach(li => sb.push("- " + hlPlain(li))); else sb.push(plainOf(el)); });
   }
   sb.push("\nMADDELER");
   let n = 0;
