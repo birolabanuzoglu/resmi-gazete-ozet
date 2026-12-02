@@ -87,6 +87,17 @@ const normKey = s => { const d = String(s || "").replace(/\D/g, ""); return d.le
 const dayUrl = (k, q) => `?gun=${isoOf(k)}` + (q ? `&ara=${encodeURIComponent(q)}` : "");
 
 /** Özetteki satır içi biçimi güvenli biçimde yeniden yazar: yalnızca bilinen etiketler, bağlantılar http(s). */
+/** Öne çıkan satırı: kalın başlığın sonundaki nokta gösterilmez (patronun 02.12.2026 isteği); "…" ve ":" kalır */
+function hlInl(li) {
+  const b = li.firstElementChild;
+  if (!b || !["b", "strong"].includes(tag(b)) || !li.textContent.trim().startsWith(b.textContent.trim())) return inl(li);
+  const c = li.cloneNode(true), w = document.createTreeWalker(c.firstElementChild, NodeFilter.SHOW_TEXT);
+  let last = null;
+  for (let n = w.nextNode(); n; n = w.nextNode()) if (n.nodeValue.trim()) last = n;
+  if (last && /[^.…]\.\s*$/.test(last.nodeValue)) last.nodeValue = last.nodeValue.replace(/\.\s*$/, "");
+  return inl(c);
+}
+
 function inl(el) {
   let s = "";
   for (const n of el.childNodes) {
@@ -773,7 +784,7 @@ async function showDay(k, q, madde) {
       s += `<section id="sec-one" class="sec sec-one"><h2 class="free"><span class="ic">${ic("star")}</span>${esc(sec.title)}` +
         (hl ? `<span class="cnt">${hl}</span>` : "") + `</h2>` +
         sec.nodes.map(el => ["ul", "ol"].includes(tag(el))
-          ? `<ol class="hl">${[...el.children].map(li => `<li>${inl(li)}</li>`).join("")}</ol>` : `<div class="card pad">${block(el)}</div>`).join("") +
+          ? `<ol class="hl">${[...el.children].map(li => `<li>${hlInl(li)}</li>`).join("")}</ol>` : `<div class="card pad">${block(el)}</div>`).join("") +
         `</section>`;
     } else if (sec.kind === "ata") {
       s += appointments(sec);
@@ -985,7 +996,7 @@ function wireDay(k, d, ozet) {
     const ata = CURP.d.sections.find(x => x.kind === "ata");
     openBriefing({
       k, issue: CURP.d.issue, items: all.length, ata: ata ? appointmentRows(ata.nodes).length : 0,
-      heads: (heads.length ? heads : all).slice(0, 4), fromHl: heads.length > 0, hlN: heads.length,
+      heads: (heads.length ? heads : all).slice(0, 5), fromHl: heads.length > 0, hlN: heads.length,
       official: CURP.d.official || `https://www.resmigazete.gov.tr/eskiler/${k.slice(0, 4)}/${k.slice(4, 6)}/${k}.htm`,
     }).catch(() => toast("Görsel hazırlanamadı"));
   });
@@ -1514,7 +1525,7 @@ async function showBulletin(period) {
         if (p.kurum) agencies[p.kurum] = (agencies[p.kurum] || 0) + 1;
         if (p.pers || p.aud.length) pers.push({ day: k, title: it.title, kurum: p.kurum, aud: p.aud });
       } else if (sec.kind === "one") {
-        for (const ul of sec.nodes.filter(el => ["ul", "ol"].includes(tag(el)))) for (const li of ul.children) highlights.push({ day: k, html: inl(li) });
+        for (const ul of sec.nodes.filter(el => ["ul", "ol"].includes(tag(el)))) for (const li of ul.children) highlights.push({ day: k, html: hlInl(li) });
       } else if (sec.kind === "ata") {
         for (const r of appointmentRows(sec.nodes)) { ataN++; if (isSenior(r.position)) top.push({ day: k, position: r.position, nw: r.nw.split("(")[0].trim() }); }
       }
@@ -2475,33 +2486,30 @@ async function drawBriefing(cv, B) {
   const FAM = `system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif`;
   const F = (px, w = 400) => `${w} ${px}px ${FAM}`;
   c.fillStyle = P.bg; c.fillRect(0, 0, W, H);
-  const g = c.createLinearGradient(0, 0, W, 470); g.addColorStop(0, "#D32F2F"); g.addColorStop(1, "#8E1414");
-  c.fillStyle = g; rrPath(c, 0, -60, W, 530, 72); c.fill();
-  c.fillStyle = "#fff"; rrPath(c, m, 60, 112, 112, 28); c.fill();
-  try { const im = new Image(); im.src = "icon.png"; await im.decode(); c.drawImage(im, m + 6, 66, 100, 100); } catch (e) { /* simgesiz de olur */ }
+  // 02.12.2026: üstteki Özet RG künyesi (simge, ad, alt başlık) patronun isteğiyle kaldırıldı; tarih şeridin başında
+  const g = c.createLinearGradient(0, 0, W, 340); g.addColorStop(0, "#D32F2F"); g.addColorStop(1, "#8E1414");
+  c.fillStyle = g; rrPath(c, 0, -60, W, 400, 72); c.fill();
   c.textBaseline = "alphabetic"; c.textAlign = "left";
-  c.fillStyle = "#fff"; c.font = F(54, 700); c.fillText("Özet RG", m + 140, 112);
-  c.fillStyle = "rgba(255,255,255,.9)"; c.font = F(30); c.fillText("Günlük Resmî Gazete ve Mevzuat Özeti", m + 140, 156);
-  c.fillStyle = "#fff"; c.font = F(88, 700); c.fillText(longOf(B.k), m, 300);
+  c.fillStyle = "#fff"; c.font = F(88, 700); c.fillText(longOf(B.k), m, 170);
   c.fillStyle = "rgba(255,255,255,.94)"; c.font = F(36);
-  c.fillText(["Resmî Gazete", wdOf(B.k), B.issue ? `Sayı ${B.issue}` : ""].filter(Boolean).join(" · "), m, 360);
+  c.fillText(["Resmî Gazete", wdOf(B.k), B.issue ? `Sayı ${B.issue}` : ""].filter(Boolean).join(" · "), m, 230);
   const st = [[B.items, "düzenleme"], [B.fromHl ? B.hlN : 0, "öne çıkan"], [B.ata, "atama"]].filter(x => x[0] > 0);
   if (st.length) {
     const gap = 24, w = (W - 2 * m - gap * (st.length - 1)) / st.length;
     st.forEach(([n, label], i) => {
       const x = m + i * (w + gap);
-      c.fillStyle = P.card; rrPath(c, x, 410, w, 130, 30); c.fill();
+      c.fillStyle = P.card; rrPath(c, x, 280, w, 130, 30); c.fill();
       c.strokeStyle = P.line; c.lineWidth = 3; c.stroke();
       c.textAlign = "center";
-      c.fillStyle = P.brand; c.font = F(60, 700); c.fillText(String(n), x + w / 2, 482);
-      c.fillStyle = P.mut; c.font = F(28, 700); c.fillText(label, x + w / 2, 522);
+      c.fillStyle = P.brand; c.font = F(60, 700); c.fillText(String(n), x + w / 2, 352);
+      c.fillStyle = P.mut; c.font = F(28, 700); c.fillText(label, x + w / 2, 392);
       c.textAlign = "left";
     });
   }
   c.fillStyle = P.brand; c.font = F(30, 700);
-  c.fillText((B.fromHl ? "ÖNE ÇIKANLAR" : "BU SAYIDA").split("").join(String.fromCharCode(8202)), m, 620);
+  c.fillText((B.fromHl ? "ÖNE ÇIKANLAR" : "BU SAYIDA").split("").join(String.fromCharCode(8202)), m, 490);
   const footerTop = 1150;
-  let y = 660;
+  let y = 530;
   B.heads.forEach((h, i) => {
     c.font = F(38, 700);
     const lines = wrapLines(c, h, W - 2 * m - 84, 3), lh = 48, tall = Math.max(lines.length * lh, 62);
