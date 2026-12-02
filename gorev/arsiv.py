@@ -16,12 +16,14 @@ Kullanim:
   ARSIV_TARIHI <yyyyMMdd>    bu gunu ozetle: python3 gorev/indir.py <tarih> --arsiv
 Ardindan bilgi satirlari: DENEME <n>/<sinir> ve KALAN <gun sayisi>.
 
-Denemeler arsiv/durum.json dosyasinda tutulur ("gunler": tarih -> {"deneme", "son", "hata"}).
+Denemeler arsiv/durum.json dosyasinda tutulur ("gunler": tarih -> {"deneme", "son", "hata"}; duzeltme
+secimleri "duzeltme" (27.11 ilk tur) ve "duzeltme2", "duzeltme2_iz" (02.12 ikinci tur)).
 Ozeti yazilamadan DENEME_SINIRI kez secilen gun (kullanim siniri, cok buyuk sayi) ya da "hata"
 ile kaydedilen gun (denetim gecmedi, sayi bulunamadi) atlanir; "durum" ciktisinda SORUNLU
 olarak gorunur. Elle bakildiktan sonra durum.json'dan silinirse yeniden denenir.
 """
 import datetime
+import hashlib
 import json
 import os
 import re
@@ -49,25 +51,54 @@ MESGUL_DAKIKA = 40
 DUZELTME_SON = "20261110"  # arsiv ozetlerinin son gunu; sonrasi gunluk rutinindir
 DUZELTME_IZI = re.compile(r"incelenemedi|incelenememi|dahil edilemedi|dahil edilememi|okunamad|erişilemedi|"
                           r"ulaşılamadı|metni (?:verilmedi|alınamadı|mevcut değil|bulunmuyor|sağlanmadı)", re.I)
+# 02.12.2026: Ikinci duzeltme turu. Ilk turda secilen gunun "duzeltme" kaydi hemen 1 oluyordu; Evren ve Karinca
+# ozeti zaten olan gunu "zaten olusturulmus" diye atladigi icin secilen 2.876 gunun yalniz 127'si yeniden
+# yazildi. Atama kararlarindaki resimler de OCR'a girmiyordu (indir.karisik_ocr). Ikinci turda secimde
+# "duzeltme2" bir artar ve ozetin o anki izi ("duzeltme2_iz") yazilir. Ozet sonradan degistiyse gun bu turda
+# bitmistir; degismediyse (deneme yarida kaldi) DUZELTME_SINIRI'na kadar yeniden secilir. Okunamayan atama
+# iceren gunler once gelir (patronun 02.12.2026 istegi: gorsel atamalar Atamalar bolumunde gorunsun).
+DUZELTME_SINIRI = 3
+ATAMALAR_BOLUMU = re.compile(r"<h2>\s*Atamalar\s*</h2>(.*?)(?=<h2|\Z)", re.S | re.I)
+
+
+def ozet_izi(ham):
+    return hashlib.sha1(ham).hexdigest()[:12]
+
+
+def atama_okunamadi(metin):
+    """Ozette okunamayan atama karari var mi: Atamalar bolumunde ya da "atama" gecen ayni paragraf, madde
+    ya da satirda okunamadi izi (eski ozetlerde Atamalar bolumu yok)."""
+    m = ATAMALAR_BOLUMU.search(metin)
+    if m and DUZELTME_IZI.search(m.group(1)):
+        return True
+    return any(re.search(r"atama", b, re.I) and DUZELTME_IZI.search(b)
+               for b in re.split(r"</(?:p|li|tr|h3)>", metin, flags=re.I))
 
 
 def duzeltilecekler(veri):
-    """Okunamayan madde iceren ve henuz yeniden yazilmamis arsiv ozetleri, en yeni basta."""
+    """Okunamayan madde iceren ve bu turda yeniden yazilmamis arsiv ozetleri: once okunamayan atama
+    icerenler, sonra digerleri; ikisinde de en yeni basta."""
     klasor = os.path.join(KOK, "ozetler")
-    sonuc = []
+    atama, diger = [], []
     for ad in sorted(os.listdir(klasor), reverse=True):
         t = ad[:8]
         if not (ad.endswith(".html") and t.isdigit() and ARALIK_BAS <= t <= DUZELTME_SON):
             continue
-        if veri["gunler"].get(t, {}).get("duzeltme", 0) >= 1:
+        kayit = veri["gunler"].get(t, {})
+        secim = kayit.get("duzeltme2", 0)
+        if secim >= DUZELTME_SINIRI:
             continue
         try:
-            with open(os.path.join(klasor, ad), encoding="utf-8", errors="replace") as f:
-                if DUZELTME_IZI.search(f.read()):
-                    sonuc.append(t)
+            with open(os.path.join(klasor, ad), "rb") as f:
+                ham = f.read()
         except OSError:
             continue
-    return sonuc
+        if secim and kayit.get("duzeltme2_iz") != ozet_izi(ham):
+            continue  # secildikten sonra yeniden yazildi: bu turda bitti
+        metin = ham.decode("utf-8", "replace")
+        if DUZELTME_IZI.search(metin):
+            (atama if atama_okunamadi(metin) else diger).append(t)
+    return atama + diger
 
 
 def bugun():
@@ -184,7 +215,9 @@ def sonraki():
             if mesgul(kayit, simdi) or (tur == "yeni" and kayit.get("deneme", 0) >= DENEME_SINIRI):
                 continue
             if tur == "duzeltme":
-                kayit["duzeltme"] = kayit.get("duzeltme", 0) + 1
+                kayit["duzeltme2"] = kayit.get("duzeltme2", 0) + 1
+                with open(os.path.join(KOK, "ozetler", t + ".html"), "rb") as f:
+                    kayit["duzeltme2_iz"] = ozet_izi(f.read())
             else:
                 kayit["deneme"] = kayit.get("deneme", 0) + 1
             kayit["son"] = datetime.datetime.now(TR).strftime("%Y-%m-%d %H:%M")

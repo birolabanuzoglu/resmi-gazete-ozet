@@ -98,7 +98,9 @@ kullan: h1, h2, h3, p, ul, li, b, i, mark, a, table, tr, th, td.
    3-6 düzenleme, madde işaretli liste olarak. Her birinde en kritik bilgiyi (tutar, oran,
    tarih, kimin etkilendiği) `<mark>` ile vurgula. Personel mevzuatıyla ilgili bir düzenleme
    varsa burada mutlaka yer ver. Sayı sıradan atama ve ilanlardan ibaretse bunu açıkça
-   söyle; önem uydurma.
+   söyle; önem uydurma. Her satır kalın kısa bir başlıkla başlar; başlığın sonuna nokta
+   koyma (`<b>Kısa başlık</b>`, `<b>Kısa başlık.</b>` değil). Uygulama başlığı ayrı satırda
+   gösterir.
 4. `<h2>Atamalar</h2>` — yalnızca sayıda kişilere ilişkin atama, görevden alma ya da görev
    yeri değişikliği kararı varsa: görev, eski ve yeni görevli tablosu (aşağıdaki "Atamalar"
    bölümü). Atama kararı yoksa bu bölümü hiç yazma.
@@ -124,7 +126,7 @@ olursa içerik düz liste gibi görünür; bu yüzden etiketleri aşağıdaki is
 
 <h2>Öne çıkanlar</h2>
 <ul>
-<li><b>Kısa başlık.</b> Açıklama; kritik bilgi <mark>vurgulu</mark>.</li>
+<li><b>Kısa başlık</b> Açıklama; kritik bilgi <mark>vurgulu</mark>.</li>
 </ul>
 
 <h2>Atamalar</h2>

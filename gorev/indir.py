@@ -23,7 +23,8 @@ HAZIR'dan sonraki satirlar:
 
 Her PDF'in metni, cikarilabiliyorsa, yanina <ad>.pdf.txt olarak yazilir (buyuk PDF'ler icin).
 Metni cikmayan (taranmis) ve 10 MB'tan buyuk PDF'lerin ilk 8 sayfasi <ad>-ilk8.pdf olarak
-ayrica kaydedilir (pypdf, qpdf ya da mutool varsa).
+ayrica kaydedilir (pypdf, qpdf ya da mutool varsa). Arsivde (--arsiv) ayrica: metni olan PDF'te asil
+icerigi resim olan sayfalar (atama kararlari) ve HTML sayfalarina gomulu gunun resimleri OCR ile okunur.
 """
 import datetime
 import html
@@ -72,6 +73,88 @@ def coz(bayt):
     if re.search(rb'charset\s*=\s*"?utf-8', bayt[:2048], re.I):
         return bayt.decode("utf-8", "replace")
     return bayt.decode("cp1254", "replace")
+
+
+def arsiv_kipi():
+    """--arsiv ile mi calisiyor (gecmis gun). 02.12.2026'daki OCR eklemeleri yalniz arsivde calisir: gunluk
+    rutin PDF'leri kendisi okuyor ve onun suresi uzamasin."""
+    return BEKLEME == ARSIV_BEKLEME
+
+
+# 02.12.2026 (arsiv): 2000'lerin basinda bazi kararlar sayfaya resim (GIF/JPEG) olarak konmus (ornek
+# 15.04.2003, Kamu Ihale Kurulu karari). Metne cevirmede resimler tamamen kayboluyordu. Gunun kendi resimleri
+# (adi "20030415-1.gif" gibi) indirilip OCR ile okunur ve <img> etiketinin yerine yazilir.
+HTM_GORSEL = re.compile(r"""(?is)<img\b[^>]*?\bsrc\s*=\s*["']?([^"'\s>]+)[^>]*>""")
+GUNUN_GORSELI = re.compile(r"\d{8}(?:M\d+)?-\d+(?:-\d+)*\.(?:gif|jpe?g|png)", re.I)
+GORSEL_EN_AZ_BAYT = 8 * 1024  # simge, cizgi ve kucuk amblemler sayilmaz
+
+
+def gorsel_boyutu(bayt):
+    """GIF, PNG ya da JPEG basligindan (en, boy); okunamazsa (0, 0)."""
+    if bayt[:6] in (b"GIF87a", b"GIF89a"):
+        return int.from_bytes(bayt[6:8], "little"), int.from_bytes(bayt[8:10], "little")
+    if bayt[:8] == b"\x89PNG\r\n\x1a\n":
+        return int.from_bytes(bayt[16:20], "big"), int.from_bytes(bayt[20:24], "big")
+    if bayt[:2] == b"\xff\xd8":
+        i = 2
+        while i + 9 < len(bayt):
+            if bayt[i] != 0xFF:
+                i += 1
+                continue
+            if bayt[i + 1] in (0xC0, 0xC1, 0xC2, 0xC3, 0xC5, 0xC6, 0xC7, 0xC9, 0xCA, 0xCB, 0xCD, 0xCE, 0xCF):
+                return int.from_bytes(bayt[i + 7:i + 9], "big"), int.from_bytes(bayt[i + 5:i + 7], "big")
+            i += 2 + int.from_bytes(bayt[i + 2:i + 4], "big")
+    return 0, 0
+
+
+def gorsel_ocr(bayt, uzanti):
+    """Resim dosyasini tesseract (Turkce) ile okur; arac yoksa, hak bittiyse ya da basarisizsa bos doner."""
+    tes = shutil.which("tesseract")
+    if not tes or OCR_KALAN[0] <= 0:
+        return ""
+    import tempfile
+    OCR_KALAN[0] -= 1
+    with tempfile.TemporaryDirectory() as gecici:
+        yol = os.path.join(gecici, "g" + uzanti)
+        with open(yol, "wb") as f:
+            f.write(bayt)
+        try:
+            r = subprocess.run([tes, yol, "stdout", "-l", "tur"], check=True, timeout=120, capture_output=True)
+        except (OSError, subprocess.SubprocessError):
+            return ""
+    return r.stdout.decode("utf-8", "replace").strip()
+
+
+def gorselleri_oku(sayfa, taban, indirici=None, ocr=None):
+    """Sayfadaki gunun resimlerini OCR ile okuyup <img> yerine yazar (yalniz arsivde ve tesseract varsa).
+
+    Kucuk resim, baska siteden gelen resim ya da okunamayan resim oldugu gibi kalir (metne cevirmede duser).
+    [indirici] ve [ocr] deneme icindir.
+    """
+    if not ocr and not (arsiv_kipi() and shutil.which("tesseract")):
+        return sayfa
+    indirici = indirici or indir
+    ocr = ocr or gorsel_ocr
+
+    def oku(m):
+        src = html.unescape(m.group(1))
+        ad = src.rsplit("/", 1)[-1]
+        if not GUNUN_GORSELI.fullmatch(ad) or (re.match(r"https?:", src) and "resmigazete.gov.tr" not in src):
+            return m.group(0)
+        try:
+            bayt = indirici(src if re.match(r"https?:", src) else taban + src, deneme=2)
+        except (urllib.error.URLError, OSError):
+            return m.group(0)
+        en, boy = gorsel_boyutu(bayt)
+        if len(bayt) < GORSEL_EN_AZ_BAYT or en < 300 or boy < 150:
+            return m.group(0)
+        metin = ocr(bayt, os.path.splitext(ad)[1].lower())
+        if len(metin) < 20:
+            return m.group(0)
+        return ("<p>[OCR ile okundu: görsel %s; ad ve sayılarda okuma hatası olabilir]</p><p>%s</p>"
+                % (ad, html.escape(metin).replace("\n", "<br>")))
+
+    return HTM_GORSEL.sub(oku, sayfa)
 
 
 def metne_cevir(sayfa, taban):
@@ -262,15 +345,110 @@ def pdf_ocr(yol):
     return "[OCR ile okundu: taranmış belge; ad ve sayılarda okuma hatası olabilir]\n" + metin
 
 
+# 02.12.2026: Karisik PDF. Cumhurbaskanligi atama kararlarinda baslik, karar sayisi ve imza metin katmaninda;
+# atananlarin listesi (gorev ve ad) ise sayfaya gomulu resimdir. Toplam metin PDF_METIN_ALT_SINIRI'ni gectigi
+# icin pdf_ocr hic calismiyor, ozette "Metin incelenemedi" kaliyordu. Metni kisa olup buyuk resim iceren
+# sayfa ayrica OCR ile okunur ve sonucu o sayfanin metninin altina eklenir.
+KARISIK_SAYFA_METNI = 1500  # metin katmani bundan uzun sayfa zaten okunur sayilir
+GORSEL_EN_AZ_GENISLIK = 800  # piksel; amblem ve kase gibi kucuk resimler sayilmaz
+GORSEL_EN_AZ_ALAN = 100000  # piksel kare; tek satirlik ince seritler sayilmaz
+KARISIK_COZUNURLUK = "300"  # ad ve unvanlardaki Turkce harfler icin taranmis PDF'tekinden yuksek
+KARISIK_SAYFA = 40  # bir PDF'te OCR ile okunacak en cok karisik sayfa (24 kararlik gun 12 sayfa)
+
+
+def _buyuk_gorsel(kaynak, derinlik=0):
+    """Sayfanin (ya da icindeki form nesnesinin) kaynaklarinda metin tasiyabilecek buyuklukte resim var mi."""
+    if kaynak is None or derinlik > 3:
+        return False
+    xo = kaynak.get_object().get("/XObject")
+    if xo is None:
+        return False
+    for ref in xo.get_object().values():
+        nesne = ref.get_object()
+        tur = nesne.get("/Subtype")
+        if tur == "/Image":
+            en, boy = int(nesne.get("/Width", 0)), int(nesne.get("/Height", 0))
+            if en >= GORSEL_EN_AZ_GENISLIK and en * boy >= GORSEL_EN_AZ_ALAN:
+                return True
+        elif tur == "/Form" and _buyuk_gorsel(nesne.get("/Resources"), derinlik + 1):
+            return True
+    return False
+
+
+def gorselli_sayfalar(yol):
+    """Buyuk resim iceren sayfalarin numaralari (1'den baslar). pypdf yoksa ya da PDF okunamazsa bos liste."""
+    try:
+        from pypdf import PdfReader  # yoksa ImportError
+        sayfalar = PdfReader(yol).pages
+    except Exception:
+        return []
+    sonuc = []
+    for no, sayfa in enumerate(sayfalar, 1):
+        try:
+            if _buyuk_gorsel(sayfa.get("/Resources")):
+                sonuc.append(no)
+        except Exception:  # bozuk sayfa nesnesi: o sayfa atlanir
+            continue
+    return sonuc
+
+
+def sayfa_ocr(yol, no):
+    """Tek sayfayi KARISIK_COZUNURLUK ile goruntuye cevirip OCR ile okur; olmazsa bos doner."""
+    ppm, tes = shutil.which("pdftoppm"), shutil.which("tesseract")
+    if not (ppm and tes) or OCR_KALAN[0] <= 0:
+        return ""
+    import tempfile
+    with tempfile.TemporaryDirectory() as gecici:
+        try:
+            subprocess.run([ppm, "-r", KARISIK_COZUNURLUK, "-gray", "-f", str(no), "-l", str(no), "-png", yol,
+                            os.path.join(gecici, "s")],
+                           check=True, timeout=120, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        except (OSError, subprocess.SubprocessError):
+            return ""
+        parcalar = []
+        for ad in sorted(os.listdir(gecici)):
+            OCR_KALAN[0] -= 1
+            try:
+                r = subprocess.run([tes, os.path.join(gecici, ad), "stdout", "-l", "tur"],
+                                   check=True, timeout=120, capture_output=True)
+                parcalar.append(r.stdout.decode("utf-8", "replace"))
+            except (OSError, subprocess.SubprocessError):
+                continue
+    return "\n".join(parcalar).strip()
+
+
+def karisik_ocr(yol, metin, ocr=None):
+    """Metin katmani olan PDF'te, metni kisa ve buyuk resim iceren sayfalari OCR ile de okur.
+
+    [metin] pdftotext ciktisidir; sayfalar form feed (\\f) ile ayrilir. OCR sonucu, ilgili sayfanin metninin
+    hemen altina isaretle eklenir; metin katmani (karar sayisi, tarih, imza) oldugu gibi kalir. Okunacak sayfa
+    yoksa ya da OCR yapilamazsa [metin] degismeden doner. [ocr] deneme icindir (varsayilan sayfa_ocr).
+    """
+    ocr = ocr or sayfa_ocr
+    sayfa_metinleri = metin.split("\f")
+    adaylar = [no for no in gorselli_sayfalar(yol)
+               if no <= len(sayfa_metinleri) and len(sayfa_metinleri[no - 1].strip()) < KARISIK_SAYFA_METNI]
+    eklenen = 0
+    for no in adaylar[:KARISIK_SAYFA]:
+        okunan = ocr(yol, no)
+        if len(okunan) < 20:
+            continue
+        sayfa_metinleri[no - 1] = (sayfa_metinleri[no - 1].rstrip() + "\n\n[OCR ile okundu: sayfa %d, sayfadaki "
+                                   "görüntü; ad ve sayılarda okuma hatası olabilir]\n%s\n" % (no, okunan))
+        eklenen += 1
+    return "\f".join(sayfa_metinleri) if eklenen else metin
+
+
 def duzeltme_secildi(tarih):
     """27.11.2026: arsiv.py bu gunu "Metni incelenemedi" duzeltmesi icin sectiyse (yalniz --arsiv kipinde)
-    ozet var olsa da gun yeniden indirilir ve ozet yeniden yazilir."""
+    ozet var olsa da gun yeniden indirilir ve ozet yeniden yazilir. 02.12.2026: ikinci tur ("duzeltme2")."""
     if BEKLEME != ARSIV_BEKLEME:
         return False
     import json
     try:
         with open(os.path.join(KOK, "arsiv", "durum.json"), encoding="utf-8") as f:
-            return json.load(f).get("gunler", {}).get(tarih, {}).get("duzeltme", 0) > 0
+            kayit = json.load(f).get("gunler", {}).get(tarih, {})
+        return kayit.get("duzeltme", 0) > 0 or kayit.get("duzeltme2", 0) > 0
     except (OSError, ValueError, AttributeError):
         return False
 
@@ -331,11 +509,14 @@ def pdf_metni(yol):
     if not metin.strip():
         try:
             from pypdf import PdfReader  # yoksa ImportError
-            metin = "\n\n".join((sayfa.extract_text() or "") for sayfa in PdfReader(yol).pages)
+            # sayfalar pdftotext'teki gibi form feed ile ayrilir (karisik_ocr sayfa sayfa bakar)
+            metin = "\f".join((sayfa.extract_text() or "") for sayfa in PdfReader(yol).pages)
         except Exception:  # modul yok ya da PDF okunamadi
             metin = ""
     if len(metin.strip()) < PDF_METIN_ALT_SINIRI:
         metin = pdf_ocr(yol) or metin  # 27.11.2026: taranmis PDF
+    elif arsiv_kipi():
+        metin = karisik_ocr(yol, metin)  # 02.12.2026: metni olan ama asil icerigi resim olan sayfalar
     if len(metin.strip()) < PDF_METIN_ALT_SINIRI:
         if os.path.exists(hedef):
             os.remove(hedef)
@@ -395,7 +576,7 @@ def kaydet(taban, cikti, ad):
         return None
     sayfa = coz(bayt)
     with open(os.path.join(cikti, os.path.splitext(ad)[0] + ".txt"), "w", encoding="utf-8") as f:
-        f.write(metne_cevir(sayfa, taban))
+        f.write(metne_cevir(gorselleri_oku(sayfa, taban), taban))
     return sayfa
 
 
@@ -406,7 +587,7 @@ def sayi_indir(fihrist, taban, cikti, fihrist_adi, hatalar, ekler):
     sayfasinda baglanti olarak durur; bu yuzden her HTML maddenin icindeki ekler de indirilir.
     """
     with open(os.path.join(cikti, fihrist_adi), "w", encoding="utf-8") as f:
-        f.write(metne_cevir(fihrist, taban))
+        f.write(metne_cevir(gorselleri_oku(fihrist, taban), taban))  # eski yillarda butun sayi fihristte
 
     maddeler = list(dict.fromkeys(MADDE.findall(fihrist)))
     gorulen = set(a.lower() for a in maddeler)
