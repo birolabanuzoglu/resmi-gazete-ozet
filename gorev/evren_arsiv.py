@@ -113,7 +113,7 @@ def metin_icerigi_hazirla(klasor: Path, tarih: str, talimat: str, maks_karakter:
         f"ÖNEMLİ UYARI: TALIMAT.md içindeki tarih, sayı ve madde örnekleri YALNIZCA HTML yapısını "
         f"göstermek içindir. O örnek metinleri ASLA kopyalama; içeriği yalnızca aşağıda verilen "
         f"{tarih} tarihli gerçek Resmî Gazete belgelerinden oluştur.\n\n"
-        f"OKUNAMAYAN MADDE KURALI: Fihristteki her maddeyi yaz. Metni verilmeyen ya da okunamayan maddede başlığı fihristten AYNEN yaz (asla 'Madde 1' gibi yazma), kurumunu ve türünü başlıktan çıkar, başlıktan anlaşılanı tek cümleyle ver ve 'Tam metin bu özette incelenemedi; ayrıntı için resmî metne bakın.' ekle. Metnin yalnızca başı verildiyse (kısaltıldı işareti) o kısma dayanarak özetle ve 'Özet metnin ilk bölümüne dayanır.' ekle. [OCR ile okundu] işaretli metinde ad ve sayıları dikkatle aktar.\n\n"
+        f"OKUNAMAYAN MADDE KURALI: Fihristteki her maddeyi yaz. Metni verilmeyen ya da okunamayan maddede başlığı fihristten AYNEN yaz (asla 'Madde 1' gibi yazma), kurumunu ve türünü başlıktan çıkar, başlıktan anlaşılanı tek cümleyle ver ve 'Tam metin bu özette incelenemedi; ayrıntı için resmî metne bakın.' ekle. Metnin yalnızca başı verildiyse (kısaltıldı işareti) o kısma dayanarak özetle ve 'Özet metnin ilk bölümüne dayanır.' ekle. [OCR ile okundu] işaretli metinde ad ve sayıları dikkatle aktar. Atama kararlarında [OCR ile okundu] metnindeki görev ve adları Atamalar tablosuna aktar; harfleri seçilemeyen adı tahmin etme, o satıra 'okunamadı' yaz.\n\n"
         f"=== gorev/TALIMAT.md ===\n{talimat}\n=== TALİMAT SONU ===\n\n"
         f"=== {tarih} TARİHLİ GERÇEK RESMÎ GAZETE BELGELERİ ==="
     ]
@@ -283,6 +283,20 @@ def isaret_satiri(cikti: str) -> str:
     return satirlar[0].strip() if satirlar else ""
 
 
+def duzeltme_secimi(cikti: str) -> bool:
+    """02.12.2026: arsiv.py sonraki ciktisinda DUZELTME satiri varsa gun "Metni incelenemedi" duzeltmesi icin
+    secilmistir: ozeti zaten vardir, atlanmaz, yeniden yazilir."""
+    return any(s.strip().startswith("DUZELTME") for s in (cikti or "").splitlines())
+
+
+def geri_al(hedef_html: Path, eski_ozet) -> None:
+    """Basarisiz denemeden sonra: duzeltmede eski ozet geri yazilir (silinmez), yeni gunde yarim dosya silinir."""
+    if eski_ozet is not None:
+        hedef_html.write_bytes(eski_ozet)
+    elif hedef_html.exists():
+        hedef_html.unlink()
+
+
 def main() -> int:
     # 01.12.2026: 1 Aralik tarih korumasi kullanicinin istegiyle kaldirildi.
     evren_key = os.environ.get("EVREN_API_KEY", "").strip()
@@ -331,7 +345,9 @@ def main() -> int:
 
         tarih = ilk_satir.split()[1]
         hedef_html = OZETLER_DIZINI / f"{tarih}.html"
-        if hedef_html.exists():
+        duzeltme_kipi = duzeltme_secimi(cikti)
+        eski_ozet = hedef_html.read_bytes() if duzeltme_kipi and hedef_html.exists() else None
+        if hedef_html.exists() and not duzeltme_kipi:
             print(f"[{tarih}] Zaten oluşturulmuş, atlanıyor.")
             continue
 
@@ -394,8 +410,7 @@ def main() -> int:
                 print(f"[denetle.py {duzeltme + 1}. tur {tarih}]\n{denetim}")
 
             if "DENETIM_TAMAM" not in denetim:
-                if hedef_html.exists():
-                    hedef_html.unlink()
+                geri_al(hedef_html, eski_ozet)
                 hata_satiri = next((s for s in denetim.splitlines() if "HATA" in s), "denetim hatası")
                 print(f"[{tarih}] denetim gecmedi ({hata_satiri[:80]}): gun isaretlenmedi, sonraki turda yeniden denenecek")
                 continue
@@ -415,19 +430,16 @@ def main() -> int:
                 time.sleep(3)
 
         except GunlukKotaDolduHatasi as exc:
-            if hedef_html.exists():
-                hedef_html.unlink()
+            geri_al(hedef_html, eski_ozet)
             print(f"\nBilgi: {exc} Yarın kota yenilendiğinde devam edilecek.")
             return 0
         except GeciciApiHatasi as exc:
-            if hedef_html.exists():
-                hedef_html.unlink()
+            geri_al(hedef_html, eski_ozet)
             print(f"[{tarih}] Geçici yoğunluk, sonra tekrar denenecek: {exc}")
             YOGUN_MODELLER.clear()
             time.sleep(15)
         except Exception as exc:
-            if hedef_html.exists():
-                hedef_html.unlink()
+            geri_al(hedef_html, eski_ozet)
             print(f"[{tarih}] Hata: {exc}", file=sys.stderr)
             print(f"[{tarih}] gecici hata: gun isaretlenmedi, sonraki turda yeniden denenecek (en cok 5 deneme)")
 
