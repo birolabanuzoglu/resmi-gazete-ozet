@@ -51,6 +51,9 @@ MESGUL_DAKIKA = 40
 DUZELTME_SON = "20261110"  # arsiv ozetlerinin son gunu; sonrasi gunluk rutinindir
 DUZELTME_IZI = re.compile(r"incelenemedi|incelenememi|dahil edilemedi|dahil edilememi|okunamad|erişilemedi|"
                           r"ulaşılamadı|metni (?:verilmedi|alınamadı|mevcut değil|bulunmuyor|sağlanmadı)", re.I)
+# 02.12.2026: Talimatin karsilastirma tablosunda istedigi "Onceki metne ulasilamadi" ifadesi okunamayan icerik
+# degildir (eski metin bulunamadi demektir); iz sayilmaz. Sayildigi icin 463 gun bos yere duzeltmeye seciliyordu.
+IZ_DISI = re.compile(r"önceki metne ulaşılamad\w*", re.I)
 # 02.12.2026: Ikinci duzeltme turu. Ilk turda secilen gunun "duzeltme" kaydi hemen 1 oluyordu; Evren ve Karinca
 # ozeti zaten olan gunu "zaten olusturulmus" diye atladigi icin secilen 2.876 gunun yalniz 127'si yeniden
 # yazildi. Atama kararlarindaki resimler de OCR'a girmiyordu (indir.karisik_ocr). Ikinci turda secimde
@@ -65,13 +68,18 @@ def ozet_izi(ham):
     return hashlib.sha1(ham).hexdigest()[:12]
 
 
+def okunamaz(metin):
+    """Metinde okunamayan madde izi var mi ("Onceki metne ulasilamadi" haric; bkz. IZ_DISI)."""
+    return bool(DUZELTME_IZI.search(IZ_DISI.sub("", metin)))
+
+
 def atama_okunamadi(metin):
     """Ozette okunamayan atama karari var mi: Atamalar bolumunde ya da "atama" gecen ayni paragraf, madde
     ya da satirda okunamadi izi (eski ozetlerde Atamalar bolumu yok)."""
     m = ATAMALAR_BOLUMU.search(metin)
-    if m and DUZELTME_IZI.search(m.group(1)):
+    if m and okunamaz(m.group(1)):
         return True
-    return any(re.search(r"atama", b, re.I) and DUZELTME_IZI.search(b)
+    return any(re.search(r"atama", b, re.I) and okunamaz(b)
                for b in re.split(r"</(?:p|li|tr|h3)>", metin, flags=re.I))
 
 
@@ -96,7 +104,7 @@ def duzeltilecekler(veri):
         if secim and kayit.get("duzeltme2_iz") != ozet_izi(ham):
             continue  # secildikten sonra yeniden yazildi: bu turda bitti
         metin = ham.decode("utf-8", "replace")
-        if DUZELTME_IZI.search(metin):
+        if okunamaz(metin):
             (atama if atama_okunamadi(metin) else diger).append(t)
     return atama + diger
 
