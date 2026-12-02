@@ -462,6 +462,11 @@ function isPersonnelTitle(title) {
   const t = low(title);
   return PERSONNEL_WORDS.some(w => t.includes(w)) || (t.includes("yönetmeli") && PERSONNEL_REG_WORDS.some(w => t.includes(w)));
 }
+/** Kadro ihdas, iptal ya da değişiklik cetveli olan karar/kararname mi (başlıktan; norm kadro yönetmelikleri hariç; uygulamadakiyle aynı) */
+function isCadreTable(title) {
+  const t = low(title);
+  return t.includes("kadro") && /ihdas|iptal|değişiklik|pozisyon/.test(t) && t.includes("karar") && !t.includes("yönetmeli") && !t.includes("norm kadro");
+}
 const isPersonnelMarker = el => tag(el) === "p" && /^personel mevzuatı[.:]?$/.test(low(el.textContent.trim())) && el.children.length === 1;
 
 function itemParts(item) {
@@ -584,6 +589,10 @@ function itemHtml(item, g, n, archive) {
       `<div class="body">${d.html}</div></details>`;
   } else if (ek) s += `<div class="ek-row">${ek}</div>`;
   if (rec) s += noteBox(rec.note);
+  // İş 14 (madde 5; patron kararı 02.12.2026): kadro cetveli olan kararlar; cetvel resmî metinde taranmış sayfa olduğu için sayı verilmez
+  if (isCadreTable(item.title)) {
+    s += `<a class="kadro-not" href="${esc(item.href)}" target="_blank" rel="noopener">📋 <b>Kadro cetveli</b> · Cetvel resmî metinde taranmış sayfa olarak yayımlandı; kadro sayıları için resmî metni açın <b>›</b></a>`;
+  }
   const kind = /\.pdf(\?|$)/i.test(item.href) ? "PDF" : "HTM";
   s += `<div class="item-actions">` +
     (/^https?:\/\//.test(item.href) ? `<a class="src" href="${esc(item.href)}" target="_blank" rel="noopener"><span class="tag">${kind}</span>Tam metin</a>` : "<span></span>") +
