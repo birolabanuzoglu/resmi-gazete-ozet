@@ -413,6 +413,18 @@ def geri_al(hedef_html: Path, eski_ozet) -> None:
         hedef_html.unlink()
 
 
+TUR_ZAMAN_BUTCESI = 33 * 60  # yeni gune bu sureden sonra baslanmaz (is akisi zaman asimi 75 dk)
+
+
+def yeniden_baslat_isaretle() -> None:
+    """Is akisina 'bu tur saglikli bitti, is ve kota varsa yenisini baslat' bilgisini verir."""
+    yol = os.environ.get("GITHUB_OUTPUT")
+    if not yol:
+        return
+    with open(yol, "a", encoding="utf-8") as f:
+        f.write("yeniden=evet\n")
+
+
 def main() -> int:
     # 01.12.2026: 1 Aralik tarih korumasi kullanicinin istegiyle kaldirildi.
     evren_key = os.environ.get("EVREN_API_KEY", "").strip()
@@ -442,8 +454,9 @@ def main() -> int:
     indirme_hatasi = 0
     baslangic = time.monotonic()
     while tamamlanan < hedef_adet:
-        if time.monotonic() - baslangic > 38 * 60:
-            print("Tur zaman butcesi (38 dk) doldu; sonraki saatlik tur devam edecek.")
+        if time.monotonic() - baslangic > TUR_ZAMAN_BUTCESI:
+            print("Tur zaman butcesi doldu; is akisi yeni bir tur baslatacak.")
+            yeniden_baslat_isaretle()
             break
         calistir(["git", "pull", "--rebase", "origin", "main"])
         _, cikti = calistir([sys.executable, "gorev/arsiv.py", "sonraki"])
@@ -567,6 +580,9 @@ def main() -> int:
             geri_al(hedef_html, eski_ozet)
             print(f"[{tarih}] Hata: {exc}", file=sys.stderr)
             print(f"[{tarih}] gecici hata: gun isaretlenmedi, sonraki turda yeniden denenecek (en cok 5 deneme)")
+    else:
+        # while kosulu bozulmadan bitti: tur hedef gun sayisina ulasti
+        yeniden_baslat_isaretle()
 
     return 0
 

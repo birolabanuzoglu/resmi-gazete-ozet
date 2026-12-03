@@ -1,6 +1,6 @@
 name: Arsiv Dalga Baslat
 
-# Karinca ve Evren arsiv turlarini saatte bir toplu (paralel) baslatir; bilgisayardan bagimsiz, GitHub'da calisir.
+# Karinca ve Evren arsiv turlarini saatte bir kontrol eder, hedef tur sayisina tamamlar (paralel); bilgisayardan bagimsiz, GitHub'da calisir.
 # Durdurmak icin: depoda arsiv/DURDUR dosyasi olustur (icerigi onemsiz) ya da bu is akisini Actions sekmesinden kapat.
 # Kendiliginden durur: kalan gun <= 30 ise; bir sistemin yoklama turu 5 dakika icinde biterse (gunluk kota dolu,
 # anahtar sorunu, kredi kilidi...) o sistemin gerisi baslatilmaz.
@@ -11,14 +11,14 @@ on:
   workflow_dispatch:
     inputs:
       karinca:
-        description: 'Baslatilacak Karinca turu sayisi'
+        description: 'Ayni anda calisacak Karinca turu sayisi (yalniz eksikler baslatilir)'
         required: false
         default: '8'
         type: string
       evren:
-        description: 'Baslatilacak Evren turu sayisi'
+        description: 'Ayni anda calisacak Evren turu sayisi (yalniz eksikler baslatilir)'
         required: false
-        default: '8'
+        default: '10'
         type: string
 
 permissions:
@@ -60,14 +60,29 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           KARINCA: ${{ inputs.karinca || '8' }}
-          EVREN: ${{ inputs.evren || '8' }}
+          EVREN: ${{ inputs.evren || '10' }}
         run: |
           set +e
           # Bir sistem icin once tek tur (yoklama) baslatir. 5 dakika icinde bitiyorsa (normal bir tur >= 38 dk surer)
           # sistem calisamiyor demektir; gerisi baslatilmaz. Calisiyorsa kalan turlar 20 sn arayla baslatilir.
           dalga() {
-            ad="$1"; dosya="$2"; sayi="$3"; gun="$4"
+            ad="$1"; dosya="$2"; hedef="$3"; gun="$4"
+            if [ "$hedef" -lt 1 ]; then return 0; fi
+            # Hedef, ayni anda calisacak tur sayisidir: yalniz eksik kadar baslatilir (ustune eklenmez).
+            aktif=$(gh run list --workflow "$dosya" --limit 100 --json status \
+                    --jq '[.[] | select(.status=="in_progress" or .status=="queued" or .status=="waiting" or .status=="pending")] | length')
+            aktif=${aktif:-0}
+            sayi=$((hedef - aktif))
+            echo "$ad: hedef $hedef tur, calisan $aktif, baslatilacak $sayi"
             if [ "$sayi" -lt 1 ]; then return 0; fi
+            if [ "$aktif" -gt 0 ]; then
+              echo "$ad: calisan tur var (sistem saglikli); eksik $sayi tur yoklamasiz baslatiliyor"
+              for i in $(seq 1 "$sayi"); do
+                gh workflow run "$dosya" --ref main -f gun_sayisi="$gun" || true
+                sleep 20
+              done
+              return 0
+            fi
             once=$(date -u +%Y-%m-%dT%H:%M:%SZ)
             if ! gh workflow run "$dosya" --ref main -f gun_sayisi="$gun"; then
               echo "$ad: yoklama turu baslatilamadi; gerisi atlandi"

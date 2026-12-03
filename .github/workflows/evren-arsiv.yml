@@ -13,6 +13,7 @@ on:
 
 permissions:
   contents: write
+  actions: write   # tur bitince yeni tur baslatabilmek icin
 
 concurrency:
   # Zamanlanmis turlar tek grupta sirayla calisir; elle baslatilan her tur kendi grubunda, yani
@@ -23,7 +24,7 @@ concurrency:
 jobs:
   evren-arsiv-uret:
     runs-on: ubuntu-latest
-    timeout-minutes: 55
+    timeout-minutes: 75
     steps:
       - uses: actions/checkout@v4
         with:
@@ -41,6 +42,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
       - name: Evren hizli modeller ile arsiv uret
+        id: uret
         env:
           EVREN_API_KEY: ${{ secrets.EVREN_API_KEY }}
           EVREN_API_KEY_2: ${{ secrets.EVREN_API_KEY_2 }}
@@ -52,3 +54,22 @@ jobs:
           EVREN_API_KEY_8: ${{ secrets.EVREN_API_KEY_8 }}
           GUN_SAYISI: ${{ inputs.gun_sayisi || '25' }}
         run: python -u gorev/evren_arsiv.py
+      # Tur saglikli bitince (zaman butcesi ya da gun hedefi) is ve kota varsa kendi yerine yenisini baslatir;
+      # boylece Dalga'nin actigi turlar saatlik zamanlayiciyi beklemeden surekli doner.
+      # Baslatmaz: gunluk kota/kredi bitti, arsiv bitti, hata ya da iptal (cikti yazilmaz), arsiv/DURDUR var, kalan <= 30.
+      - name: Is ve kota varsa yeni tur baslat
+        if: always() && steps.uret.outputs.yeniden == 'evet'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          rm -rf .git/rebase-merge .git/rebase-apply
+          git fetch -q origin main && git reset -q --hard origin/main || true
+          if [ -f arsiv/DURDUR ]; then
+            echo "arsiv/DURDUR var: yeni tur baslatilmayacak"; exit 0
+          fi
+          kalan=$(python3 gorev/arsiv.py durum 2>/dev/null | sed -n 's/^KALAN \([0-9]*\).*/\1/p' | head -1)
+          echo "kalan gun: ${kalan:-bilinmiyor}"
+          if [ -n "$kalan" ] && [ "$kalan" -le 30 ]; then
+            echo "kalan gun <= 30: yeni tur baslatilmayacak"; exit 0
+          fi
+          gh workflow run evren-arsiv.yml --ref main && echo "yeni tur baslatildi"
