@@ -145,7 +145,10 @@ def uret(kok=None):
         if TETIK.search(baslik):
             degisiklikli.add(k)
     # En az iki kayıt ve en az bir değişiklik/kaldırma kaydı (aynı başlıkla her gün çıkan yayınlar zincir değildir)
-    zincir = {k: sorted(set(v), key=lambda x: (x[0], x[2]), reverse=True) for k, v in zincir.items()
+    # Sıralama anahtarı tam kayıttır: aynı gün ve aynı başlıklı kayıtlar kümenin (set) karma sırasına kalmasın; yoksa
+    # aynı girdiden her çalıştırmada farklı dosya çıkar ve her yayında gereksiz değişiklik oluşur.
+    zincir = {k: sorted(set(v), key=lambda x: (x[0], x[2], x[1] or "", x[3] or ""), reverse=True)
+              for k, v in zincir.items()
               if k in degisiklikli and len({(x[0], x[2]) for x in v}) >= 2}
     # 2) Düzeltmeler
     atif = re.compile(r"(\d{1,2})/(\d{1,2})/(\d{4})\s+Tarihli\s+ve\s+(.+?)\s+Sayılı", re.I)
