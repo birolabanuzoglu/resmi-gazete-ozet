@@ -44,5 +44,11 @@ jobs:
         env:
           EVREN_API_KEY: ${{ secrets.EVREN_API_KEY }}
           EVREN_API_KEY_2: ${{ secrets.EVREN_API_KEY_2 }}
+          EVREN_API_KEY_3: ${{ secrets.EVREN_API_KEY_3 }}
+          EVREN_API_KEY_4: ${{ secrets.EVREN_API_KEY_4 }}
+          EVREN_API_KEY_5: ${{ secrets.EVREN_API_KEY_5 }}
+          EVREN_API_KEY_6: ${{ secrets.EVREN_API_KEY_6 }}
+          EVREN_API_KEY_7: ${{ secrets.EVREN_API_KEY_7 }}
+          EVREN_API_KEY_8: ${{ secrets.EVREN_API_KEY_8 }}
           GUN_SAYISI: ${{ inputs.gun_sayisi || '25' }}
         run: python -u gorev/evren_arsiv.py

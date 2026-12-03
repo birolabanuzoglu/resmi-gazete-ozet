@@ -16,9 +16,43 @@ EVREN_API_BASE = "https://evren-llmapi.ssyz.org.tr/v1"
 EVREN_MODELLER = ["deepseek-v4.1-flash", "qwen3.8-flash-next", "gemma-4-31b"]
 YOGUN_MODELLER: set[str] = set()
 SARTLAR_ONAYLANDI = False
-# 03.12.2026: Ana hesabin gunluk token kotasi dolunca siradaki (yedek) hesabin anahtarina gecilir.
-AKTIF_ANAHTAR: list[str] = []
-YEDEK_ANAHTARLAR: list[str] = []
+# 03.12.2026: Birden cok Evren hesabi (EVREN_API_KEY, EVREN_API_KEY_2, _3 ...). Her calisma farkli bir
+# anahtarla baslar (GITHUB_RUN_NUMBER'a gore), boylece paralel turlar hesaplara dagilir. Bir anahtarin gunluk
+# kotasi ya da kredisi bitince (ya da anahtar gecersizse) o calismada birakilir, siradakine gecilir.
+ANAHTARLAR: list[str] = []
+TUKENEN_ANAHTARLAR: set[str] = set()
+AKTIF_INDEKS = [0]
+KREDI_IZI = re.compile(r"credit|kredi|balance|bakiye|insufficient", re.I)
+
+
+def anahtarlari_topla(ortam, ana: str) -> list[str]:
+    """Ana anahtar + EVREN_API_KEY_<n> (n sirayla) anahtarlari; bos ve yinelenenler atlanir."""
+    ek = []
+    for ad, deger in ortam.items():
+        m = re.fullmatch(r"EVREN_API_KEY_(\d+)", ad)
+        if m and (deger or "").strip():
+            ek.append((int(m.group(1)), deger.strip()))
+    sonuc = [ana]
+    for _, deger in sorted(ek):
+        if deger not in sonuc:
+            sonuc.append(deger)
+    return sonuc
+
+
+def aktif_anahtar(varsayilan: str) -> str:
+    return ANAHTARLAR[AKTIF_INDEKS[0]] if ANAHTARLAR else varsayilan
+
+
+def anahtar_degistir(kullanilan: str) -> str | None:
+    """Anahtari bu calismada tukenmis sayar ve sirada kalan anahtari secer; kalmadiysa None doner."""
+    TUKENEN_ANAHTARLAR.add(kullanilan)
+    n = len(ANAHTARLAR)
+    for adim in range(1, n + 1):
+        aday = (AKTIF_INDEKS[0] + adim) % n
+        if ANAHTARLAR[aday] not in TUKENEN_ANAHTARLAR:
+            AKTIF_INDEKS[0] = aday
+            return ANAHTARLAR[aday]
+    return None
 
 
 class GunlukKotaDolduHatasi(Exception):
@@ -152,8 +186,7 @@ def metin_icerigi_hazirla(klasor: Path, tarih: str, talimat: str, maks_karakter:
 
 
 def evren_cagir(evren_key: str, mesajlar: list[dict]) -> str:
-    if AKTIF_ANAHTAR:
-        evren_key = AKTIF_ANAHTAR[0]
+    evren_key = aktif_anahtar(evren_key)
     evren_sartlari_onayla(evren_key)
 
     basliklar = {
@@ -207,21 +240,38 @@ def evren_cagir(evren_key: str, mesajlar: list[dict]) -> str:
                 hata_metni = yanit.text
                 yanit.close()
                 if "daily_token_limit_exceeded" in hata_metni:
-                    if YEDEK_ANAHTARLAR:
-                        evren_key = YEDEK_ANAHTARLAR.pop(0)
-                        AKTIF_ANAHTAR[:] = [evren_key]
+                    yeni = anahtar_degistir(evren_key)
+                    if yeni:
+                        evren_key = yeni
                         basliklar["Authorization"] = f"Bearer {evren_key}"
                         basliklar["X-API-Key"] = evren_key
                         SARTLAR_ONAYLANDI = False
                         evren_sartlari_onayla(evren_key)
-                        print("  -> Ana hesabın günlük kotası doldu, yedek hesaba geçildi.")
+                        print(f"  -> Bir hesabın günlük kotası doldu, sıradaki hesaba geçildi (kalan hesap: "
+                              f"{len(ANAHTARLAR) - len(TUKENEN_ANAHTARLAR)}).")
                         continue
-                    raise GunlukKotaDolduHatasi("Evren günlük 15M token kotası doldu.")
+                    raise GunlukKotaDolduHatasi("Evren günlük token kotası tüm hesaplarda doldu.")
                 bekle = int(yanit.headers.get("Retry-After", "30"))
                 bekle = min(max(bekle, 15), 45)
                 print(f"  -> {model} hız sınırı (429), {bekle} sn bekleniyor...")
                 time.sleep(bekle)
                 continue
+
+            # Kredisi biten (402, ya da 403'te kredi/bakiye ifadesi) ya da gecersiz (401) anahtar bu calismada
+            # birakilir; bu yuzden gun "deneme siniri"na bos yere yaklasmaz.
+            if yanit.status_code in (401, 402) or (yanit.status_code == 403 and KREDI_IZI.search(yanit.text or "")):
+                kod, govde_metni = yanit.status_code, (yanit.text or "")[:200]
+                yanit.close()
+                yeni = anahtar_degistir(evren_key)
+                print(f"  -> Hesap kullanılamıyor (HTTP {kod}: {govde_metni}); bırakıldı.")
+                if yeni:
+                    evren_key = yeni
+                    basliklar["Authorization"] = f"Bearer {evren_key}"
+                    basliklar["X-API-Key"] = evren_key
+                    SARTLAR_ONAYLANDI = False
+                    evren_sartlari_onayla(evren_key)
+                    continue
+                raise GunlukKotaDolduHatasi("Evren hesaplarının kredisi ya da günlük kotası bitti.")
 
             if yanit.status_code >= 500:
                 kod = yanit.status_code
@@ -369,11 +419,10 @@ def main() -> int:
     if not evren_key:
         print("HATA: EVREN_API_KEY tanımlı değil.", file=sys.stderr)
         return 1
-    AKTIF_ANAHTAR[:] = [evren_key]
-    yedek = os.environ.get("EVREN_API_KEY_2", "").strip()
-    if yedek and yedek != evren_key:
-        YEDEK_ANAHTARLAR[:] = [yedek]
-        print("[Evren] Yedek hesap anahtarı tanımlı (ana kota dolunca kullanılacak).")
+    ANAHTARLAR[:] = anahtarlari_topla(os.environ, evren_key)
+    # Calismalar sirayla (GITHUB_RUN_NUMBER) farkli hesapla baslar: paralel turlar hesaplara dagilir.
+    AKTIF_INDEKS[0] = int(os.environ.get("GITHUB_RUN_NUMBER", "0") or 0) % len(ANAHTARLAR)
+    print(f"[Evren] {len(ANAHTARLAR)} hesap anahtarı tanımlı; bu çalışma {AKTIF_INDEKS[0] + 1}. hesapla başlıyor.")
 
     hedef_adet = int(os.environ.get("GUN_SAYISI", "25"))
     talimat = TALIMAT_YOLU.read_text(encoding="utf-8")
