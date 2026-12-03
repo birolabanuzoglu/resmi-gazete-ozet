@@ -6,6 +6,7 @@ import subprocess
 import sys
 import time
 from pathlib import Path
+import html as _html
 import requests
 
 KOK = Path(__file__).resolve().parent.parent
@@ -283,6 +284,57 @@ def evren_cagir(evren_key: str, mesajlar: list[dict]) -> str:
     raise GeciciApiHatasi(f"Evren yanıt üretemedi: {son_hata}")
 
 
+FIHRIST_ONARIM_SINIRI = 6  # bundan fazla madde eksikse model yeniden yazar (ozet zayif demektir)
+INCELENEMEDI_CUMLESI = "Tam metin bu özette incelenemedi; ayrıntı için resmî metne bakın."
+
+
+def fihrist_onar(tarih: str, html_icerik: str, denetim: str, hedef_html: Path) -> tuple[str, str]:
+    """Denetimin tek hatasi "fihristteki N madde ozette baglantisiyla yok" ise eksik maddeleri koda ekler.
+
+    03.12.2026: Model eksik maddeyi yazsin diye 85 bin karakterlik girdiyle baska bir tur harcamamak icin.
+    Eklenen madde sessiz birakilmaz: baslik fihristten aynen alinir ve talimattaki "incelenemedi" cumlesi
+    yazilir; bu iz arsiv.DUZELTME_IZI ile eslesir, gun duzeltme kuyruguna girer ve metin (OCR dahil)
+    sonra gercekten yazilir. Baska bir HATA varsa (Maddeler bolumu yok, Mukerrer sayi yok...) dokunmaz.
+    """
+    hatalar = [s.strip() for s in denetim.splitlines() if s.strip().startswith("HATA")]
+    if not hatalar or not all(s.startswith("HATA fihristteki") for s in hatalar):
+        return html_icerik, denetim
+    try:
+        import denetle
+
+        sayilar = denetle.fihristler(tarih)
+        ozetteki = {d.lower() for d in denetle.MADDE_YOLU.findall(html_icerik)}
+        eksik: list[tuple[str, str]] = []
+        for _, metin in sayilar:
+            for dosya in dict.fromkeys(denetle.FIHRIST_MADDESI.findall(metin)):
+                if dosya.lower() in ozetteki or dosya in {e[0] for e in eksik}:
+                    continue
+                m = re.search(r"\[BAGLANTI:[^\]\n]*" + re.escape(dosya) + r"\]\s*([^\n\[]*)", metin, re.I)
+                baslik = (m.group(1).strip() if m else "")[:300] or f"Fihristteki madde ({dosya})"
+                eksik.append((dosya, baslik))
+        if not eksik or len(eksik) > FIHRIST_ONARIM_SINIRI:
+            return html_icerik, denetim
+        bolum = re.search(r"(?is)<h2[^>]*>\s*Maddeler[^<]*</h2>", html_icerik)
+        if not bolum:
+            return html_icerik, denetim
+        sonraki = re.search(r"(?i)<h2", html_icerik[bolum.end():])
+        nokta = bolum.end() + sonraki.start() if sonraki else len(html_icerik)
+        satirlar = ["", "<h3>Fihristteki diğer maddeler</h3>", ""]
+        for dosya, baslik in eksik:
+            adres = f"https://www.resmigazete.gov.tr/eskiler/{dosya[:4]}/{dosya[4:6]}/{dosya}"
+            satirlar.append(f'<p><a href="{adres}">{_html.escape(baslik, quote=False)}</a></p>')
+            satirlar.append(f"<p>{INCELENEMEDI_CUMLESI}</p>")
+            satirlar.append("")
+        yeni = html_icerik[:nokta].rstrip() + "\n" + "\n".join(satirlar) + html_icerik[nokta:]
+        hedef_html.write_text(yeni, encoding="utf-8")
+        _, yeni_denetim = calistir([sys.executable, "gorev/denetle.py", tarih, "--arsiv"])
+        print(f"[fihrist_onar {tarih}] {len(eksik)} eksik madde koda eklendi (incelenemedi izi ile)\n{yeni_denetim}")
+        return yeni, yeni_denetim
+    except Exception as exc:
+        print(f"[fihrist_onar {tarih}] atlandı: {exc}")
+        return html_icerik, denetim
+
+
 def isaret_satiri(cikti: str) -> str:
     """arsiv.py sonraki ciktisinda ARSIV_TARIHI / ARSIV_BITTI satirini bulur.
 
@@ -407,6 +459,9 @@ def main() -> int:
             hedef_html.write_text(html_icerik, encoding="utf-8")
             _, denetim = calistir([sys.executable, "gorev/denetle.py", tarih, "--arsiv"])
             print(f"[denetle.py {tarih}]\n{denetim}")
+            # Duzeltme kipinde onarim yapilmaz: yeni cikti eskisinden zayifsa geri_al eski ozeti korur.
+            if not duzeltme_kipi:
+                html_icerik, denetim = fihrist_onar(tarih, html_icerik, denetim, hedef_html)
 
             duzeltme = 0
             # Ilk duzeltme HATA ya da UYARI icin; sonraki duzeltmeler (toplam en cok 3 tur) yalnizca HATA icin.
@@ -427,6 +482,8 @@ def main() -> int:
                 _, denetim = calistir([sys.executable, "gorev/denetle.py", tarih, "--arsiv"])
                 duzeltme += 1
                 print(f"[denetle.py {duzeltme + 1}. tur {tarih}]\n{denetim}")
+                if not duzeltme_kipi:
+                    html_icerik, denetim = fihrist_onar(tarih, html_icerik, denetim, hedef_html)
 
             if "DENETIM_TAMAM" not in denetim:
                 geri_al(hedef_html, eski_ozet)
