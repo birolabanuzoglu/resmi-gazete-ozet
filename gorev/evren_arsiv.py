@@ -15,6 +15,9 @@ EVREN_API_BASE = "https://evren-llmapi.ssyz.org.tr/v1"
 EVREN_MODELLER = ["deepseek-v4.1-flash", "qwen3.8-flash-next", "gemma-4-31b"]
 YOGUN_MODELLER: set[str] = set()
 SARTLAR_ONAYLANDI = False
+# 03.12.2026: Ana hesabin gunluk token kotasi dolunca siradaki (yedek) hesabin anahtarina gecilir.
+AKTIF_ANAHTAR: list[str] = []
+YEDEK_ANAHTARLAR: list[str] = []
 
 
 class GunlukKotaDolduHatasi(Exception):
@@ -148,6 +151,8 @@ def metin_icerigi_hazirla(klasor: Path, tarih: str, talimat: str, maks_karakter:
 
 
 def evren_cagir(evren_key: str, mesajlar: list[dict]) -> str:
+    if AKTIF_ANAHTAR:
+        evren_key = AKTIF_ANAHTAR[0]
     evren_sartlari_onayla(evren_key)
 
     basliklar = {
@@ -201,6 +206,15 @@ def evren_cagir(evren_key: str, mesajlar: list[dict]) -> str:
                 hata_metni = yanit.text
                 yanit.close()
                 if "daily_token_limit_exceeded" in hata_metni:
+                    if YEDEK_ANAHTARLAR:
+                        evren_key = YEDEK_ANAHTARLAR.pop(0)
+                        AKTIF_ANAHTAR[:] = [evren_key]
+                        basliklar["Authorization"] = f"Bearer {evren_key}"
+                        basliklar["X-API-Key"] = evren_key
+                        SARTLAR_ONAYLANDI = False
+                        evren_sartlari_onayla(evren_key)
+                        print("  -> Ana hesabın günlük kotası doldu, yedek hesaba geçildi.")
+                        continue
                     raise GunlukKotaDolduHatasi("Evren günlük 15M token kotası doldu.")
                 bekle = int(yanit.headers.get("Retry-After", "30"))
                 bekle = min(max(bekle, 15), 45)
@@ -303,6 +317,11 @@ def main() -> int:
     if not evren_key:
         print("HATA: EVREN_API_KEY tanımlı değil.", file=sys.stderr)
         return 1
+    AKTIF_ANAHTAR[:] = [evren_key]
+    yedek = os.environ.get("EVREN_API_KEY_2", "").strip()
+    if yedek and yedek != evren_key:
+        YEDEK_ANAHTARLAR[:] = [yedek]
+        print("[Evren] Yedek hesap anahtarı tanımlı (ana kota dolunca kullanılacak).")
 
     hedef_adet = int(os.environ.get("GUN_SAYISI", "25"))
     talimat = TALIMAT_YOLU.read_text(encoding="utf-8")

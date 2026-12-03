@@ -43,5 +43,6 @@ jobs:
       - name: Evren hizli modeller ile arsiv uret
         env:
           EVREN_API_KEY: ${{ secrets.EVREN_API_KEY }}
+          EVREN_API_KEY_2: ${{ secrets.EVREN_API_KEY_2 }}
           GUN_SAYISI: ${{ inputs.gun_sayisi || '25' }}
         run: python -u gorev/evren_arsiv.py
