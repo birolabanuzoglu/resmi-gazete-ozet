@@ -6,7 +6,9 @@ Kullanim: python3 gorev/yayinla.py yyyyMMdd [dal]
 
 Hedef dal verilmezse: calisma dali "claude/" ile basliyorsa o dala, degilse main'e gonderilir.
 Bulut oturumlari yalnizca "claude/..." dallarina gonderebilir; bu dallara gelen ozetleri
-.github/workflows/yayinla.yml is akisi main dalina birlestirir.
+.github/workflows/yayinla.yml is akisi main dalina birlestirir. "claude/" dallarina yalnizca
+ozet dosyasi (ve gerekirse arsiv/durum.json) konur; index.json, arama*, mevzuat/, atamalar/ ve
+docs/ gibi uretilmis dosyalar yalnizca main'e dogrudan gonderilirken commit'lenir (bkz. SITE_YOLLARI).
 
 Basarili olursa son satir: YAYINLANDI <tarih> <dal>
 Gonderim reddedilirse son satir: GONDERILEMEDI <dal>
@@ -46,10 +48,10 @@ def gonder_dene(hedef, deneme=6, tarih=None):
             continue
         if tarih and kaynak_isaretle(tarih):  # durum.json cakismasinda uzaktaki alindi; isaret yeniden yazilir
             git("add", "arsiv/durum.json", check=False)
-        index_yaz()
-        git("add", "index.json", "arama.json", "arama", "mevzuat", check=False)
-        git("add", "-A", "--", "atamalar", check=False)
-        if hedef == "main":
+        if hedef == "main":  # "claude/" dallarina uretilmis dosya konmaz (bkz. SITE_YOLLARI)
+            index_yaz()
+            git("add", "index.json", "arama.json", "arama", "mevzuat", check=False)
+            git("add", "-A", "--", "atamalar", check=False)
             git("add", "-A", "--", *SITE_YOLLARI, check=False)
         if git("diff", "--cached", "--quiet", check=False).returncode != 0:
             git("-c", "user.name=Resmi Gazete Ozet", "-c", "user.email=resmi-gazete-ozet@users.noreply.github.com",
@@ -277,8 +279,12 @@ def sayfalar_yaz(gunler=None):
         print("UYARI site sayfalari yazilamadi:", hata)
 
 
-# Site sayfalari yalnizca main'e dogrudan gonderilirken commit'lenir; "claude/" dallarinda is akisi
-# (yayinla.yml) izin listesi disindaki docs/ degisikligini reddederdi, orada main'de yeniden uretilir.
+# "claude/" dallarina yalnizca ozet (ve arsiv/durum.json) konur. Uretilmis dosyalar (index.json, arama.json,
+# arama/, mevzuat/, atamalar/ ve asagidaki site sayfalari) yalnizca main'e dogrudan gonderilirken commit'lenir:
+# .github/workflows/yayinla.yml dalda izin listesi disinda tek bir dosya gorurse dalin tamamini reddeder
+# (3 Aralik 2026'da mevzuat/iliski/ eklenince uc gun ozet yayinlanamadi), dalin bu dosyalarini zaten almaz ve
+# hepsini main'de bu betikle yeniden uretir. Boylece yeni bir uretilmis klasor eklemek is akisini
+# degistirmeyi gerektirmez.
 SITE_YOLLARI = ("docs/gun", "docs/sitemap.xml")
 
 
@@ -304,12 +310,13 @@ def main():
     kaynak_degisti = kaynak_isaretle(tarih)  # dizin "kaynakla dogrulanamadi" isaretini buradan okur
     index_yaz()
 
-    # "arama" klasoru: yeni ve degisen aylik parcalar ile (varsa) silinen parca birlikte eklenir
-    git("add", "index.json", "arama.json", "arama", "mevzuat", "ozetler/" + tarih + ".html")
-    git("add", "-A", "--", "atamalar", check=False)
+    git("add", "ozetler/" + tarih + ".html")
     if kaynak_degisti:
         git("add", "arsiv/durum.json", check=False)
     if hedef == "main":
+        # "arama" klasoru: yeni ve degisen aylik parcalar ile (varsa) silinen parca birlikte eklenir
+        git("add", "index.json", "arama.json", "arama", "mevzuat")
+        git("add", "-A", "--", "atamalar", check=False)
         git("add", "-A", "--", *SITE_YOLLARI, check=False)
     # Yeniden denemede (onceki calistirma commit etmis olabilir) ikinci kez commit etme
     if git("diff", "--cached", "--quiet", check=False).returncode != 0:
