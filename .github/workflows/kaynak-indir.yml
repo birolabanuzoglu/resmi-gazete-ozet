@@ -1,0 +1,59 @@
+name: Kaynak Indir (elle duzeltme icin ham metin)
+
+# Yalnizca indirme ve OCR yapar; hicbir LLM API'si kullanmaz. Cikti ana dala degil
+# 'kaynak-yedek' dalina yazilir (ozetler/ dosyalarina dokunulmaz).
+on:
+  workflow_dispatch:
+    inputs:
+      gunler:
+        description: 'yyyyMMdd tarihleri, bosluk ile ayrilmis'
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  indir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Bagimliliklari kur
+        run: |
+          pip install requests pypdf
+          sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils tesseract-ocr tesseract-ocr-tur > /dev/null || true
+      - name: Gunleri indir
+        env:
+          GUNLER: ${{ inputs.gunler }}
+        run: |
+          mkdir -p /tmp/cikti
+          for g in $GUNLER; do
+            echo "=== $g"
+            # Sadece bu calisma kopyasinda: mevcut ozeti kaldir ki indirme atlanmasin (commit edilmez)
+            rm -f "ozetler/$g.html"
+            python -u gorev/indir.py "$g" --arsiv > "/tmp/cikti/$g.indir.log" 2>&1 || true
+            head -c 3000 "/tmp/cikti/$g.indir.log" | head -20
+            if [ -d "calisma/$g" ]; then
+              mkdir -p "/tmp/cikti/$g"
+              cp calisma/$g/* "/tmp/cikti/$g/" 2>/dev/null || true
+              # 3 MB'tan buyuk PDF'leri alma (metinleri .txt olarak zaten var)
+              find "/tmp/cikti/$g" -name '*.pdf' -size +3M -delete
+            fi
+          done
+          du -sh /tmp/cikti
+      - name: kaynak-yedek dalina yaz
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan kaynak-yedek
+          git rm -rf -q . || true
+          cp -r /tmp/cikti/. .
+          git add -A
+          git commit -q -m "Kaynak metinler: ${{ inputs.gunler }}"
+          git push -f origin kaynak-yedek
