@@ -16,9 +16,9 @@ on:
         default: '8'
         type: string
       evren:
-        description: 'Ayni anda calisacak Evren turu sayisi (yalniz eksikler baslatilir)'
+        description: 'Ayni anda calisacak Evren turu sayisi; bos birakirsan hesap sayisindan otomatik (hesap x 1,7, en cok 20)'
         required: false
-        default: '10'
+        default: ''
         type: string
 
 permissions:
@@ -60,9 +60,39 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           KARINCA: ${{ inputs.karinca || '8' }}
-          EVREN: ${{ inputs.evren || '10' }}
+          EVREN: ${{ inputs.evren }}
+          EVREN_API_KEY: ${{ secrets.EVREN_API_KEY }}
+          EVREN_API_KEY_2: ${{ secrets.EVREN_API_KEY_2 }}
+          EVREN_API_KEY_3: ${{ secrets.EVREN_API_KEY_3 }}
+          EVREN_API_KEY_4: ${{ secrets.EVREN_API_KEY_4 }}
+          EVREN_API_KEY_5: ${{ secrets.EVREN_API_KEY_5 }}
+          EVREN_API_KEY_6: ${{ secrets.EVREN_API_KEY_6 }}
+          EVREN_API_KEY_7: ${{ secrets.EVREN_API_KEY_7 }}
+          EVREN_API_KEY_8: ${{ secrets.EVREN_API_KEY_8 }}
+          EVREN_API_KEY_9: ${{ secrets.EVREN_API_KEY_9 }}
+          EVREN_API_KEY_10: ${{ secrets.EVREN_API_KEY_10 }}
+          EVREN_API_KEY_11: ${{ secrets.EVREN_API_KEY_11 }}
+          EVREN_API_KEY_12: ${{ secrets.EVREN_API_KEY_12 }}
+          EVREN_API_KEY_13: ${{ secrets.EVREN_API_KEY_13 }}
+          EVREN_API_KEY_14: ${{ secrets.EVREN_API_KEY_14 }}
+          EVREN_API_KEY_15: ${{ secrets.EVREN_API_KEY_15 }}
+          EVREN_API_KEY_16: ${{ secrets.EVREN_API_KEY_16 }}
+          EVREN_API_KEY_17: ${{ secrets.EVREN_API_KEY_17 }}
+          EVREN_API_KEY_18: ${{ secrets.EVREN_API_KEY_18 }}
+          EVREN_API_KEY_19: ${{ secrets.EVREN_API_KEY_19 }}
+          EVREN_API_KEY_20: ${{ secrets.EVREN_API_KEY_20 }}
         run: |
           set +e
+          # Evren tur sayisi bos ise tanimli hesap sayisindan hesaplanir: hesap x 1,7 (yukari), en cok 20.
+          if [ -z "$EVREN" ]; then
+            n=0
+            for v in EVREN_API_KEY $(seq -f 'EVREN_API_KEY_%g' 2 20); do
+              if [ -n "${!v}" ]; then n=$((n + 1)); fi
+            done
+            EVREN=$(( (n * 17 + 9) / 10 ))
+            if [ "$EVREN" -gt 20 ]; then EVREN=20; fi
+            echo "Evren: $n hesap anahtari tanimli; hedef tur sayisi $EVREN"
+          fi
           # Bir sistem icin once tek tur (yoklama) baslatir. 5 dakika icinde bitiyorsa (normal bir tur >= 38 dk surer)
           # sistem calisamiyor demektir; gerisi baslatilmaz. Calisiyorsa kalan turlar 20 sn arayla baslatilir.
           dalga() {
