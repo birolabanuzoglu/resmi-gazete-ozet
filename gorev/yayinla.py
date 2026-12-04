@@ -250,10 +250,15 @@ def iliski_yaz():
 
 def atama_yaz():
     """Is 13 (01.12.2026): "Atamalar" ekraninin kurum raflarini (atamalar/) yeniden yazar. Yazilamazsa yayin engellenmez."""
+    # Ayri surecte calistirilir: uzun suren bir arsiv turu gonder_dene'de yeni main'e rebase edince diskteki
+    # GUNCEL atama_dizin.py kullanilsin; bellekte yuklu eski modul dizini eski kurallarla geri yazmasin
+    # (04.12.2026: kurumsuz kaymakam satirlari duzeltmesi boyle bir kez geri alindi).
     try:
-        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-        import atama_dizin
-        atama_dizin.yaz(KOK)
+        betik = os.path.join(os.path.dirname(os.path.abspath(__file__)), "atama_dizin.py")
+        sonuc = subprocess.run([sys.executable, betik], cwd=KOK, capture_output=True, text=True,
+                               encoding="utf-8", errors="replace", timeout=600)
+        if sonuc.returncode != 0:
+            raise RuntimeError((sonuc.stderr or sonuc.stdout).strip()[-300:])
     except Exception as hata:  # raflar ozetten turetilir; bir sonraki yayinda yeniden yazilir
         print("UYARI atama raflari yazilamadi:", hata)
 
