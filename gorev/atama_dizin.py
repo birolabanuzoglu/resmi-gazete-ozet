@@ -35,6 +35,25 @@ def duz(s):
     return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", s))).strip()
 
 
+# Bazi ozetler (ozellikle arsiv) gorevi "Kurum · Gorev" yerine yalniz gorevle yaziyor ("Gaziantep - Oguzeli
+# Kaymakami", "Istanbul Hakimligi"); bu satirlar onceden atiliyordu (04.12.2026: 548 satir, 365'i kaymakam).
+# Kurum, gorevin turunden cikarilir; cikmazsa kurum bos kalir ve satir "Diger kurumlar" rafina gider.
+KURUM_TAHMIN = [
+    (re.compile(r"kaymakam|\bvali\b|vali yardımcı|mülki idare", re.I), "İçişleri Bakanlığı"),
+    (re.compile(r"hâkim|hakim|savcı|mahkeme", re.I), "Hâkimler ve Savcılar Kurulu"),
+    (re.compile(r"müftü|vaiz", re.I), "Diyanet İşleri Başkanlığı"),
+    (re.compile(r"büyükelçi|başkonsolos|daimi temsilci", re.I), "Dışişleri Bakanlığı"),
+    (re.compile(r"rektör", re.I), "Yükseköğretim Kurulu"),
+]
+
+
+def kurum_tahmin(gorev):
+    for kalip, kurum in KURUM_TAHMIN:
+        if kalip.search(gorev):
+            return kurum
+    return ""
+
+
 def raf_bul(kurum, gorev):
     try:
         r = M.raflari_bul(kurum, "ata", "Atama Kararları", gorev)
@@ -70,6 +89,8 @@ def uret(kok=None):
             if len(h) < 3:
                 continue
             kurum, _, gorev = h[0].partition(" · ")
+            if not gorev and kurum:  # kurumsuz satir: gorev yalniz yazilmis
+                kurum, gorev = kurum_tahmin(kurum), kurum
             if not gorev or BILGISIZ.search(h[0]) or not h[2] or BOS.match(h[2]):
                 atlanan += 1
                 continue
