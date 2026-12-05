@@ -284,6 +284,8 @@ def evren_cagir(evren_key: str, mesajlar: list[dict]) -> str:
             if not yanit.ok:
                 son_hata = f"{model} HTTP {yanit.status_code}: {yanit.text[:250]}"
                 yanit.close()
+                # 05.12.2026: sessiz gecilmesin (baglam siniri gibi hatalar gunlukte gorunsun)
+                print(f"  -> {son_hata[:300]}; sıradaki modele geçiliyor...")
                 break
 
             parcalar: list[str] = []
