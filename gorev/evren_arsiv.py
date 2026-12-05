@@ -613,7 +613,7 @@ def main() -> int:
         except Exception as exc:
             geri_al(hedef_html, eski_ozet)
             print(f"[{tarih}] Hata: {exc}", file=sys.stderr)
-            print(f"[{tarih}] gecici hata: gun isaretlenmedi, sonraki turda yeniden denenecek (en cok 5 deneme)")
+            print(f"[{tarih}] gecici hata: gun isaretlenmedi, sonraki turda yeniden denenecek (en cok 7 deneme)")
     else:
         # while kosulu bozulmadan bitti: tur hedef gun sayisina ulasti
         yeniden_baslat_isaretle()

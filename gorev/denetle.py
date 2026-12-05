@@ -122,6 +122,13 @@ def denetle(tarih, arsiv):
             hatalar.append("%s. Mükerrer sayi ozette yok (fihrist-%s)" % (ad[1:], ad))
     if eksik:
         hatalar.append("fihristteki %d madde ozette baglantisiyla yok: %s" % (len(eksik), ", ".join(eksik[:12])))
+    # 05.12.2026: fihristte "ATAMA KARARLARI" var ama ozette Atamalar tablosu yok ya da bos: modele bir duzeltme
+    # turu actirir (UYARI). Eskiden atama maddeleri "metni incelenemedi" diye gecilip adlar hic yazilmiyordu.
+    if any("ATAMA KARAR" in metin.upper() for _, metin in sayilar):
+        bolum_a = re.search(r"(?is)<h2[^>]*>\s*Atamalar.*?</h2>(.*?)(?=<h2|\Z)", ozet)
+        if not bolum_a or not re.search(r"(?i)<td", bolum_a.group(1)):
+            uyarilar.append("fihristte ATAMA KARARLARI var ama ozette Atamalar tablosu yok ya da bos; atama "
+                            "kararlarindaki gorev ve adlari verilen metinden Atamalar tablosuna yaz")
 
     # Atamalar tablosu
     if any(b.lower().startswith("atamalar") for b in basliklar):

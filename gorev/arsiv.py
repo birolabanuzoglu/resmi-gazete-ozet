@@ -39,6 +39,10 @@ ARALIK_SON = "20260917"  # gunluk ozetler 11 Kasim 2026'da basladi; arsiv bunun 
 # Kullanim sinirina takilan calisma da deneme sayilir (calisma yarida kesilir, kayit dusemez);
 # 18 Kasim'daki ilk elle calistirma boyle kesildi. Bu yuzden sinir 3 degil 5.
 DENEME_SINIRI = 5
+# 05.12.2026: girdi/OCR iyilestirmeleri ve denetimdeki "okunamadi" atama hucresi hatasinin duzeltilmesinden sonra
+# sinira takilmis gunler (129 gun; 23'u atama karari iceren gun) iki deneme daha alir. "hata" kaydi olanlar
+# (sayi bulunamadi) yeniden secilmez. durum.json'daki sayaclara dokunulmaz (paralel calismalar geri yazar).
+YENI_DENEME_SINIRI = 7
 DURUM = os.path.join(KOK, "arsiv", "durum.json")
 TR = datetime.timezone(datetime.timedelta(hours=3))
 # Ayni anda birden cok arsiv calismasi olabilir (18 Kasim'da kullanici 81 gunun hemen yazilmasini
@@ -99,16 +103,37 @@ ATAMA_KISMI = re.compile(r"kısaltıl|uzunluk sınırı|bir bölümü|bir kısm�
                          r"tabloya (?:alınmadı|aktarılmadı)", re.I)
 
 
-def atama_eksik(metin):
-    """Ozette atama karari maddesi var ama adlar tabloya (tam) girmemis mi."""
-    if not ATAMA_MADDESI.search(metin):
+ATAMA_GUNLERI = os.path.join(KOK, "arsiv", "atama_gunleri.json")
+_atama_gunleri = []
+
+
+def atama_gunleri():
+    """Fihristinde "ATAMA KARAR" basligi olan gunler (arsiv/atama_gunleri.json; 05.12.2026'da siteden tarandi).
+
+    Ozetler atama maddesini cogu zaman "Metni incelenemeyen maddeler" ya da "8 numarali karar (basligi okunamadi)"
+    diye yaziyor; ozetin kendisinden atama oldugu anlasilmiyordu (2022'deki 66 atamali gunun 33'unde Atamalar
+    bolumu hic yoktu).
+    """
+    if not _atama_gunleri:
+        try:
+            with open(ATAMA_GUNLERI, encoding="utf-8") as f:
+                _atama_gunleri.append(set(json.load(f).get("gunler", [])))
+        except (OSError, ValueError):
+            _atama_gunleri.append(set())
+    return _atama_gunleri[0]
+
+
+def atama_eksik(metin, tarih=None):
+    """Ozette atama karari var (madde basligindan ya da fihristten bilinen) ama adlar tabloya (tam) girmemis mi."""
+    fihristte = bool(tarih) and tarih in atama_gunleri()
+    if not fihristte and not ATAMA_MADDESI.search(metin):
         return False
     m = ATAMALAR_BOLUMU.search(metin)
     if not m:
         return True
     govde = m.group(1)
-    if not re.search(r"<td", govde, re.I):
-        return True
+    if not re.search(r"<td", govde, re.I) or okunamaz(govde):
+        return True  # tablo yok/bos ya da adlarin bir kismi okunamamis (OCR iyilestirmesiyle yeniden denenir)
     return bool(ATAMA_KISMI.search(re.sub(r"<[^>]+>", " ", govde.split("<table")[0])))
 
 
@@ -128,7 +153,7 @@ def duzeltilecekler(veri):
         except OSError:
             continue
         metin = ham.decode("utf-8", "replace")
-        if atama_eksik(metin):
+        if atama_eksik(metin, t):
             # Ayri sayac (atama3): 05.12.2026'daki OCR ve girdi iyilestirmelerinden once ikinci turda yeniden
             # yazilmis gunler de bir sans daha alir.
             secim = kayit.get("atama3", 0)
@@ -256,12 +281,13 @@ def sonraki():
     for tur, liste in sira:
         for t in liste:
             kayit = veri["gunler"].get(t, {})
-            if mesgul(kayit, simdi) or (tur == "yeni" and kayit.get("deneme", 0) >= DENEME_SINIRI):
+            if mesgul(kayit, simdi) or (tur == "yeni" and (kayit.get("deneme", 0) >= YENI_DENEME_SINIRI
+                                                         or (kayit.get("hata") and kayit.get("deneme", 0) >= DENEME_SINIRI))):
                 continue
             if tur == "duzeltme":
                 with open(os.path.join(KOK, "ozetler", t + ".html"), "rb") as f:
                     ham = f.read()
-                sayac = "atama3" if atama_eksik(ham.decode("utf-8", "replace")) else "duzeltme2"
+                sayac = "atama3" if atama_eksik(ham.decode("utf-8", "replace"), t) else "duzeltme2"
                 kayit[sayac] = kayit.get(sayac, 0) + 1
                 kayit[sayac + "_iz"] = ozet_izi(ham)
             else:
@@ -271,7 +297,7 @@ def sonraki():
             durum_yaz(veri)
             gonder(("Arsiv duzeltme " if tur == "duzeltme" else "Arsiv denemesi ") + t)
             print("ARSIV_TARIHI", t)
-            print("DENEME %d/%d" % (kayit.get("deneme", 0), DENEME_SINIRI))
+            print("DENEME %d/%d" % (kayit.get("deneme", 0), YENI_DENEME_SINIRI))
             if tur == "duzeltme":
                 print("DUZELTME", len(duzelt))
             print("KALAN", len(kalan))
@@ -303,8 +329,8 @@ def rapor():
     print("DUZELTME_KALAN", len(duzeltilecekler(veri)))
     for t in tum:
         kayit = veri["gunler"].get(t, {})
-        if t not in yazilan and kayit.get("deneme", 0) >= DENEME_SINIRI:
-            print("SORUNLU", t, kayit.get("hata", "deneme siniri (%d)" % DENEME_SINIRI))
+        if t not in yazilan and (kayit.get("deneme", 0) >= YENI_DENEME_SINIRI or kayit.get("hata")):
+            print("SORUNLU", t, kayit.get("hata", "deneme siniri (%d)" % YENI_DENEME_SINIRI))
 
 
 def main():
