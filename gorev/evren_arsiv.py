@@ -297,8 +297,8 @@ def evren_cagir(evren_key: str, mesajlar: list[dict]) -> str:
                 akis_basi = time.monotonic()
                 yanit.encoding = "utf-8"
                 for satir in yanit.iter_lines(decode_unicode=True):
-                    if time.monotonic() - akis_basi > 720:  # takili akis turu 55 dk zaman asimina kadar tutmasin
-                        raise GeciciApiHatasi(f"{model} akis 12 dakikayi asti")
+                    if time.monotonic() - akis_basi > 900:  # takili akis turu zaman asimina kadar tutmasin (05.12.2026: 12 -> 15 dk, genis girdi)
+                        raise GeciciApiHatasi(f"{model} akis 15 dakikayi asti")
                     if not satir or not satir.startswith("data:"):
                         continue
                     veri_str = satir[5:].strip()

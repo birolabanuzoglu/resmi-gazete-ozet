@@ -248,7 +248,10 @@ def kaynak_dogrula(ozet, tarih):
             if len(hucre) < 3:
                 continue
             ad = duz(hucre[2]).split("(")[0].strip()
-            if not ad or ad.lower().startswith(("belirtilmem", "—", "-")):
+            # 05.12.2026: talimat secilemeyen ada "okunamadı" yazdiriyor; bu bir ad degildir (yoksa uydurma sanilip
+            # HATA veriyor, gun dongude takiliyordu). Ek ("’ın", "'nin") de ada dahil degildir.
+            ad = re.sub(r"[’'`´][^\s;,]*", "", ad).strip()
+            if not ad or ad.lower().startswith(("belirtilmem", "—", "-", "okunamad")):
                 continue
             kelimeler = [k for k in re.findall(r"[^\W\d_]{3,}", _kok(ad))]
             if kelimeler and not all(k in kaynak for k in kelimeler):
