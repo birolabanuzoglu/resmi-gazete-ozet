@@ -63,6 +63,10 @@ class AkisZamanAsimi(Exception):
     pass
 
 
+AKIS_SINIRI = 1080  # sn; 05.12.2026 aksam: 12 -> 18 dk (uzun atama tablolu gunler yavas yaziliyor)
+AKIS_ILERLEDI = 8000  # bu kadar karakter geldiyse akis takili degil, yavastir
+
+
 class GeciciApiHatasi(Exception):
     pass
 
@@ -301,8 +305,9 @@ def evren_cagir(evren_key: str, mesajlar: list[dict]) -> str:
                 akis_basi = time.monotonic()
                 yanit.encoding = "utf-8"
                 for satir in yanit.iter_lines(decode_unicode=True):
-                    if time.monotonic() - akis_basi > 720:  # takili akis turu zaman asimina kadar tutmasin
-                        raise AkisZamanAsimi(f"{model} akis 12 dakikayi asti")
+                    if time.monotonic() - akis_basi > AKIS_SINIRI:  # takili akis turu zaman asimina kadar tutmasin
+                        alinan = sum(len(p) for p in parcalar)
+                        raise AkisZamanAsimi(f"{model} akis {AKIS_SINIRI // 60} dakikayi asti ({alinan} karakter alindi)", alinan)
                     if not satir or not satir.startswith("data:"):
                         continue
                     veri_str = satir[5:].strip()
@@ -323,10 +328,14 @@ def evren_cagir(evren_key: str, mesajlar: list[dict]) -> str:
                     if parca:
                         parcalar.append(parca)
             except AkisZamanAsimi as exc:
-                # 05.12.2026: gun kaybedilmez, siradaki modele gecilir (eskiden gun iptal oluyordu)
-                son_hata = str(exc)
-                print(f"  -> {son_hata}; sıradaki modele geçiliyor...")
+                son_hata = str(exc.args[0])
                 YOGUN_MODELLER.add(model)
+                if exc.args[1] >= AKIS_ILERLEDI:
+                    # 05.12.2026 aksam: akis ilerliyordu (yavas ama calisiyor); siradaki model de ayni uzun ciktiyi
+                    # yazacagi icin genelde o da asiyor (gunlukte 56 asimin cogu cift). Gun sonraki tura birakilir.
+                    print(f"  -> {son_hata}; çıktı uzun/yavaş, gün sonraki tura bırakılıyor.")
+                    raise GeciciApiHatasi(son_hata)
+                print(f"  -> {son_hata}; sıradaki modele geçiliyor...")
                 break
             except requests.exceptions.RequestException as exc:
                 son_hata = f"{model} akış kesintisi ({exc.__class__.__name__})"

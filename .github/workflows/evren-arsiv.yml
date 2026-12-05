@@ -24,7 +24,7 @@ concurrency:
 jobs:
   evren-arsiv-uret:
     runs-on: ubuntu-latest
-    timeout-minutes: 75
+    timeout-minutes: 110  # 05.12.2026: 75 dk dolunca agir gunler yayin adiminda kesiliyordu
     steps:
       - uses: actions/checkout@v4
         with:
