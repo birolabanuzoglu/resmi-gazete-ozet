@@ -251,6 +251,19 @@ def geri_al(hedef_html: Path, eski_ozet) -> None:
         hedef_html.unlink()
 
 
+
+# 05.12.2026: "30479 sayili" metnin herhangi bir yerinde geciyorsa sablon kopyasi sayiliyordu. Oysa 15/7/2018 tarihli
+# ve 30479 sayili Resmi Gazete'de yayimlanan 4 sayili Cumhurbaskanligi Kararnamesi'ne yonetmelik girisleri cok sik
+# atif yapar; genis girdiyle bu atiflar ozete girince gunler bos yere iptal ediliyordu. Artik yalniz <h1>'e bakilir:
+# baslikta talimat orneklerinin sayilari (eski 30479, yeni 33427/33428) baska bir gunde geciyorsa kopyadir.
+SABLON_SAYILARI = {"30479": "20180715", "33427": "20261111", "33428": "20261112"}
+
+
+def sablon_kopyasi(tarih, html_icerik):
+    m = re.search(r"(?is)<h1[^>]*>(.*?)</h1>", html_icerik or "")
+    baslik = m.group(1) if m else ""
+    return any(sayi in baslik and tarih != gun for sayi, gun in SABLON_SAYILARI.items())
+
 def main() -> int:
     api_key = os.environ.get("GEMINI_API_KEY", "").strip()
     if not api_key:
@@ -313,7 +326,7 @@ def main() -> int:
             icerikler = [{"role": "user", "parts": ilk_parcalar}]
             html_icerik = gemini_cagir(api_key, modeller, icerikler)
 
-            if tarih != "20180715" and "30479 sayılı" in html_icerik:
+            if sablon_kopyasi(tarih, html_icerik):
                 raise RuntimeError("Model şablon örneğini kopyaladı, iptal edildi.")
 
             hedef_html.write_text(html_icerik, encoding="utf-8")
