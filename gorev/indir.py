@@ -481,7 +481,7 @@ def duzeltme_secildi(tarih):
     try:
         with open(os.path.join(KOK, "arsiv", "durum.json"), encoding="utf-8") as f:
             kayit = json.load(f).get("gunler", {}).get(tarih, {})
-        return kayit.get("duzeltme", 0) > 0 or kayit.get("duzeltme2", 0) > 0
+        return kayit.get("duzeltme", 0) > 0 or kayit.get("duzeltme2", 0) > 0 or kayit.get("atama3", 0) > 0
     except (OSError, ValueError, AttributeError):
         return False
 

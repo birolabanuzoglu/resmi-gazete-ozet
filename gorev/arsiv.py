@@ -66,6 +66,7 @@ IZ_DISI = re.compile(r"önceki metne ulaşılamad\w*"
 # bitmistir; degismediyse (deneme yarida kaldi) DUZELTME_SINIRI'na kadar yeniden secilir. Okunamayan atama
 # iceren gunler once gelir (patronun 02.12.2026 istegi: gorsel atamalar Atamalar bolumunde gorunsun).
 DUZELTME_SINIRI = 3
+ATAMA_SINIRI = 2  # 05.12.2026: eksik atamali gun en cok bu kadar yeniden secilir (atama3 sayaci)
 ATAMALAR_BOLUMU = re.compile(r"<h2>\s*Atamalar\s*</h2>(.*?)(?=<h2|\Z)", re.S | re.I)
 
 
@@ -88,9 +89,32 @@ def atama_okunamadi(metin):
                for b in re.split(r"</(?:p|li|tr|h3)>", metin, flags=re.I))
 
 
+# 05.12.2026: Atama karari olup adlari ozete girmemis gunler de duzeltme kuyruguna girer (iz olmasa bile):
+# Atamalar bolumu yok ya da tablosu bos, ya da bolumun girisi listenin kisaltildigini/bir bolumunun
+# aktarilmadigini soyluyor. Boyle gunler okunamayan atama iceren gunlerle birlikte kuyrugun basina alinir;
+# adlar ozete girince Atamalar sayfasina (atama_dizin) kendiliginden eklenir.
+ATAMA_MADDESI = re.compile(r"<h3[^>]*>[^<]*atama karar[^<]*</h3>|<a\s[^>]*href=[^>]*>[^<]*atama karar", re.I | re.S)
+ATAMA_KISMI = re.compile(r"kısaltıl|uzunluk sınırı|bir bölümü|bir kısmı|listenin devamı|yalnızca (?:ilk|bir)|"
+                         r"tamamı (?:bu özette |tabloya )?(?:aktarılma|verilme|yer verilme)|aktarılamamış|"
+                         r"tabloya (?:alınmadı|aktarılmadı)", re.I)
+
+
+def atama_eksik(metin):
+    """Ozette atama karari maddesi var ama adlar tabloya (tam) girmemis mi."""
+    if not ATAMA_MADDESI.search(metin):
+        return False
+    m = ATAMALAR_BOLUMU.search(metin)
+    if not m:
+        return True
+    govde = m.group(1)
+    if not re.search(r"<td", govde, re.I):
+        return True
+    return bool(ATAMA_KISMI.search(re.sub(r"<[^>]+>", " ", govde.split("<table")[0])))
+
+
 def duzeltilecekler(veri):
-    """Okunamayan madde iceren ve bu turda yeniden yazilmamis arsiv ozetleri: once okunamayan atama
-    icerenler, sonra digerleri; ikisinde de en yeni basta."""
+    """Okunamayan madde iceren ve bu turda yeniden yazilmamis arsiv ozetleri: once okunamayan ya da eksik
+    atama icerenler (atama_eksik), sonra digerleri; ikisinde de en yeni basta."""
     klasor = os.path.join(KOK, "ozetler")
     atama, diger = [], []
     for ad in sorted(os.listdir(klasor), reverse=True):
@@ -98,17 +122,24 @@ def duzeltilecekler(veri):
         if not (ad.endswith(".html") and t.isdigit() and ARALIK_BAS <= t <= DUZELTME_SON):
             continue
         kayit = veri["gunler"].get(t, {})
-        secim = kayit.get("duzeltme2", 0)
-        if secim >= DUZELTME_SINIRI:
-            continue
         try:
             with open(os.path.join(klasor, ad), "rb") as f:
                 ham = f.read()
         except OSError:
             continue
+        metin = ham.decode("utf-8", "replace")
+        if atama_eksik(metin):
+            # Ayri sayac (atama3): 05.12.2026'daki OCR ve girdi iyilestirmelerinden once ikinci turda yeniden
+            # yazilmis gunler de bir sans daha alir.
+            secim = kayit.get("atama3", 0)
+            if secim < ATAMA_SINIRI and not (secim and kayit.get("atama3_iz") != ozet_izi(ham)):
+                atama.append(t)
+            continue
+        secim = kayit.get("duzeltme2", 0)
+        if secim >= DUZELTME_SINIRI:
+            continue
         if secim and kayit.get("duzeltme2_iz") != ozet_izi(ham):
             continue  # secildikten sonra yeniden yazildi: bu turda bitti
-        metin = ham.decode("utf-8", "replace")
         if okunamaz(metin):
             (atama if atama_okunamadi(metin) else diger).append(t)
     return atama + diger
@@ -228,9 +259,11 @@ def sonraki():
             if mesgul(kayit, simdi) or (tur == "yeni" and kayit.get("deneme", 0) >= DENEME_SINIRI):
                 continue
             if tur == "duzeltme":
-                kayit["duzeltme2"] = kayit.get("duzeltme2", 0) + 1
                 with open(os.path.join(KOK, "ozetler", t + ".html"), "rb") as f:
-                    kayit["duzeltme2_iz"] = ozet_izi(f.read())
+                    ham = f.read()
+                sayac = "atama3" if atama_eksik(ham.decode("utf-8", "replace")) else "duzeltme2"
+                kayit[sayac] = kayit.get(sayac, 0) + 1
+                kayit[sayac + "_iz"] = ozet_izi(ham)
             else:
                 kayit["deneme"] = kayit.get("deneme", 0) + 1
             kayit["son"] = datetime.datetime.now(TR).strftime("%Y-%m-%d %H:%M")
