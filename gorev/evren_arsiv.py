@@ -151,7 +151,7 @@ def metin_icerigi_hazirla(klasor: Path, tarih: str, talimat: str, maks_karakter:
         f"ÖNEMLİ UYARI: TALIMAT.md içindeki tarih, sayı ve madde örnekleri YALNIZCA HTML yapısını "
         f"göstermek içindir. O örnek metinleri ASLA kopyalama; içeriği yalnızca aşağıda verilen "
         f"{tarih} tarihli gerçek Resmî Gazete belgelerinden oluştur.\n\n"
-        f"OKUNAMAYAN MADDE KURALI: Fihristteki her maddeyi yaz. Metni verilmeyen ya da okunamayan maddede başlığı fihristten AYNEN yaz (asla 'Madde 1' gibi yazma), kurumunu ve türünü başlıktan çıkar, başlıktan anlaşılanı tek cümleyle ver ve 'Tam metin bu özette incelenemedi; ayrıntı için resmî metne bakın.' ekle. Metnin yalnızca başı verildiyse (kısaltıldı işareti) o kısma dayanarak özetle ve 'Özet metnin ilk bölümüne dayanır.' ekle. [OCR ile okundu] işaretli metinde ad ve sayıları dikkatle aktar. Atama kararlarında [OCR ile okundu] metnindeki görev ve adları Atamalar tablosuna aktar; harfleri seçilemeyen adı tahmin etme, o satıra 'okunamadı' yaz; Atamalar bölümünün ilk paragrafına 'Kararların metni görüntüden (OCR) okunmuştur; adlarda okuma hatası olabilir.' cümlesini ekle.\n\n"
+        f"OKUNAMAYAN MADDE KURALI: Fihristteki her maddeyi yaz. 'incelenemedi', 'okunamadı', 'ulaşılamadı' gibi ifadeleri YALNIZCA aşağıda o maddenin metni HİÇ verilmediyse kullan: o zaman başlığı fihristten AYNEN yaz (asla 'Madde 1' gibi yazma), kurumunu ve türünü başlıktan çıkar, başlıktan anlaşılanı tek cümleyle ver ve 'Tam metin bu özette incelenemedi; ayrıntı için resmî metne bakın.' ekle. Maddenin metni verildiyse (kısaltılmış, [OCR ile okundu] işaretli ya da tablo/liste olsa bile) bu ifadeleri yazma; verilen kısma dayanarak özetle. Metnin yalnızca başı verildiyse (kısaltıldı işareti) özetin sonuna yalnızca 'Özet metnin ilk bölümüne dayanır.' ekle. Liste, cetvel ve tablo niteliğindeki belgelerde (yatırım teşvik belgeleri listesi, kadro cetveli, tarife, ek liste gibi) listenin ne olduğunu, hangi dönemi ve kimleri kapsadığını, okunabiliyorsa kaç kayıt içerdiğini yaz; satırları tek tek aktarmaman 'incelenemedi' gerektirmez. Karşılaştırma tablosunda eski hâl verilmediyse hücreye yalnızca 'Önceki metne ulaşılamadı' yaz; bunu açıklayan ayrı bir cümle kurma. [OCR ile okundu] işaretli metinde ad ve sayıları dikkatle aktar; OCR hatası olabilir diye 'incelenemedi' ekleme. Atama kararlarında [OCR ile okundu] metnindeki görev ve adları Atamalar tablosuna aktar; harfleri seçilemeyen adı tahmin etme, o satıra 'okunamadı' yaz; Atamalar bölümünün ilk paragrafına 'Kararların metni görüntüden (OCR) okunmuştur; adlarda okuma hatası olabilir.' cümlesini ekle.\n\n"
         f"=== gorev/TALIMAT.md ===\n{talimat}\n=== TALİMAT SONU ===\n\n"
         f"=== {tarih} TARİHLİ GERÇEK RESMÎ GAZETE BELGELERİ ==="
     ]
@@ -204,7 +204,7 @@ def evren_cagir(evren_key: str, mesajlar: list[dict]) -> str:
             "model": model,
             "messages": mesajlar,
             "temperature": 0.15,
-            "max_tokens": 10240,
+            "max_tokens": 16384,  # 05.12.2026: 10240 -> 16384; genis girdide uzun gunler yarim kalmasin
             "reasoning_effort": "low",
             "stream": True,
         }
@@ -215,7 +215,7 @@ def evren_cagir(evren_key: str, mesajlar: list[dict]) -> str:
                     f"{EVREN_API_BASE}/chat/completions",
                     headers=basliklar,
                     json=govde,
-                    timeout=(25, 95),
+                    timeout=(25, 180),  # 05.12.2026: 95 -> 180 sn; genis girdide ilk parca gec gelebilir
                     stream=True,
                 )
             except requests.exceptions.RequestException as exc:
@@ -332,6 +332,17 @@ def evren_cagir(evren_key: str, mesajlar: list[dict]) -> str:
             son_hata = f"{model} boş akış (finish_reason={bitis})"
 
     raise GeciciApiHatasi(f"Evren yanıt üretemedi: {son_hata}")
+
+
+# 05.12.2026: modele giden girdi (karakter). Ilk deger denenir; model baglam sinirini asarsa siradaki.
+GIRDI_BOYUTLARI = (220000, 130000, 85000)
+BAGLAM_IZI = re.compile(r"context|maximum.{0,40}length|too long|too large|token limit|max_tokens|HTTP 413", re.I)
+
+
+def baglam_asimi(exc: Exception) -> bool:
+    """Evren hatasi girdinin modelin baglam sinirini astigini mi soyluyor (HTTP 400/413)."""
+    metin = str(exc)
+    return bool(re.search(r"HTTP 4(?:00|13)", metin) and BAGLAM_IZI.search(metin))
 
 
 FIHRIST_ONARIM_SINIRI = 6  # bundan fazla madde eksikse model yeniden yazar (ozet zayif demektir)
@@ -508,12 +519,24 @@ def main() -> int:
             klasor = KOK / klasor
 
         try:
-            kullanici_metni = metin_icerigi_hazirla(klasor, tarih, talimat, maks_karakter=85000)
-            mesajlar = [
-                {"role": "system", "content": sistem},
-                {"role": "user", "content": kullanici_metni},
-            ]
-            html_icerik = evren_cagir(evren_key, mesajlar)
+            # 05.12.2026: girdi 85 bin karakterdi; TALIMAT tek basina ~37 bin tuttugu icin belgelere ~47 bin
+            # kaliyor, uzun belgeler kirpiliyor ve model "incelenemedi" yaziyordu (yeni gunlerin ~%35'i duzeltme
+            # kuyruguna giriyordu). Gunluk kota bol (~23 milyon token/hesap); once genis girdi denenir, model
+            # baglam sinirini asarsa daha kucuguyle yeniden denenir.
+            for boyut in GIRDI_BOYUTLARI:
+                kullanici_metni = metin_icerigi_hazirla(klasor, tarih, talimat, maks_karakter=boyut)
+                mesajlar = [
+                    {"role": "system", "content": sistem},
+                    {"role": "user", "content": kullanici_metni},
+                ]
+                try:
+                    html_icerik = evren_cagir(evren_key, mesajlar)
+                    break
+                except GeciciApiHatasi as exc:
+                    if boyut == GIRDI_BOYUTLARI[-1] or not baglam_asimi(exc):
+                        raise
+                    print(f"  -> Girdi modelin bağlam sınırını aştı (boyut={boyut}); daha kısa girdiyle yeniden deneniyor.")
+                    YOGUN_MODELLER.clear()
 
             if tarih != "20180715" and "30479 sayılı" in html_icerik:
                 raise RuntimeError("Model şablon örneğini kopyaladı, iptal edildi.")
@@ -539,7 +562,16 @@ def main() -> int:
                         ),
                     }
                 )
-                html_icerik = evren_cagir(evren_key, mesajlar)
+                try:
+                    yeni_html = evren_cagir(evren_key, mesajlar)
+                except GeciciApiHatasi as exc:
+                    if not baglam_asimi(exc):
+                        raise
+                    # Duzeltme turu konusma gecmisiyle baglami asti: eldeki son cikti ve denetim sonucu kalir
+                    print(f"[{tarih}] düzeltme turu bağlam sınırını aştı; son çıktı denetim sonucuna göre değerlendirilecek.")
+                    hedef_html.write_text(html_icerik, encoding="utf-8")
+                    break
+                html_icerik = yeni_html
                 hedef_html.write_text(html_icerik, encoding="utf-8")
                 _, denetim = calistir([sys.executable, "gorev/denetle.py", tarih, "--arsiv"])
                 duzeltme += 1

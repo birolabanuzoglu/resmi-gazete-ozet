@@ -35,9 +35,11 @@ jobs:
 
       - name: Bagimliliklari kur
         run: |
-          pip install requests pypdf
+          pip install requests pypdf openpyxl xlrd
           # 27.11.2026: PDF metni (pdftotext) ve taranmis PDF icin Turkce OCR (tesseract)
           sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils tesseract-ocr tesseract-ocr-tur > /dev/null || true
+          # 05.12.2026: .doc maddeleri icin (ayri satir: paket bulunamazsa OCR kurulumu bozulmasin)
+          sudo apt-get install -y -qq antiword > /dev/null || true
 
       - name: Git kimligi ayarla
         run: |

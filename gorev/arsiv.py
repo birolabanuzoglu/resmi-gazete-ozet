@@ -53,7 +53,12 @@ DUZELTME_IZI = re.compile(r"incelenemedi|incelenememi|dahil edilemedi|dahil edil
                           r"ulaşılamadı|metni (?:verilmedi|alınamadı|mevcut değil|bulunmuyor|sağlanmadı)", re.I)
 # 02.12.2026: Talimatin karsilastirma tablosunda istedigi "Onceki metne ulasilamadi" ifadesi okunamayan icerik
 # degildir (eski metin bulunamadi demektir); iz sayilmaz. Sayildigi icin 463 gun bos yere duzeltmeye seciliyordu.
-IZ_DISI = re.compile(r"önceki metne ulaşılamad\w*", re.I)
+IZ_DISI = re.compile(r"önceki metne ulaşılamad\w*"
+                     # 05.12.2026: model ayni seyi baska sozlerle de yaziyor ("Eski metin, degisiklik metninde
+                     # verilmedigi icin onceki hale ulasilamadi", "(eski metne ulasilamadi)"). Bu cumleler okunamayan
+                     # icerik degil, karsilastirma tablosunun aciklamasidir; yeni gunlerin %10'u yalniz bu yuzden
+                     # duzeltme kuyruguna giriyordu. "eski/onceki/mulga" ile "ulasilama-" ayni cumledeyse iz sayilmaz.
+                     r"|[^.<>]*\b(?:eski|önceki|mülga)\b[^.<>]*?ulaşılama(?:d|m)\w*[^.<>]*", re.I)
 # 02.12.2026: Ikinci duzeltme turu. Ilk turda secilen gunun "duzeltme" kaydi hemen 1 oluyordu; Evren ve Karinca
 # ozeti zaten olan gunu "zaten olusturulmus" diye atladigi icin secilen 2.876 gunun yalniz 127'si yeniden
 # yazildi. Atama kararlarindaki resimler de OCR'a girmiyordu (indir.karisik_ocr). Ikinci turda secimde

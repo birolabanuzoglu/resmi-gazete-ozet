@@ -39,7 +39,10 @@ import urllib.request
 
 KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 UA = "Mozilla/5.0 (X11; Linux x86_64) ResmiGazeteOzet/1.0"
-MADDE = re.compile(r'href\s*=\s*"(\d{8}(?:M\d+)?-\d+(?:-\d+)?\.(?:htm|html|pdf))"', re.I)
+# 05.12.2026: xls/xlsx/doc/docx maddeleri de indirilir (tablolar, ek listeler); eskiden hic inmiyor, ozette
+# "Tam metin bu ozette incelenemedi" kaliyor ve gun duzeltme kuyruguna giriyordu.
+MADDE = re.compile(r'href\s*=\s*"(\d{8}(?:M\d+)?-\d+(?:-\d+)?\.(?:htm|html|pdf|xlsx?|docx?))"', re.I)
+OFIS = (".xls", ".xlsx", ".doc", ".docx")
 
 
 BEKLEME = 0.0  # --arsiv ile ARSIV_BEKLEME olur: binlerce gecmis sayi siteyi yormasin
@@ -159,6 +162,10 @@ def gorselleri_oku(sayfa, taban, indirici=None, ocr=None):
 
 def metne_cevir(sayfa, taban):
     t = re.sub(r"(?is)<(style|script)[^>]*>.*?</\1>", "", sayfa)
+    # 05.12.2026: Word'den kaydedilmis sayfalarin <xml> belge ozellikleri ve kosullu yorumlari ("Normal AHMET 4 566
+    # 2014-12-25T18:54:00Z ... Clean Clean false") metne karisip girdi butcesini yiyordu.
+    t = re.sub(r"(?is)<xml\b[^>]*>.*?</xml>", "", t)
+    t = re.sub(r"(?s)<!--.*?-->", "", t)
     t = re.sub(r"[\r\n]+", " ", t)
 
     def baglanti(m):
@@ -309,8 +316,35 @@ def telafi(tarih, sonra=None):
             return gun, True
     return None
 PDF_METIN_ALT_SINIRI = 200  # bundan kisa cikan metin, taranmis goruntu sayilir ve yazilmaz
-OCR_SAYFA = 25  # 27.11.2026: taranmis bir PDF'te OCR ile okunacak en cok sayfa
-OCR_KALAN = [150]  # bir calismada OCR ile okunacak toplam sayfa (sure siniri: is akisi 55 dk)
+# 05.12.2026: sinirlar artirildi (25 -> 40 sayfa, 150 -> 250 sayfa) ve OCR paralel calisir (OCR_ISCI). Uzun
+# taranmis belgelerde (uluslararasi anlasmalar, mahkeme kararlari) ilk sayfalardan sonrasi okunmuyor, ozette
+# "Ozet metnin ilk bolumune dayanir; tamami incelenemedi" kaliyordu.
+OCR_SAYFA = 40  # taranmis bir PDF'te OCR ile okunacak en cok sayfa
+OCR_KALAN = [250]  # bir calismada (bir gun) OCR ile okunacak toplam sayfa
+OCR_ISCI = max(1, min(4, os.cpu_count() or 1))  # ayni anda calisan tesseract sayisi
+
+
+def _tesseract(yol):
+    """Tek bir sayfa resmini OCR ile okur; olmazsa bos doner. Paralel calistigi icin tesseract tek is
+    parcacigiyla calistirilir (OMP_THREAD_LIMIT=1): 4 surec x 4 is parcacigi makineyi bogar."""
+    tes = shutil.which("tesseract")
+    if not tes:
+        return ""
+    ortam = dict(os.environ, OMP_THREAD_LIMIT="1")
+    try:
+        r = subprocess.run([tes, yol, "stdout", "-l", "tur"], check=True, timeout=120, capture_output=True, env=ortam)
+    except (OSError, subprocess.SubprocessError):
+        return ""
+    return r.stdout.decode("utf-8", "replace")
+
+
+def _paralel_ocr(yollar):
+    """Sayfa resimlerini OCR_ISCI kadar paralel okur; sonuclar ayni sirada doner."""
+    if not yollar:
+        return []
+    from concurrent.futures import ThreadPoolExecutor
+    with ThreadPoolExecutor(max_workers=OCR_ISCI) as havuz:
+        return list(havuz.map(_tesseract, yollar))
 
 
 def pdf_ocr(yol):
@@ -324,22 +358,16 @@ def pdf_ocr(yol):
     if not (ppm and tes) or sayfa <= 0:
         return ""
     import tempfile
-    parcalar = []
     with tempfile.TemporaryDirectory() as gecici:
         try:
             subprocess.run([ppm, "-r", "200", "-gray", "-l", str(sayfa), "-png", yol, os.path.join(gecici, "s")],
-                           check=True, timeout=300, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+                           check=True, timeout=600, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         except (OSError, subprocess.SubprocessError):
             return ""
-        for ad in sorted(os.listdir(gecici)):
-            OCR_KALAN[0] -= 1
-            try:
-                r = subprocess.run([tes, os.path.join(gecici, ad), "stdout", "-l", "tur"],
-                                   check=True, timeout=120, capture_output=True)
-                parcalar.append(r.stdout.decode("utf-8", "replace"))
-            except (OSError, subprocess.SubprocessError):
-                continue
-    metin = "\n\n".join(parcalar).strip()
+        resimler = [os.path.join(gecici, ad) for ad in sorted(os.listdir(gecici))]
+        OCR_KALAN[0] -= len(resimler)
+        parcalar = _paralel_ocr(resimler)
+    metin = "\n\n".join(p for p in parcalar if p.strip()).strip()
     if not metin:
         return ""
     return "[OCR ile okundu: taranmış belge; ad ve sayılarda okuma hatası olabilir]\n" + metin
@@ -349,7 +377,7 @@ def pdf_ocr(yol):
 # atananlarin listesi (gorev ve ad) ise sayfaya gomulu resimdir. Toplam metin PDF_METIN_ALT_SINIRI'ni gectigi
 # icin pdf_ocr hic calismiyor, ozette "Metin incelenemedi" kaliyordu. Metni kisa olup buyuk resim iceren
 # sayfa ayrica OCR ile okunur ve sonucu o sayfanin metninin altina eklenir.
-KARISIK_SAYFA_METNI = 1500  # metin katmani bundan uzun sayfa zaten okunur sayilir
+KARISIK_SAYFA_METNI = 1500  # bosluksuz metni bundan uzun sayfa zaten okunur sayilir
 GORSEL_EN_AZ_GENISLIK = 800  # piksel; amblem ve kase gibi kucuk resimler sayilmaz
 GORSEL_EN_AZ_ALAN = 100000  # piksel kare; tek satirlik ince seritler sayilmaz
 KARISIK_COZUNURLUK = "300"  # ad ve unvanlardaki Turkce harfler icin taranmis PDF'tekinden yuksek
@@ -405,15 +433,9 @@ def sayfa_ocr(yol, no):
                            check=True, timeout=120, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         except (OSError, subprocess.SubprocessError):
             return ""
-        parcalar = []
-        for ad in sorted(os.listdir(gecici)):
-            OCR_KALAN[0] -= 1
-            try:
-                r = subprocess.run([tes, os.path.join(gecici, ad), "stdout", "-l", "tur"],
-                                   check=True, timeout=120, capture_output=True)
-                parcalar.append(r.stdout.decode("utf-8", "replace"))
-            except (OSError, subprocess.SubprocessError):
-                continue
+        resimler = [os.path.join(gecici, ad) for ad in sorted(os.listdir(gecici))]
+        OCR_KALAN[0] -= len(resimler)
+        parcalar = [_tesseract(r) for r in resimler]
     return "\n".join(parcalar).strip()
 
 
@@ -426,11 +448,22 @@ def karisik_ocr(yol, metin, ocr=None):
     """
     ocr = ocr or sayfa_ocr
     sayfa_metinleri = metin.split("\f")
+    # 05.12.2026: uzunluk bosluksuz olculur. pdftotext -layout satirlari boslukla doldurdugu icin ust yarisi metin,
+    # alt yarisi resim olan sayfa (07.01.2016 atama kararlari: karar sayisi + resim liste + yonetmelik basi)
+    # 1500'u gecip OCR'a girmiyor, adlar "okunamadi" kaliyordu. Tam dolu bir metin sayfasi bosluksuz ~2500+ tutar.
     adaylar = [no for no in gorselli_sayfalar(yol)
-               if no <= len(sayfa_metinleri) and len(sayfa_metinleri[no - 1].strip()) < KARISIK_SAYFA_METNI]
+               if no <= len(sayfa_metinleri)
+               and len(re.sub(r"\s", "", sayfa_metinleri[no - 1])) < KARISIK_SAYFA_METNI]
     eklenen = 0
-    for no in adaylar[:KARISIK_SAYFA]:
-        okunan = ocr(yol, no)
+    adaylar = adaylar[:KARISIK_SAYFA]
+    # 05.12.2026: sayfalar paralel okunur (her sayfa ayri pdftoppm + tesseract)
+    if ocr is sayfa_ocr and len(adaylar) > 1:
+        from concurrent.futures import ThreadPoolExecutor
+        with ThreadPoolExecutor(max_workers=OCR_ISCI) as havuz:
+            okunanlar = list(havuz.map(lambda n: ocr(yol, n), adaylar))
+    else:
+        okunanlar = [ocr(yol, no) for no in adaylar]
+    for no, okunan in zip(adaylar, okunanlar):
         if len(okunan) < 20:
             continue
         sayfa_metinleri[no - 1] = (sayfa_metinleri[no - 1].rstrip() + "\n\n[OCR ile okundu: sayfa %d, sayfadaki "
@@ -563,9 +596,82 @@ def pdf_ilk_sayfalar(yol):
     return None
 
 
+OFIS_SATIR = 3000  # bir tablodan metne cevrilecek en cok satir
+
+
+def _hucre(v):
+    if v is None:
+        return ""
+    if isinstance(v, float) and v.is_integer():
+        v = int(v)
+    return re.sub(r"\s+", " ", str(v)).strip()
+
+
+def ofis_metni(yol):
+    """xls/xlsx/doc/docx dosyasinin duz metni; cevrilemezse bos dizgi.
+
+    xlsx: openpyxl, xls: xlrd (pip), docx: zip icindeki document.xml (ek modul gerekmez),
+    doc: antiword ya da catdoc (apt). Tablolar satir satir, hucreler " | " ile ayrilarak yazilir.
+    """
+    uzanti = os.path.splitext(yol)[1].lower()
+    satirlar = []
+    try:
+        if uzanti == ".xlsx":
+            from openpyxl import load_workbook
+            kitap = load_workbook(yol, read_only=True, data_only=True)
+            for sayfa in kitap.worksheets:
+                satirlar.append("[Sayfa: %s]" % sayfa.title)
+                for satir in sayfa.iter_rows(values_only=True):
+                    hucreler = [_hucre(v) for v in satir]
+                    if any(hucreler):
+                        satirlar.append(" | ".join(hucreler).strip(" |"))
+                    if len(satirlar) >= OFIS_SATIR:
+                        break
+        elif uzanti == ".xls":
+            import xlrd
+            kitap = xlrd.open_workbook(yol)
+            for sayfa in kitap.sheets():
+                satirlar.append("[Sayfa: %s]" % sayfa.name)
+                for i in range(sayfa.nrows):
+                    hucreler = [_hucre(v) for v in sayfa.row_values(i)]
+                    if any(hucreler):
+                        satirlar.append(" | ".join(hucreler).strip(" |"))
+                    if len(satirlar) >= OFIS_SATIR:
+                        break
+        elif uzanti == ".docx":
+            import zipfile
+            with zipfile.ZipFile(yol) as z:
+                xml = z.read("word/document.xml").decode("utf-8", "replace")
+            xml = re.sub(r"</w:p>|<w:br/>|</w:tr>", "\n", xml)
+            xml = re.sub(r"</w:tc>", " | ", xml)
+            satirlar = [html.unescape(re.sub(r"<[^>]+>", "", xml))]
+        elif uzanti == ".doc":
+            for arac, secenek in (("antiword", ["-m", "UTF-8.txt"]), ("catdoc", ["-d", "utf-8"])):
+                yolu = shutil.which(arac)
+                if not yolu:
+                    continue
+                r = subprocess.run([yolu] + secenek + [yol], capture_output=True, timeout=120)
+                if r.returncode == 0 and r.stdout.strip():
+                    satirlar = [r.stdout.decode("utf-8", "replace")]
+                    break
+    except Exception:  # modul yok, dosya bozuk ya da bicim tanınmadi
+        return ""
+    metin = "\n".join(satirlar)
+    return re.sub(r"[ \t]+\n", "\n", metin).strip()
+
+
 def kaydet(taban, cikti, ad):
     """Tek bir dosyayi indirir: PDF oldugu gibi, HTML duz metne cevrilerek. HTML'in ham halini dondurur."""
     bayt = indir(taban + ad)
+    if ad.lower().endswith(OFIS):
+        yol = os.path.join(cikti, ad)
+        with open(yol, "wb") as f:
+            f.write(bayt)
+        metin = ofis_metni(yol)
+        if len(metin) >= 50:
+            with open(yol + ".txt", "w", encoding="utf-8") as f:
+                f.write(metin)
+        return None
     if ad.lower().endswith(".pdf"):
         yol = os.path.join(cikti, ad)
         with open(yol, "wb") as f:

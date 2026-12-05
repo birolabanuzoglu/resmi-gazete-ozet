@@ -149,7 +149,51 @@ def denetle(tarih, arsiv):
     h2, u2 = kaynak_dogrula(ozet, tarih)
     hatalar += h2
     uyarilar += u2
+    if arsiv:
+        uyarilar += bosuna_incelenemedi(ozet, tarih)
     return hatalar, uyarilar
+
+
+VERILEN_METIN_ALT = 1500  # bu kadar metni indirilmis maddeye "incelenemedi" yazilmamali
+
+
+def madde_metni_uzunlugu(klasor, dosya):
+    """calisma/<tarih>/ icinde maddenin indirilen metninin uzunlugu (htm -> <ad>.txt, pdf/xls/doc -> <ad>.txt)."""
+    for aday in (os.path.splitext(dosya)[0] + ".txt", dosya + ".txt"):
+        yol = os.path.join(klasor, aday)
+        if os.path.exists(yol):
+            with open(yol, encoding="utf-8", errors="replace") as f:
+                return len(re.sub(r"\s+", " ", f.read()).strip())
+    return 0
+
+
+def bosuna_incelenemedi(ozet, tarih):
+    """05.12.2026: Metni indirilip modele verilmis maddede "incelenemedi/okunamadi" yazilmissa UYARI.
+
+    Boyle bir iz gunu bosuna duzeltme kuyruguna sokuyordu (yeni gunlerin ~%35'i). UYARI, Evren/Karinca
+    dongusunde modele bir duzeltme turu actirir; ozet yine de yayinlanabilir (yayini engellemez).
+    Indirme klasoru yoksa denetlenmez.
+    """
+    klasor = os.path.join(KOK, "calisma", tarih)
+    if not os.path.isdir(klasor):
+        return []
+    import arsiv  # gec yukleme: arsiv -> yayinla -> denetle zincirinde dongu olmasin
+    bolum = re.search(r"(?is)<h2[^>]*>\s*Maddeler.*?</h2>(.*?)(?=<h2[^>]*>\s*Yorum|\Z)", ozet)
+    if not bolum:
+        return []
+    bulunan = []
+    for parca in re.split(r'(?i)(?=<p>\s*<a\s+href=)', bolum.group(1)):
+        m = re.search(r'(?i)href="[^"]*eskiler/\d{4}/\d{2}/([^"/#?]+)"', parca)
+        if not m or not arsiv.okunamaz(re.sub(r"(?is)<table.*?</table>", "", parca)):
+            continue
+        uzunluk = madde_metni_uzunlugu(klasor, m.group(1))
+        if uzunluk >= VERILEN_METIN_ALT:
+            bulunan.append("%s (%d karakter)" % (m.group(1), uzunluk))
+    if not bulunan:
+        return []
+    return ["su maddelerin metni sana verildi ama ozette 'incelenemedi/okunamadi' yaziyor; bu ifadeyi kaldir ve "
+            "verilen metne dayanarak ozetle (metin kisaltildiysa yalnizca 'Özet metnin ilk bölümüne dayanır.' ekle): "
+            + ", ".join(bulunan[:12])]
 
 
 def _kok(s):
