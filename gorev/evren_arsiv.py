@@ -59,6 +59,10 @@ class GunlukKotaDolduHatasi(Exception):
     pass
 
 
+class AkisZamanAsimi(Exception):
+    pass
+
+
 class GeciciApiHatasi(Exception):
     pass
 
@@ -297,8 +301,8 @@ def evren_cagir(evren_key: str, mesajlar: list[dict]) -> str:
                 akis_basi = time.monotonic()
                 yanit.encoding = "utf-8"
                 for satir in yanit.iter_lines(decode_unicode=True):
-                    if time.monotonic() - akis_basi > 900:  # takili akis turu zaman asimina kadar tutmasin (05.12.2026: 12 -> 15 dk, genis girdi)
-                        raise GeciciApiHatasi(f"{model} akis 15 dakikayi asti")
+                    if time.monotonic() - akis_basi > 720:  # takili akis turu zaman asimina kadar tutmasin
+                        raise AkisZamanAsimi(f"{model} akis 12 dakikayi asti")
                     if not satir or not satir.startswith("data:"):
                         continue
                     veri_str = satir[5:].strip()
@@ -318,6 +322,12 @@ def evren_cagir(evren_key: str, mesajlar: list[dict]) -> str:
                     parca = delta.get("content")
                     if parca:
                         parcalar.append(parca)
+            except AkisZamanAsimi as exc:
+                # 05.12.2026: gun kaybedilmez, siradaki modele gecilir (eskiden gun iptal oluyordu)
+                son_hata = str(exc)
+                print(f"  -> {son_hata}; sıradaki modele geçiliyor...")
+                YOGUN_MODELLER.add(model)
+                break
             except requests.exceptions.RequestException as exc:
                 son_hata = f"{model} akış kesintisi ({exc.__class__.__name__})"
                 YOGUN_MODELLER.add(model)
@@ -337,7 +347,9 @@ def evren_cagir(evren_key: str, mesajlar: list[dict]) -> str:
 
 
 # 05.12.2026: modele giden girdi (karakter). Ilk deger denenir; model baglam sinirini asarsa siradaki.
-GIRDI_BOYUTLARI = (220000, 130000, 85000)
+# 05.12.2026 ogleden sonra: 220 bin karakterde model cagrisi ~3 dk'dan ~6 dk'ya cikti, arsiv hizi dustu. 150 bin,
+# ornek gunlerde kirpilan belge sayisini 66'dan 32'ye indiriyor (220 binde 24); hiz/kalite dengesi icin.
+GIRDI_BOYUTLARI = (150000, 110000, 85000)
 BAGLAM_IZI = re.compile(r"context|maximum.{0,40}length|too long|too large|token limit|max_tokens|HTTP 413", re.I)
 
 
