@@ -523,6 +523,21 @@ def yeni_mukerrer(tarih):
     return sonraki
 
 
+# 08.12.2026: Bazi PDF'lerin metin katmani bozuktur (yazi tipinin harf eslemesi yok): "BU TEBLİĞ" yerine "0A I4EF3"
+# gibi anlamsiz metin cikar. 31.12.2025 sayisinda 100'den cok belge boyleydi; okunur sanilip modele gidiyor, gun
+# defalarca denenip yazilamiyordu. Turkce'nin en sik sozcukleri gecmiyor ve isaretler coksa metin atilir, OCR yapilir.
+SIK_SOZCUK = re.compile(r"\b(?:ve|bir|bu|ile|için|olarak|madde|sayılı|tarihli)\b", re.I)
+BOZUK_ISARET = re.compile(r"[<>=?@&#$%*!\"':;+^~{}|\\\[\]]")
+
+
+def bozuk_metin(metin):
+    """PDF'ten cikan metin yazi tipi eslemesi bozuk oldugu icin anlamsiz mi."""
+    dolu = re.sub(r"\s+", "", metin)
+    if len(dolu) < 300 or len(SIK_SOZCUK.findall(metin)) > len(dolu) / 600:
+        return False
+    return len(BOZUK_ISARET.findall(dolu)) > 0.05 * len(dolu)
+
+
 def pdf_metni(yol):
     """PDF'in metnini <ad>.pdf.txt dosyasina cikarir; buyuk PDF'ler bu sayede okunabilir.
 
@@ -547,7 +562,9 @@ def pdf_metni(yol):
             metin = "\f".join((sayfa.extract_text() or "") for sayfa in PdfReader(yol).pages)
         except Exception:  # modul yok ya da PDF okunamadi
             metin = ""
-    if len(metin.strip()) < PDF_METIN_ALT_SINIRI:
+    if bozuk_metin(metin):
+        metin = pdf_ocr(yol)  # OCR araci yoksa bos kalir: anlamsiz metin yerine PDF'in kendisi okunur
+    elif len(metin.strip()) < PDF_METIN_ALT_SINIRI:
         metin = pdf_ocr(yol) or metin  # 27.11.2026: taranmis PDF
     elif arsiv_kipi():
         metin = karisik_ocr(yol, metin)  # 02.12.2026: metni olan ama asil icerigi resim olan sayfalar
