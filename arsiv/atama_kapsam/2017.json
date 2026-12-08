@@ -3,22 +3,22 @@
 "20170104": {
 "eksik": 0,
 "iz": "892d79e8e389",
-"kaynak": 0,
+"kaynak": 2,
 "madde": [
 "20170104-9.htm"
 ],
 "ornek": [],
-"sure": 4
+"sure": 1
 },
 "20170107": {
 "eksik": 0,
 "iz": "9c1a91585622",
-"kaynak": 0,
+"kaynak": 14,
 "madde": [
 "20170107-2.htm"
 ],
 "ornek": [],
-"sure": 3
+"sure": 2
 },
 "20170111": {
 "eksik": 6,
@@ -40,34 +40,34 @@
 "20170112": {
 "eksik": 0,
 "iz": "be09cbddc306",
-"kaynak": 0,
+"kaynak": 10,
 "madde": [
 "20170112-22.htm",
 "20170112-23.htm"
 ],
 "ornek": [],
-"sure": 5
+"sure": 2
 },
 "20170113": {
 "eksik": 0,
 "iz": "c8c3049320a0",
-"kaynak": 0,
+"kaynak": 6,
 "madde": [
 "20170113-31.htm",
 "20170113-20.pdf"
 ],
 "ornek": [],
-"sure": 7
+"sure": 2
 },
 "20170120": {
 "eksik": 0,
 "iz": "559351fe1405",
-"kaynak": 0,
+"kaynak": 3,
 "madde": [
 "20170120-11.htm"
 ],
 "ornek": [],
-"sure": 3
+"sure": 2
 },
 "20170122": {
 "eksik": 0,
@@ -93,42 +93,43 @@
 "20170127": {
 "eksik": 0,
 "iz": "9d6acd016596",
-"kaynak": 0,
+"kaynak": 20,
 "madde": [
 "20170127-2.pdf",
 "20170127-3.htm"
 ],
 "ornek": [],
-"sure": 8
+"sure": 5
 },
 "20170129": {
 "eksik": 0,
 "iz": "605a360a414c",
-"kaynak": 0,
+"kaynak": 14,
 "madde": [
 "20170129-9.htm"
 ],
 "ornek": [],
-"sure": 3
+"sure": 1
 },
 "20170205": {
 "eksik": 0,
 "iz": "8ede1767adc4",
-"kaynak": 0,
+"kaynak": 1,
 "madde": [
 "20170205-6.htm"
 ],
 "ornek": [],
-"sure": 3
+"sure": 1
 },
 "20170210": {
-"eksik": 8,
+"eksik": 11,
 "iz": "7a11bf9b3ef0",
-"kaynak": 76,
+"kaynak": 81,
 "madde": [
 "20170210-14.htm"
 ],
 "ornek": [
+"Binali YILDIRIM",
 "Mehmet ÖZHASEKİ",
 "Mevlüt ÇAVUŞOĞLU",
 "Berat ALBAYRAK",
@@ -136,9 +137,11 @@
 "Nabi AVCI",
 "Naci AĞBAL",
 "İsmet YILMAZ",
-"Veysel EROĞLU"
+"Fikri IŞIK",
+"Veysel EROĞLU",
+"Ahmet ARSLAN"
 ],
-"sure": 4
+"sure": 1
 },
 "20170211": {
 "eksik": 0,
@@ -164,17 +167,17 @@
 "20170310": {
 "eksik": 0,
 "iz": "8bd61cb06cdc",
-"kaynak": 0,
+"kaynak": 1,
 "madde": [
 "20170310-21.htm"
 ],
 "ornek": [],
-"sure": 3
+"sure": 1
 },
 "20170311": {
-"eksik": 0,
+"eksik": 8,
 "iz": "20d60228c461",
-"kaynak": 6,
+"kaynak": 19,
 "madde": [
 "20170311-30.htm",
 "20170311-31.htm",
@@ -185,18 +188,29 @@
 "20170311-36.htm",
 "20170311-37.htm"
 ],
-"ornek": [],
-"sure": 15
+"ornek": [
+"Şehmus KALKAN",
+"Ferudun KARATAŞ",
+"Mehmet KIZILGÜL",
+"Aylin Sacide ÇAĞLAR",
+"Ahmet TAYGURT",
+"Abdulvahap TANIK",
+"Ali KÖSE",
+"Mehmet Ziya ERDEM"
+],
+"sure": 6
 },
 "20170317": {
-"eksik": 0,
+"eksik": 1,
 "iz": "2d1931003e4b",
-"kaynak": 0,
+"kaynak": 4,
 "madde": [
 "20170317-17.htm"
 ],
-"ornek": [],
-"sure": 3
+"ornek": [
+"Müsteşar Yardımcılığına Mahmut KOCAMEŞE"
+],
+"sure": 1
 },
 "20170323": {
 "eksik": 0,
@@ -213,22 +227,22 @@
 "20170325": {
 "eksik": 0,
 "iz": "166b6b7d80d9",
-"kaynak": 0,
+"kaynak": 3,
 "madde": [
 "20170325-49.htm"
 ],
 "ornek": [],
-"sure": 3
+"sure": 1
 },
 "20170403": {
 "eksik": 0,
 "iz": "f777e4499db4",
-"kaynak": 0,
+"kaynak": 1,
 "madde": [
 "20170403-57.htm"
 ],
 "ornek": [],
-"sure": 3
+"sure": 1
 },
 "20170419": {
 "eksik": 0,
@@ -247,22 +261,22 @@
 "20170424": {
 "eksik": 0,
 "iz": "cfcbb99a1278",
-"kaynak": 0,
+"kaynak": 2,
 "madde": [
 "20170424-2.htm"
 ],
 "ornek": [],
-"sure": 3
+"sure": 1
 },
 "20170429": {
 "eksik": 0,
 "iz": "5eb8bcc43293",
-"kaynak": 0,
+"kaynak": 1,
 "madde": [
 "20170429-6.htm"
 ],
 "ornek": [],
-"sure": 3
+"sure": 1
 },
 "20170512": {
 "eksik": 0,
@@ -275,17 +289,17 @@
 "20170513": {
 "eksik": 0,
 "iz": "8a7250fc7fee",
-"kaynak": 0,
+"kaynak": 8,
 "madde": [
 "20170513-6.htm"
 ],
 "ornek": [],
-"sure": 3
+"sure": 2
 },
 "20170520": {
 "eksik": 0,
 "iz": "1746a0d5b94a",
-"kaynak": 4,
+"kaynak": 5,
 "madde": [
 "20170520-9.htm",
 "20170520-10.htm",
@@ -294,25 +308,41 @@
 "20170520-13.htm"
 ],
 "ornek": [],
-"sure": 9
+"sure": 4
 },
 "20170601": {
-"eksik": 0,
+"eksik": 89,
 "iz": "a62452f2f794",
-"kaynak": 0,
+"kaynak": 99,
 "madde": [
 "20170601-23.pdf",
 "20170601-24.htm",
 "20170601-25.htm",
 "20170601-8.pdf"
 ],
-"ornek": [],
-"sure": 15
+"ornek": [
+"Eski Kaymakamı Osman YENİDOĞAN",
+"Çiftlik Kaymakamı Selami KORKUTATA",
+"Adayı Abdulkerem ABBASOĞLU",
+"Adayı Cem GÜMRÜKÇÜ",
+"Adayı Güher Sinem BÜYÜKNALÇACI",
+"Adayı Lokman DÜZGÜN",
+"Adayı Muhammed Emin NASIR",
+"Adayı Muhammet ÖZYÜKSEL",
+"Adayı Muhammet ÖZTABAK",
+"Adayı Muhammet Fatih DEMİREL",
+"Adayı Recep AYDIN",
+"Adayı Server SİNANOĞLU",
+"Adayı Yunus KIZILGÜNEŞ",
+"Adayı Akın ORUÇ",
+"Adayı Coşkun DOĞAN"
+],
+"sure": 5
 },
 "20170602": {
 "eksik": 0,
 "iz": "7348df40cbe9",
-"kaynak": 3,
+"kaynak": 9,
 "madde": [
 "20170602-17.htm",
 "20170602-18.htm",
@@ -320,17 +350,17 @@
 "20170602-20.htm"
 ],
 "ornek": [],
-"sure": 8
+"sure": 3
 },
 "20170607": {
 "eksik": 0,
 "iz": "ec89e517690f",
-"kaynak": 0,
+"kaynak": 3,
 "madde": [
 "20170607-2.htm"
 ],
 "ornek": [],
-"sure": 3
+"sure": 2
 },
 "20170608": {
 "eksik": 0,
@@ -355,32 +385,32 @@
 "20170614": {
 "eksik": 0,
 "iz": "8e5ff67fde3c",
-"kaynak": 0,
+"kaynak": 11,
 "madde": [
 "20170614-1.htm"
 ],
 "ornek": [],
-"sure": 3
+"sure": 1
 },
 "20170615": {
 "eksik": 0,
 "iz": "95e45b0552c0",
-"kaynak": 0,
+"kaynak": 1,
 "madde": [
 "20170615-19.htm"
 ],
 "ornek": [],
-"sure": 3
+"sure": 2
 },
 "20170616": {
 "eksik": 0,
 "iz": "743b7bd7a63a",
-"kaynak": 0,
+"kaynak": 13,
 "madde": [
 "20170616-1.htm"
 ],
 "ornek": [],
-"sure": 3
+"sure": 2
 },
 "20170620": {
 "eksik": 0,
@@ -395,13 +425,13 @@
 "20170621": {
 "eksik": 0,
 "iz": "f2b75691987c",
-"kaynak": 0,
+"kaynak": 27,
 "madde": [
 "20170621-17.pdf",
 "20170621-18.htm"
 ],
 "ornek": [],
-"sure": 7
+"sure": 3
 },
 "20170624": {
 "eksik": 0,
@@ -416,23 +446,23 @@
 "20170705": {
 "eksik": 0,
 "iz": "89119286b08e",
-"kaynak": 0,
+"kaynak": 6,
 "madde": [
 "20170705-2.htm"
 ],
 "ornek": [],
-"sure": 3
+"sure": 1
 },
 "20170707": {
 "eksik": 0,
 "iz": "e04d94929714",
-"kaynak": 0,
+"kaynak": 14,
 "madde": [
 "20170707-8.pdf",
 "20170707-9.htm"
 ],
 "ornek": [],
-"sure": 7
+"sure": 2
 },
 "20170710": {
 "eksik": 0,
@@ -447,13 +477,13 @@
 "20170718": {
 "eksik": 0,
 "iz": "5e32fe2d7a3f",
-"kaynak": 0,
+"kaynak": 4,
 "madde": [
 "20170718-15.htm",
 "20170718-1.pdf"
 ],
 "ornek": [],
-"sure": 25
+"sure": 3
 },
 "20170722": {
 "eksik": 0,
@@ -479,23 +509,23 @@
 "20170729": {
 "eksik": 0,
 "iz": "2d895bee35ed",
-"kaynak": 0,
+"kaynak": 2,
 "madde": [
 "20170729-17.htm",
 "20170729-10.pdf"
 ],
 "ornek": [],
-"sure": 11
+"sure": 2
 },
 "20170801": {
 "eksik": 0,
 "iz": "0786e0233631",
-"kaynak": 0,
+"kaynak": 3,
 "madde": [
 "20170801-15.htm"
 ],
 "ornek": [],
-"sure": 3
+"sure": 1
 },
 "20170803": {
 "eksik": 2,
@@ -513,23 +543,23 @@
 "20170816": {
 "eksik": 0,
 "iz": "5b4749541efa",
-"kaynak": 0,
+"kaynak": 1,
 "madde": [
 "20170816-9.htm"
 ],
 "ornek": [],
-"sure": 4
+"sure": 1
 },
 "20170817": {
 "eksik": 0,
 "iz": "d5b94ef5092e",
-"kaynak": 0,
+"kaynak": 1,
 "madde": [
 "20170817-25.htm",
 "20170817-26.htm"
 ],
 "ornek": [],
-"sure": 5
+"sure": 3
 },
 "20170820": {
 "eksik": 250,
@@ -582,24 +612,24 @@
 "20170912": {
 "eksik": 0,
 "iz": "77b47e0d2b8e",
-"kaynak": 0,
+"kaynak": 1,
 "madde": [
 "20170912-4.htm",
 "20170912-5.htm"
 ],
 "ornek": [],
-"sure": 5
+"sure": 2
 },
 "20170916": {
 "eksik": 0,
 "iz": "55ac293dea90",
-"kaynak": 1,
+"kaynak": 18,
 "madde": [
 "20170916-24.htm",
 "20170916-25.htm"
 ],
 "ornek": [],
-"sure": 5
+"sure": 2
 },
 "20170917": {
 "eksik": 0,
@@ -614,22 +644,24 @@
 "20170923": {
 "eksik": 0,
 "iz": "34e6b203d7cd",
-"kaynak": 0,
+"kaynak": 2,
 "madde": [
 "20170923-11.htm"
 ],
 "ornek": [],
-"sure": 3
+"sure": 1
 },
 "20170925": {
-"eksik": 0,
+"eksik": 1,
 "iz": "5361de8e748c",
-"kaynak": 0,
+"kaynak": 41,
 "madde": [
 "20170925-3.htm"
 ],
-"ornek": [],
-"sure": 4
+"ornek": [
+"Ayşegül ATMACA"
+],
+"sure": 2
 },
 "20170930": {
 "eksik": 0,
@@ -644,23 +676,23 @@
 "20171004": {
 "eksik": 0,
 "iz": "29153766eaa0",
-"kaynak": 0,
+"kaynak": 2,
 "madde": [
 "20171004-9.htm"
 ],
 "ornek": [],
-"sure": 3
+"sure": 1
 },
 "20171014": {
 "eksik": 0,
 "iz": "4f26447cc2c5",
-"kaynak": 0,
+"kaynak": 1,
 "madde": [
 "20171014-9.htm",
 "20171014-10.htm"
 ],
 "ornek": [],
-"sure": 5
+"sure": 2
 },
 "20171017": {
 "eksik": 0,
@@ -678,22 +710,22 @@
 "20171018": {
 "eksik": 0,
 "iz": "1d5c411cda2f",
-"kaynak": 0,
+"kaynak": 7,
 "madde": [
 "20171018-15.htm"
 ],
 "ornek": [],
-"sure": 3
+"sure": 1
 },
 "20171021": {
 "eksik": 0,
 "iz": "19c36fab67cf",
-"kaynak": 0,
+"kaynak": 5,
 "madde": [
 "20171021-17.htm"
 ],
 "ornek": [],
-"sure": 3
+"sure": 1
 },
 "20171026": {
 "eksik": 0,
@@ -708,34 +740,34 @@
 "20171101": {
 "eksik": 0,
 "iz": "e0afb5d6bb0a",
-"kaynak": 0,
+"kaynak": 2,
 "madde": [
 "20171101-1.htm"
 ],
 "ornek": [],
-"sure": 3
+"sure": 2
 },
 "20171103": {
 "eksik": 0,
 "iz": "7914e312f5e1",
-"kaynak": 0,
+"kaynak": 4,
 "madde": [
 "20171103-15.htm"
 ],
 "ornek": [],
-"sure": 3
+"sure": 1
 },
 "20171104": {
 "eksik": 0,
 "iz": "3ca675e0559b",
-"kaynak": 0,
+"kaynak": 62,
 "madde": [
 "20171104-1.htm",
 "20171104-2.htm",
 "20171104-3.pdf"
 ],
 "ornek": [],
-"sure": 9
+"sure": 3
 },
 "20171105": {
 "eksik": 0,
@@ -753,94 +785,94 @@
 "20171106": {
 "eksik": 0,
 "iz": "eb26109c32a4",
-"kaynak": 0,
+"kaynak": 1,
 "madde": [
 "20171106-7.htm"
 ],
 "ornek": [],
-"sure": 3
+"sure": 1
 },
 "20171107": {
 "eksik": 0,
 "iz": "2134ea0d7846",
-"kaynak": 0,
+"kaynak": 1,
 "madde": [
 "20171107-10.htm"
 ],
 "ornek": [],
-"sure": 3
+"sure": 1
 },
 "20171111": {
 "eksik": 0,
 "iz": "2d2831ed2c80",
-"kaynak": 0,
+"kaynak": 1,
 "madde": [
 "20171111-18.htm"
 ],
 "ornek": [],
-"sure": 3
+"sure": 2
 },
 "20171114": {
 "eksik": 0,
 "iz": "cb71b2bda58b",
-"kaynak": 0,
+"kaynak": 1,
 "madde": [
 "20171114-10.htm"
 ],
 "ornek": [],
-"sure": 3
+"sure": 2
 },
 "20171117": {
 "eksik": 0,
 "iz": "a7c8934285bf",
-"kaynak": 0,
+"kaynak": 13,
 "madde": [
 "20171117-12.htm"
 ],
 "ornek": [],
-"sure": 3
+"sure": 1
 },
 "20171121": {
 "eksik": 0,
 "iz": "7b330ca12668",
-"kaynak": 0,
+"kaynak": 7,
 "madde": [
 "20171121-2.htm"
 ],
 "ornek": [],
-"sure": 3
+"sure": 1
 },
 "20171122": {
 "eksik": 0,
 "iz": "507c2d2ac0f1",
-"kaynak": 0,
+"kaynak": 1,
 "madde": [
 "20171122-13.htm"
 ],
 "ornek": [],
-"sure": 3
+"sure": 2
 },
 "20171125": {
 "eksik": 0,
 "iz": "258732b93591",
-"kaynak": 0,
+"kaynak": 3,
 "madde": [
 "20171125-1.pdf",
 "20171125-2.pdf",
 "20171125-11.htm"
 ],
 "ornek": [],
-"sure": 11
+"sure": 3
 },
 "20171129": {
 "eksik": 0,
 "iz": "f888e1b7d1a3",
-"kaynak": 0,
+"kaynak": 1,
 "madde": [
 "20171129-5.htm"
 ],
 "ornek": [],
-"sure": 3
+"sure": 1
 },
 "20171130": {
 "eksik": 2,
@@ -863,32 +895,32 @@
 "20171205": {
 "eksik": 0,
 "iz": "d74b73364b41",
-"kaynak": 0,
+"kaynak": 17,
 "madde": [
 "20171205-13.htm"
 ],
 "ornek": [],
-"sure": 3
+"sure": 1
 },
 "20171213": {
 "eksik": 0,
 "iz": "1127b9e3aad4",
-"kaynak": 0,
+"kaynak": 16,
 "madde": [
 "20171213-14.htm"
 ],
 "ornek": [],
-"sure": 4
+"sure": 2
 },
 "20171220": {
 "eksik": 0,
 "iz": "284419900d2e",
-"kaynak": 0,
+"kaynak": 13,
 "madde": [
 "20171220-14.htm"
 ],
 "ornek": [],
-"sure": 3
+"sure": 2
 },
 "20171229": {
 "eksik": 0,
@@ -902,5 +934,5 @@
 "sure": 9
 }
 },
-"tarih": "2026-12-08"
+"tarih": "2026-12-09"
 }

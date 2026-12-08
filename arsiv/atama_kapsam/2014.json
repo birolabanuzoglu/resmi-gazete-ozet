@@ -3,22 +3,22 @@
 "20140103": {
 "eksik": 0,
 "iz": "ee535bef71b5",
-"kaynak": 0,
+"kaynak": 1,
 "madde": [
 "20140103-1.htm"
 ],
 "ornek": [],
-"sure": 10
+"sure": 2
 },
 "20140107": {
 "eksik": 0,
 "iz": "0b10fcd06733",
-"kaynak": 0,
+"kaynak": 2,
 "madde": [
 "20140107-12.htm"
 ],
 "ornek": [],
-"sure": 44
+"sure": 1
 },
 "20140108": {
 "eksik": 0,
@@ -31,12 +31,12 @@
 "20140110": {
 "eksik": 0,
 "iz": "3b6d74c7caa4",
-"kaynak": 0,
+"kaynak": 4,
 "madde": [
 "20140110-2.htm"
 ],
 "ornek": [],
-"sure": 5
+"sure": 1
 },
 "20140111": {
 "eksik": 0,
@@ -87,30 +87,41 @@
 "sure": 47
 },
 "20140124": {
-"eksik": 0,
+"eksik": 10,
 "iz": "a41876477495",
-"kaynak": 0,
+"kaynak": 17,
 "madde": [
 "20140124-33.htm",
 "20140124-3.htm"
 ],
-"ornek": [],
-"sure": 48
+"ornek": [
+"Durmuş Ersin ERÇİN",
+"Mehmet SAMSAR",
+"Levent Murat BURHAN",
+"Mehmet Vakur ERKUL",
+"Derya KANBAY",
+"Hüsnü Gürcan TÜRKOĞLU",
+"Haydar BERK",
+"Ayşe Nur ALPASLAN",
+"Ali Rifat KÖKSAL",
+"Uğur Kenan İPEK"
+],
+"sure": 12
 },
 "20140127": {
 "eksik": 0,
 "iz": "8e19f7c64951",
-"kaynak": 0,
+"kaynak": 2,
 "madde": [
 "20140127-4.htm"
 ],
 "ornek": [],
-"sure": 51
+"sure": 1
 },
 "20140128": {
 "eksik": 0,
 "iz": "a9712a47b98e",
-"kaynak": 0,
+"kaynak": 2,
 "madde": [
 "20140128-39.htm",
 "20140128-20.htm",
@@ -134,19 +145,19 @@
 "20140128-38.htm"
 ],
 "ornek": [],
-"sure": 447
+"sure": 17
 },
 "20140204": {
 "eksik": 0,
 "iz": "a20af866b29a",
-"kaynak": 0,
+"kaynak": 12,
 "madde": [
 "20140204-8.htm",
 "20140204-9.htm",
 "20140204-10.htm"
 ],
 "ornek": [],
-"sure": 91
+"sure": 3
 },
 "20140208": {
 "eksik": 0,
@@ -159,26 +170,28 @@
 "sure": 43
 },
 "20140213": {
-"eksik": 0,
+"eksik": 1,
 "iz": "f4ab74c48d71",
-"kaynak": 0,
+"kaynak": 65,
 "madde": [
 "20140213-9.htm",
 "20140213-4.pdf"
 ],
-"ornek": [],
-"sure": 55
+"ornek": [
+"Emniyet Müdürü Sadedtin AKGÜÇ"
+],
+"sure": 4
 },
 "20140216": {
 "eksik": 0,
 "iz": "c9bbd35efa3c",
-"kaynak": 0,
+"kaynak": 8,
 "madde": [
 "20140216-2.htm",
 "20140216-6.htm"
 ],
 "ornek": [],
-"sure": 85
+"sure": 3
 },
 "20140220": {
 "eksik": 0,
@@ -194,22 +207,22 @@
 "20140221": {
 "eksik": 0,
 "iz": "88847a121638",
-"kaynak": 0,
+"kaynak": 47,
 "madde": [
 "20140221-1.htm"
 ],
 "ornek": [],
-"sure": 4
+"sure": 7
 },
 "20140227": {
 "eksik": 0,
 "iz": "6f9b4e48debe",
-"kaynak": 0,
+"kaynak": 3,
 "madde": [
 "20140227-9.htm"
 ],
 "ornek": [],
-"sure": 43
+"sure": 2
 },
 "20140228": {
 "eksik": 0,
@@ -224,59 +237,59 @@
 "20140305": {
 "eksik": 0,
 "iz": "5d8cf94e5373",
-"kaynak": 0,
+"kaynak": 16,
 "madde": [
 "20140305-11.htm"
 ],
 "ornek": [],
-"sure": 44
+"sure": 1
 },
 "20140306": {
 "eksik": 0,
 "iz": "e85377dbde4c",
-"kaynak": 0,
+"kaynak": 16,
 "madde": [
 "20140306-14.htm"
 ],
 "ornek": [],
-"sure": 45
+"sure": 1
 },
 "20140307": {
 "eksik": 0,
 "iz": "2556543f610f",
-"kaynak": 0,
+"kaynak": 5,
 "madde": [
 "20140307-10.htm"
 ],
 "ornek": [],
-"sure": 44
+"sure": 2
 },
 "20140309": {
 "eksik": 0,
 "iz": "78f79ad09188",
-"kaynak": 0,
+"kaynak": 2,
 "madde": [
 "20140309-12.htm",
 "20140309-13.htm"
 ],
 "ornek": [],
-"sure": 87
+"sure": 2
 },
 "20140312": {
 "eksik": 0,
 "iz": "5e6781a82961",
-"kaynak": 0,
+"kaynak": 13,
 "madde": [
 "20140312-10.htm",
 "20140312-11.htm"
 ],
 "ornek": [],
-"sure": 45
+"sure": 2
 },
 "20140315": {
-"eksik": 0,
+"eksik": 2,
 "iz": "61106de94d12",
-"kaynak": 0,
+"kaynak": 15,
 "madde": [
 "20140315-28.htm",
 "20140315-8.htm",
@@ -286,8 +299,11 @@
 "20140315-32.htm",
 "20140315-33.htm"
 ],
-"ornek": [],
-"sure": 129
+"ornek": [
+"Muammer ÇOLAK",
+"Ömer İlhan GÜNEŞ"
+],
+"sure": 6
 },
 "20140320": {
 "eksik": 0,
@@ -323,22 +339,22 @@
 "20140328": {
 "eksik": 0,
 "iz": "f0e7a17f4e3d",
-"kaynak": 0,
+"kaynak": 1,
 "madde": [
 "20140328-1.htm"
 ],
 "ornek": [],
-"sure": 43
+"sure": 6
 },
 "20140329": {
 "eksik": 0,
 "iz": "7a576e540af5",
-"kaynak": 0,
+"kaynak": 1,
 "madde": [
 "20140329-1.htm"
 ],
 "ornek": [],
-"sure": 44
+"sure": 1
 },
 "20140401": {
 "eksik": 0,
@@ -351,13 +367,13 @@
 "20140402": {
 "eksik": 0,
 "iz": "d18b50ba0c6b",
-"kaynak": 0,
+"kaynak": 3,
 "madde": [
 "20140402-16.htm",
 "20140402-17.htm"
 ],
 "ornek": [],
-"sure": 46
+"sure": 2
 },
 "20140408": {
 "eksik": 0,
@@ -372,23 +388,23 @@
 "20140411": {
 "eksik": 0,
 "iz": "c8410add0466",
-"kaynak": 0,
+"kaynak": 7,
 "madde": [
 "20140411-12.htm",
 "20140411-13.htm"
 ],
 "ornek": [],
-"sure": 46
+"sure": 2
 },
 "20140412": {
 "eksik": 0,
 "iz": "d6a3e3950b1d",
-"kaynak": 0,
+"kaynak": 1,
 "madde": [
 "20140412-19.htm"
 ],
 "ornek": [],
-"sure": 39
+"sure": 1
 },
 "20140415": {
 "eksik": 0,
@@ -404,94 +420,114 @@
 "20140416": {
 "eksik": 0,
 "iz": "ff26e7182cf8",
-"kaynak": 0,
+"kaynak": 183,
 "madde": [
 "20140416-4.htm"
 ],
 "ornek": [],
-"sure": 43
+"sure": 2
 },
 "20140418": {
 "eksik": 0,
 "iz": "34505ded2370",
-"kaynak": 0,
+"kaynak": 8,
 "madde": [
 "20140418-11.htm"
 ],
 "ornek": [],
-"sure": 48
+"sure": 1
 },
 "20140425": {
 "eksik": 0,
 "iz": "55e50c39c198",
-"kaynak": 0,
+"kaynak": 1,
 "madde": [
 "20140425-7.htm"
 ],
 "ornek": [],
-"sure": 48
+"sure": 1
 },
 "20140426": {
 "eksik": 0,
 "iz": "9ca779dea4d9",
-"kaynak": 0,
+"kaynak": 5,
 "madde": [
 "20140426-9.htm"
 ],
 "ornek": [],
-"sure": 7
+"sure": 2
 },
 "20140429": {
 "eksik": 0,
 "iz": "bea8545e9ed4",
-"kaynak": 0,
+"kaynak": 1,
 "madde": [
 "20140429-11.htm"
 ],
 "ornek": [],
-"sure": 44
+"sure": 2
 },
 "20140502": {
 "eksik": 0,
 "iz": "f5da7409b10f",
-"kaynak": 0,
+"kaynak": 82,
 "madde": [
 "20140502-16.htm"
 ],
 "ornek": [],
-"sure": 85
+"sure": 2
 },
 "20140509": {
-"eksik": 0,
+"eksik": 3,
 "iz": "a4d5b218f89b",
-"kaynak": 0,
+"kaynak": 78,
 "madde": [
 "20140509-25.htm"
 ],
-"ornek": [],
-"sure": 45
+"ornek": [
+"Mehmet BULUT",
+"Fahri DEMİRCİ",
+"Emre KAÇAR"
+],
+"sure": 1
 },
 "20140510": {
-"eksik": 0,
+"eksik": 75,
 "iz": "f0286fb0f45f",
-"kaynak": 0,
+"kaynak": 75,
 "madde": [
 "20140510-30.htm",
 "20140510-9.htm",
 "20140510-31.htm"
 ],
-"ornek": [],
-"sure": 93
+"ornek": [
+"Mehmet Ulvi SARAN",
+"Uzm. Dr. Hasan AĞRITMIŞ",
+"Ahmet AKYOL",
+"Geliştirme Başkanı Ahmet AÇIKGÖZ",
+"Geliştirme Başkanlığına Mühiddin ŞAHİN",
+"Alper SÜZEN",
+"Celile Özlem TUNÇAK",
+"Mustafa Serhat EKİNCİ",
+"İş Müfettişliğine Abdurrahman AKMAN",
+"Cemal Can AYANOĞLU",
+"Yusuf Çakabey MENGİ",
+"Hasan ÇAKMAK",
+"Uğur KOÇ",
+"Özge KÜLLAÇ",
+"Muhammed ÇELİK"
+],
+"sure": 4
 },
 "20140514": {
 "eksik": 0,
 "iz": "070fc0aaf0d8",
-"kaynak": 0,
+"kaynak": 46,
 "madde": [
 "20140514-2.htm"
 ],
 "ornek": [],
-"sure": 43
+"sure": 1
 },
 "20140516": {
 "eksik": 0,
@@ -516,12 +552,12 @@
 "20140522": {
 "eksik": 0,
 "iz": "e27c2614f7d1",
-"kaynak": 0,
+"kaynak": 2,
 "madde": [
 "20140522-10.htm"
 ],
 "ornek": [],
-"sure": 43
+"sure": 3
 },
 "20140523": {
 "eksik": 0,
@@ -535,9 +571,9 @@
 "sure": 45
 },
 "20140524": {
-"eksik": 1,
+"eksik": 386,
 "iz": "db891a92e762",
-"kaynak": 3,
+"kaynak": 388,
 "madde": [
 "20140524-14.htm",
 "20140524-15.htm",
@@ -548,9 +584,23 @@
 "20140524-20.htm"
 ],
 "ornek": [
-"Abdullah GÜL"
+"Abdullah GÜL",
+"Hakan KIVANÇ",
+"Mehmet Suat AKGÜN",
+"Engin AŞULA",
+"İbrahim Mete YAĞLI",
+"Cengiz Kamil FIRAT",
+"Gülsun ERKUL",
+"Mekin Mustafa Kemal ÖKEM",
+"Evren DAĞDELEN AKGÜN",
+"Elif ÇOMOĞLU ÜLGEN",
+"Şebnem İNCESU",
+"Fatma Ceren YAZGAN ETİZ",
+"Mustafa KAPUCU",
+"Oğuzhan ERTUĞRUL",
+"Zeynep KIZILTAN"
 ],
-"sure": 182
+"sure": 14
 },
 "20140528": {
 "eksik": 0,
@@ -563,33 +613,33 @@
 "20140603": {
 "eksik": 0,
 "iz": "397bfb960b8c",
-"kaynak": 0,
+"kaynak": 4,
 "madde": [
 "20140603-17.htm"
 ],
 "ornek": [],
-"sure": 46
+"sure": 2
 },
 "20140610": {
 "eksik": 0,
 "iz": "89235ffa354b",
-"kaynak": 0,
+"kaynak": 48,
 "madde": [
 "20140610-3.htm",
 "20140610-4.htm"
 ],
 "ornek": [],
-"sure": 85
+"sure": 3
 },
 "20140617": {
 "eksik": 0,
 "iz": "8c9464b6e8ad",
-"kaynak": 0,
+"kaynak": 25,
 "madde": [
 "20140617-4.htm"
 ],
 "ornek": [],
-"sure": 48
+"sure": 1
 },
 "20140618": {
 "eksik": 0,
@@ -604,7 +654,7 @@
 "20140624": {
 "eksik": 1,
 "iz": "16306f5b8ebd",
-"kaynak": 3,
+"kaynak": 19,
 "madde": [
 "20140624-12.htm",
 "20140624-13.htm",
@@ -615,7 +665,7 @@
 "ornek": [
 "Abdullah GÜL"
 ],
-"sure": 131
+"sure": 5
 },
 "20140628": {
 "eksik": 16,
@@ -667,53 +717,53 @@
 "20140707": {
 "eksik": 0,
 "iz": "5ae7981029fa",
-"kaynak": 0,
+"kaynak": 2,
 "madde": [
 "20140707-9.htm"
 ],
 "ornek": [],
-"sure": 44
+"sure": 2
 },
 "20140710": {
 "eksik": 0,
 "iz": "d1fef22a2c10",
-"kaynak": 0,
+"kaynak": 12,
 "madde": [
 "20140710-4.htm"
 ],
 "ornek": [],
-"sure": 45
+"sure": 2
 },
 "20140715": {
 "eksik": 0,
 "iz": "fbda367142bd",
-"kaynak": 0,
+"kaynak": 1,
 "madde": [
 "20140715-1.htm"
 ],
 "ornek": [],
-"sure": 3
+"sure": 2
 },
 "20140716": {
 "eksik": 0,
 "iz": "8dbe8d8693f1",
-"kaynak": 0,
+"kaynak": 28,
 "madde": [
 "20140716-4.htm",
 "20140716-5.htm"
 ],
 "ornek": [],
-"sure": 127
+"sure": 2
 },
 "20140723": {
 "eksik": 0,
 "iz": "d5b89b5747f4",
-"kaynak": 0,
+"kaynak": 45,
 "madde": [
 "20140723-10.htm"
 ],
 "ornek": [],
-"sure": 45
+"sure": 2
 },
 "20140724": {
 "eksik": 0,
@@ -728,13 +778,13 @@
 "20140726": {
 "eksik": 0,
 "iz": "c2ecd1589a30",
-"kaynak": 0,
+"kaynak": 6,
 "madde": [
 "20140726-21.htm",
 "20140726-1.pdf"
 ],
 "ornek": [],
-"sure": 93
+"sure": 18
 },
 "20140727": {
 "eksik": 0,
@@ -747,13 +797,13 @@
 "20140802": {
 "eksik": 0,
 "iz": "61b54b352821",
-"kaynak": 0,
+"kaynak": 10,
 "madde": [
 "20140802-5.htm",
 "20140802-6.htm"
 ],
 "ornek": [],
-"sure": 51
+"sure": 2
 },
 "20140803": {
 "eksik": 0,
@@ -766,12 +816,12 @@
 "20140806": {
 "eksik": 0,
 "iz": "abe78be1eff6",
-"kaynak": 0,
+"kaynak": 2,
 "madde": [
 "20140806-11.htm"
 ],
 "ornek": [],
-"sure": 5
+"sure": 2
 },
 "20140807": {
 "eksik": 16,
@@ -816,9 +866,9 @@
 "sure": 316
 },
 "20140808": {
-"eksik": 0,
+"eksik": 15,
 "iz": "a93ef199e70e",
-"kaynak": 0,
+"kaynak": 17,
 "madde": [
 "20140808-11.htm",
 "20140808-12.htm",
@@ -828,34 +878,57 @@
 "20140808-16.htm",
 "20140808-17.htm"
 ],
-"ornek": [],
-"sure": 184
+"ornek": [
+"Yusuf Rıza UZUNPOSTALCI",
+"Zafer AYDIN",
+"Hacı Bekir TUNCER",
+"Yusuf ÇERMİK",
+"Resul ACAR",
+"İlhan AYDIN",
+"Birol CANGİ",
+"Okan ŞAHİN",
+"Dr. Talip ÜNSALDİ",
+"Ömer ÖZCAN",
+"Levent DEMİREL",
+"Dr. Cengiz AYDİN",
+"Osman Nuri GÜLAY",
+"Ömer AKAR",
+"Mustafa YANMAZ"
+],
+"sure": 8
 },
 "20140809": {
-"eksik": 0,
+"eksik": 3,
 "iz": "f9245146ce55",
-"kaynak": 0,
+"kaynak": 4,
 "madde": [
 "20140809-22.htm"
 ],
-"ornek": [],
-"sure": 44
+"ornek": [
+"Muhammet Ecevit CARTİ",
+"Salih Barış KIRANTA",
+"Ahmet Cemalettin PARLAKIŞIK"
+],
+"sure": 1
 },
 "20140814": {
-"eksik": 0,
+"eksik": 2,
 "iz": "3bd33c9a7438",
-"kaynak": 0,
+"kaynak": 2,
 "madde": [
 "20140814-2.htm",
 "20140814-3.htm"
 ],
-"ornek": [],
-"sure": 53
+"ornek": [
+"Doç. Dr. Ahmet ARI",
+"Okan İBİŞ"
+],
+"sure": 2
 },
 "20140815": {
-"eksik": 51,
+"eksik": 58,
 "iz": "37d3557f5ad3",
-"kaynak": 69,
+"kaynak": 74,
 "madde": [
 "20140815-1.htm",
 "20140815-2.htm",
@@ -885,18 +958,18 @@
 "Taner YILDIZ",
 "Mehmet Feridun ALAK"
 ],
-"sure": 218
+"sure": 10
 },
 "20140817": {
 "eksik": 0,
 "iz": "331378305875",
-"kaynak": 0,
+"kaynak": 1,
 "madde": [
 "20140817-1.htm",
 "20140817-2.htm"
 ],
 "ornek": [],
-"sure": 45
+"sure": 2
 },
 "20140822": {
 "eksik": 0,
@@ -909,13 +982,13 @@
 "20140826": {
 "eksik": 0,
 "iz": "350f7fef3308",
-"kaynak": 0,
+"kaynak": 5,
 "madde": [
 "20140826-13.htm",
 "20140826-7.htm"
 ],
 "ornek": [],
-"sure": 87
+"sure": 2
 },
 "20140827": {
 "eksik": 0,
@@ -936,24 +1009,35 @@
 "sure": 71
 },
 "20140912": {
-"eksik": 0,
+"eksik": 10,
 "iz": "79da9f9427af",
-"kaynak": 0,
+"kaynak": 17,
 "madde": [
 "20140912-17.htm"
 ],
-"ornek": [],
-"sure": 7
+"ornek": [
+"Metin YILMAZ",
+"Kutbettin ARZU",
+"Bakan Yardımcılığına Fatih METİN",
+"Osman GÜNEŞ",
+"Bakan Yardımcılığına Mehmet CEYLAN",
+"Abdullah Erdem CANTİMUR",
+"Bakan Yardımcılığına Orhan ERDEM",
+"Hasan Kemal YARDIMCI",
+"Dr. Nurettin AKMAN",
+"Bakan Yardımcılığına Yahya BAŞ"
+],
+"sure": 1
 },
 "20140913": {
 "eksik": 0,
 "iz": "1f31f32531ce",
-"kaynak": 0,
+"kaynak": 1,
 "madde": [
 "20140913-5.htm"
 ],
 "ornek": [],
-"sure": 40
+"sure": 1
 },
 "20140916": {
 "eksik": 0,
@@ -976,13 +1060,13 @@
 "20141001": {
 "eksik": 0,
 "iz": "55e934cf31aa",
-"kaynak": 0,
+"kaynak": 1,
 "madde": [
 "20141001-25.htm",
 "20141001-26.htm"
 ],
 "ornek": [],
-"sure": 84
+"sure": 2
 },
 "20141003": {
 "eksik": 0,
@@ -1008,43 +1092,43 @@
 "20141010": {
 "eksik": 0,
 "iz": "c2f4b6b10e7c",
-"kaynak": 0,
+"kaynak": 5,
 "madde": [
 "20141010-7.htm"
 ],
 "ornek": [],
-"sure": 11
+"sure": 2
 },
 "20141015": {
 "eksik": 0,
 "iz": "f99e61654382",
-"kaynak": 0,
+"kaynak": 1,
 "madde": [
 "20141015-12.htm"
 ],
 "ornek": [],
-"sure": 44
+"sure": 1
 },
 "20141016": {
 "eksik": 0,
 "iz": "a3205753ff5d",
-"kaynak": 0,
+"kaynak": 1,
 "madde": [
 "20141016-21.htm"
 ],
 "ornek": [],
-"sure": 3
+"sure": 8
 },
 "20141017": {
 "eksik": 0,
 "iz": "1de2fca5a98d",
-"kaynak": 0,
+"kaynak": 1,
 "madde": [
 "20141017-15.htm",
 "20141017-6.htm"
 ],
 "ornek": [],
-"sure": 45
+"sure": 2
 },
 "20141018": {
 "eksik": 0,
@@ -1070,34 +1154,34 @@
 "20141023": {
 "eksik": 0,
 "iz": "f8b5dfcece81",
-"kaynak": 0,
+"kaynak": 15,
 "madde": [
 "20141023-6.htm"
 ],
 "ornek": [],
-"sure": 44
+"sure": 1
 },
 "20141107": {
 "eksik": 0,
 "iz": "cd27af344575",
-"kaynak": 0,
+"kaynak": 10,
 "madde": [
 "20141107-5.htm",
 "20141107-6.htm",
 "20141107-7.htm"
 ],
 "ornek": [],
-"sure": 90
+"sure": 4
 },
 "20141113": {
 "eksik": 0,
 "iz": "0a25590d3167",
-"kaynak": 0,
+"kaynak": 9,
 "madde": [
 "20141113-12.htm"
 ],
 "ornek": [],
-"sure": 46
+"sure": 1
 },
 "20141118": {
 "eksik": 0,
@@ -1125,23 +1209,23 @@
 "20141126": {
 "eksik": 0,
 "iz": "4022abc793ea",
-"kaynak": 0,
+"kaynak": 1,
 "madde": [
 "20141126-13.htm"
 ],
 "ornek": [],
-"sure": 40
+"sure": 2
 },
 "20141202": {
 "eksik": 0,
 "iz": "ef4ff00f9d69",
-"kaynak": 0,
+"kaynak": 1,
 "madde": [
 "20141202-1.htm",
 "20141202-2.htm"
 ],
 "ornek": [],
-"sure": 48
+"sure": 2
 },
 "20141203": {
 "eksik": 0,
@@ -1155,14 +1239,30 @@
 "sure": 86
 },
 "20141205": {
-"eksik": 0,
+"eksik": 24,
 "iz": "40b32f5f68df",
-"kaynak": 0,
+"kaynak": 35,
 "madde": [
 "20141205-10.htm"
 ],
-"ornek": [],
-"sure": 48
+"ornek": [
+"Fatih YILDIZ",
+"İhsan Mustafa YURDAKUL",
+"Salih Mutlu ŞEN",
+"Ece ÖZTÜRK ÇİL",
+"Hatice Oya TUNGA ÇAĞLI",
+"Füsun ARAMAZ",
+"Şebnem CENK",
+"Metin KAYRAK",
+"Mustafa Asım KAFKAS",
+"Ruhi AKSOY",
+"İbrahim ÖZEKİNCİ",
+"Mehmet Haluk UÇKUN",
+"Ömer Osman MOROĞLU",
+"Arslan AĞCA",
+"Ramazan ULUS"
+],
+"sure": 1
 },
 "20141206": {
 "eksik": 0,
@@ -1203,35 +1303,41 @@
 "20141219": {
 "eksik": 0,
 "iz": "9198fe3e22d3",
-"kaynak": 0,
+"kaynak": 7,
 "madde": [
 "20141219-7.htm",
 "20141219-8.htm",
 "20141219-9.htm"
 ],
 "ornek": [],
-"sure": 89
+"sure": 3
 },
 "20141220": {
-"eksik": 0,
+"eksik": 5,
 "iz": "0e2bd97f614d",
-"kaynak": 0,
+"kaynak": 15,
 "madde": [
 "20141220-1.htm"
 ],
-"ornek": [],
-"sure": 86
+"ornek": [
+"Ömer Faruk BELVİRANLI",
+"Dr. Doğan DEMİREL",
+"Ahmet Hamdi BOZGAN",
+"Uzm. Dr. Hüsem HATİPOĞLU",
+"Dr. Osman KAN"
+],
+"sure": 2
 },
 "20141227": {
 "eksik": 0,
 "iz": "35a214d6e404",
-"kaynak": 0,
+"kaynak": 1,
 "madde": [
 "20141227-5.htm"
 ],
 "ornek": [],
-"sure": 43
+"sure": 2
 }
 },
-"tarih": "2026-12-08"
+"tarih": "2026-12-09"
 }

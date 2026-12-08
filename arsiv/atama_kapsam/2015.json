@@ -13,14 +13,30 @@
 "sure": 46
 },
 "20150109": {
-"eksik": 0,
+"eksik": 46,
 "iz": "38900aaddc58",
-"kaynak": 0,
+"kaynak": 61,
 "madde": [
 "20150109-6.htm"
 ],
-"ornek": [],
-"sure": 6
+"ornek": [
+"Tülay SATIR",
+"İş Müfettişleri Tevfik BAYHAN",
+"Fatih Mehmet GÜVEN",
+"Uğur YAZICI",
+"Ramazan DOĞAN",
+"Ömer Faruk USLU",
+"Semiha DOSTLAR",
+"Onur BATUMAN",
+"Salim YARAR",
+"İş Müfettişleri Hayrettin SALDI",
+"Yakup AYKIN",
+"Davut SEYHAN",
+"Serkan ÇETİNCELİ",
+"Murat BAKIR",
+"Bekir Müjdat DERİNDERE"
+],
+"sure": 1
 },
 "20150110": {
 "eksik": 0,
@@ -45,28 +61,28 @@
 "20150117": {
 "eksik": 0,
 "iz": "f70d30c645c7",
-"kaynak": 0,
+"kaynak": 1,
 "madde": [
 "20150117-13.htm",
 "20150117-3.htm"
 ],
 "ornek": [],
-"sure": 43
+"sure": 2
 },
 "20150120": {
 "eksik": 0,
 "iz": "12f0fc78dcc1",
-"kaynak": 0,
+"kaynak": 35,
 "madde": [
 "20150120-4.htm"
 ],
 "ornek": [],
-"sure": 4
+"sure": 1
 },
 "20150121": {
-"eksik": 0,
+"eksik": 2,
 "iz": "bac174813d71",
-"kaynak": 0,
+"kaynak": 4,
 "madde": [
 "20150121-13.htm",
 "20150121-14.htm",
@@ -79,40 +95,48 @@
 "20150121-21.htm",
 "20150121-22.htm"
 ],
-"ornek": [],
-"sure": 131
+"ornek": [
+"Ticaret Müfettişi Abbas YAŞAR",
+"Gökhan BİÇKUR"
+],
+"sure": 22
 },
 "20150127": {
 "eksik": 0,
 "iz": "152a0173429d",
-"kaynak": 0,
+"kaynak": 1,
 "madde": [
 "20150127-3.htm",
 "20150127-4.htm",
 "20150127-5.htm"
 ],
 "ornek": [],
-"sure": 47
+"sure": 3
 },
 "20150203": {
 "eksik": 0,
 "iz": "35c524a5505e",
-"kaynak": 0,
+"kaynak": 1,
 "madde": [
 "20150203-16.htm"
 ],
 "ornek": [],
-"sure": 41
+"sure": 1
 },
 "20150206": {
-"eksik": 0,
+"eksik": 4,
 "iz": "5c91ef6dc267",
-"kaynak": 0,
+"kaynak": 4,
 "madde": [
 "20150206-20.htm"
 ],
-"ornek": [],
-"sure": 41
+"ornek": [
+"Abdulkadir ÇOLAK",
+"Özcan AYGÜN",
+"Muhammed Şah EKİNCİ",
+"Müsteşar Yardımcılığına Şaban ATLAS"
+],
+"sure": 1
 },
 "20150207": {
 "eksik": 0,
@@ -147,24 +171,40 @@
 "20150220": {
 "eksik": 0,
 "iz": "4f027378f792",
-"kaynak": 0,
+"kaynak": 1,
 "madde": [
 "20150220-15.htm"
 ],
 "ornek": [],
-"sure": 4
+"sure": 1
 },
 "20150221": {
-"eksik": 0,
+"eksik": 33,
 "iz": "4c4f1cdb9e44",
-"kaynak": 0,
+"kaynak": 40,
 "madde": [
 "20150221-2.htm",
 "20150221-3.htm",
 "20150221-4.htm"
 ],
-"ornek": [],
-"sure": 82
+"ornek": [
+"Doç. Dr. Mustafa CAN",
+"Abdulkadir ABDUŞOĞLU",
+"Hasan AYKUT",
+"Ahmet ALTIN",
+"Nesim TANĞLAY",
+"Vehbi KONARILI",
+"Ali Osman KAŞIKCI",
+"Hüseyin KOCAPİÇAK",
+"Cüneyt ÖZEN",
+"Bilal CURABAZ",
+"Ali Ramazan ACAR",
+"Ali Murat BAŞÇERİ",
+"Levent Murat BURHAN",
+"Dr. Sadık KÜÇÜKGÜNAY",
+"Dr. Atik Ahmet YÜCER"
+],
+"sure": 3
 },
 "20150225": {
 "eksik": 0,
@@ -177,15 +217,17 @@
 "sure": 6
 },
 "20150227": {
-"eksik": 0,
+"eksik": 1,
 "iz": "2dd3b887e1f3",
-"kaynak": 1,
+"kaynak": 4,
 "madde": [
 "20150227-11.htm",
 "20150227-12.htm"
 ],
-"ornek": [],
-"sure": 43
+"ornek": [
+"Müsteşar Yardımcılığına Talat AYDIN"
+],
+"sure": 2
 },
 "20150228": {
 "eksik": 0,
@@ -198,26 +240,33 @@
 "sure": 41
 },
 "20150306": {
-"eksik": 0,
+"eksik": 6,
 "iz": "0bdb49509027",
-"kaynak": 0,
+"kaynak": 10,
 "madde": [
 "20150306-13.htm",
 "20150306-14.htm",
 "20150306-15.htm"
 ],
-"ornek": [],
-"sure": 46
+"ornek": [
+"Ömer TORAMAN",
+"Mehmet Ali ÖZKILINÇ",
+"Mustafa KOÇ",
+"Ömer YILDIZ",
+"Serdar Hüseyin YILDIRIM",
+"İsa ALTINTAŞ"
+],
+"sure": 3
 },
 "20150311": {
 "eksik": 0,
 "iz": "ce471efbfb9b",
-"kaynak": 0,
+"kaynak": 1,
 "madde": [
 "20150311-15.htm"
 ],
 "ornek": [],
-"sure": 4
+"sure": 1
 },
 "20150317": {
 "eksik": 0,
@@ -232,17 +281,17 @@
 "20150318": {
 "eksik": 0,
 "iz": "573b653ba4a9",
-"kaynak": 0,
+"kaynak": 26,
 "madde": [
 "20150318-3.htm"
 ],
 "ornek": [],
-"sure": 4
+"sure": 1
 },
 "20150319": {
-"eksik": 0,
+"eksik": 3,
 "iz": "f4d04fd19e6f",
-"kaynak": 6,
+"kaynak": 14,
 "madde": [
 "20150319-1.htm",
 "20150319-2.htm",
@@ -253,28 +302,32 @@
 "20150319-7.htm",
 "20150319-8.htm"
 ],
-"ornek": [],
-"sure": 138
+"ornek": [
+"Ali AĞAÇDAN",
+"Dr. Cumali KINACI",
+"Turgay TÜRKYILMAZ"
+],
+"sure": 6
 },
 "20150326": {
 "eksik": 0,
 "iz": "2f7a8fec5a53",
-"kaynak": 0,
+"kaynak": 4,
 "madde": [
 "20150326-2.htm"
 ],
 "ornek": [],
-"sure": 42
+"sure": 1
 },
 "20150328": {
 "eksik": 0,
 "iz": "7b735734f984",
-"kaynak": 0,
+"kaynak": 3,
 "madde": [
 "20150328-5.htm"
 ],
 "ornek": [],
-"sure": 4
+"sure": 1
 },
 "20150401": {
 "eksik": 0,
@@ -302,14 +355,28 @@
 "sure": 88
 },
 "20150404": {
-"eksik": 0,
+"eksik": 13,
 "iz": "b1a9d3430654",
-"kaynak": 0,
+"kaynak": 22,
 "madde": [
 "20150404-29.htm"
 ],
-"ornek": [],
-"sure": 5
+"ornek": [
+"Geliştirme Başkanlığına Sadi KIZIK",
+"Selahattin VARAN",
+"İlker YAVUZ",
+"Hikmet ŞİŞECİOĞLU",
+"Oğuzhan KURT",
+"Avni ERTAŞ",
+"Harun USLU",
+"Arif Sami SEYMENOĞLU",
+"Hacı Hasan Murat ÖZSOY",
+"Mehmet AKILLI",
+"Fatih SALİHPAŞAOĞLU",
+"Muhammet Ali BAYLAN",
+"Asim KESER"
+],
+"sure": 1
 },
 "20150410": {
 "eksik": 0,
@@ -324,32 +391,32 @@
 "20150415": {
 "eksik": 0,
 "iz": "e4c2124bbd2b",
-"kaynak": 0,
+"kaynak": 2,
 "madde": [
 "20150415-15.htm"
 ],
 "ornek": [],
-"sure": 41
+"sure": 1
 },
 "20150416": {
 "eksik": 0,
 "iz": "4b62c8e4c4c3",
-"kaynak": 0,
+"kaynak": 1,
 "madde": [
 "20150416-5.htm"
 ],
 "ornek": [],
-"sure": 5
+"sure": 1
 },
 "20150422": {
 "eksik": 0,
 "iz": "c29e5057f8cf",
-"kaynak": 0,
+"kaynak": 4,
 "madde": [
 "20150422-11.htm"
 ],
 "ornek": [],
-"sure": 45
+"sure": 1
 },
 "20150423": {
 "eksik": 0,
@@ -364,54 +431,57 @@
 "20150430": {
 "eksik": 0,
 "iz": "57f705180d1a",
-"kaynak": 0,
+"kaynak": 1,
 "madde": [
 "20150430-13.htm"
 ],
 "ornek": [],
-"sure": 4
+"sure": 1
 },
 "20150502": {
-"eksik": 0,
+"eksik": 2,
 "iz": "2091496054fb",
-"kaynak": 0,
+"kaynak": 9,
 "madde": [
 "20150502-10.htm",
 "20150502-1.pdf"
 ],
-"ornek": [],
-"sure": 43
+"ornek": [
+"Mesut YILMAZ",
+"Güven KARAÇUHA"
+],
+"sure": 2
 },
 "20150503": {
 "eksik": 0,
 "iz": "269197e88f2d",
-"kaynak": 0,
+"kaynak": 10,
 "madde": [
 "20150503-9.htm"
 ],
 "ornek": [],
-"sure": 40
+"sure": 1
 },
 "20150507": {
 "eksik": 0,
 "iz": "3114f2cfe0b6",
-"kaynak": 0,
+"kaynak": 3,
 "madde": [
 "20150507-12.htm"
 ],
 "ornek": [],
-"sure": 5
+"sure": 2
 },
 "20150509": {
 "eksik": 0,
 "iz": "7fee92e40aa9",
-"kaynak": 0,
+"kaynak": 10,
 "madde": [
 "20150509-2.htm",
 "20150509-3.htm"
 ],
 "ornek": [],
-"sure": 43
+"sure": 9
 },
 "20150510": {
 "eksik": 0,
@@ -424,9 +494,9 @@
 "sure": 41
 },
 "20150515": {
-"eksik": 0,
+"eksik": 10,
 "iz": "746d31e5edf5",
-"kaynak": 13,
+"kaynak": 25,
 "madde": [
 "20150515-1.htm",
 "20150515-2.htm",
@@ -444,13 +514,24 @@
 "20150515-14.htm",
 "20150515-32.htm"
 ],
-"ornek": [],
-"sure": 179
+"ornek": [
+"Zafer BENLİ",
+"İrfan YILMAZ",
+"Ahmet SARALOĞLU",
+"Özcan ALTINDAĞ",
+"Dr. Orhan YILMAZ",
+"Recep AKGÜNDÜZ",
+"Mustafa ÇOLAK",
+"Hasan ÖZABA",
+"Prof. Dr. Yılmaz ÇOLAK",
+"İbrahim YASAK"
+],
+"sure": 12
 },
 "20150529": {
-"eksik": 0,
+"eksik": 15,
 "iz": "eb1146ec6db6",
-"kaynak": 0,
+"kaynak": 24,
 "madde": [
 "20150529-21.htm",
 "20150529-22.htm",
@@ -458,30 +539,66 @@
 "20150529-24.htm",
 "20150529-25.htm"
 ],
-"ornek": [],
-"sure": 91
+"ornek": [
+"Mutlu IŞIKSU",
+"Hakan İlyas AYDOĞAN",
+"Mehmet VARGÜN",
+"Ahmet Sami KULAKLIOĞLU",
+"Ömer Sinan BAYÇELEBİ",
+"Ahmet KARABAY",
+"Mehmet Yurdal ŞAHİN",
+"Ragıp BİNGÖL",
+"Muharrem SELÇUK",
+"Mehmet Salih SÖĞÜT",
+"Müsteşar Yardımcısı Ahmet YAMAN",
+"Abdulkayyum KARAYEL",
+"Abdullah COŞKUNER",
+"Nurten ŞAHİN",
+"Mahmut YILDIZ"
+],
+"sure": 4
 },
 "20150603": {
-"eksik": 0,
+"eksik": 45,
 "iz": "bc63cd941c5a",
-"kaynak": 0,
+"kaynak": 48,
 "madde": [
 "20150603-24.htm",
 "20150603-25.htm"
 ],
-"ornek": [],
-"sure": 47
+"ornek": [
+"Mustafa ÖZBEN",
+"Ömer BOZOĞLU",
+"Tacettin GÜNEŞ",
+"Ali Kemal SAYIN",
+"Adnan YILDIRIM",
+"Cafer UZUNKAYA",
+"Cengiz AYDEMİR",
+"Haydar BERK",
+"Ayşe Nur ALPASLAN",
+"Şefik Vural ALTAY",
+"Hasan ULUSOY",
+"Kemal YILDIR",
+"Sait ÖZDİL",
+"Aslan KARANFİL",
+"Hayvancılık Müdürü Erol SARAÇOĞULLARI"
+],
+"sure": 3
 },
 "20150605": {
-"eksik": 0,
+"eksik": 3,
 "iz": "dd1005f85129",
-"kaynak": 0,
+"kaynak": 4,
 "madde": [
 "20150605-26.htm",
 "20150605-8.pdf"
 ],
-"ornek": [],
-"sure": 9
+"ornek": [
+"Ahmet ÇELENKOĞLU",
+"Salih KÖSE",
+"Doç. Dr. Sefer YILMAZ"
+],
+"sure": 3
 },
 "20150606": {
 "eksik": 0,
@@ -494,22 +611,22 @@
 "20150607": {
 "eksik": 0,
 "iz": "9410a8394782",
-"kaynak": 0,
+"kaynak": 3,
 "madde": [
 "20150607-14.htm"
 ],
 "ornek": [],
-"sure": 6
+"sure": 1
 },
 "20150612": {
 "eksik": 0,
 "iz": "ce907e0f176b",
-"kaynak": 0,
+"kaynak": 1,
 "madde": [
 "20150612-23.htm"
 ],
 "ornek": [],
-"sure": 44
+"sure": 1
 },
 "20150619": {
 "eksik": 0,
@@ -522,27 +639,48 @@
 "sure": 40
 },
 "20150623": {
-"eksik": 0,
+"eksik": 10,
 "iz": "57dba62ce396",
-"kaynak": 0,
+"kaynak": 12,
 "madde": [
 "20150623-29.htm",
 "20150623-30.htm"
 ],
-"ornek": [],
-"sure": 44
+"ornek": [
+"Hikmet HASPOLATLI",
+"Mehmet Sertaç SÖNMEZAY",
+"Mehmet BİÇER",
+"İbrahim Halil DERE",
+"Mehmet Sinan YILDIRIM",
+"Mustafa KOÇ",
+"Recep KAYMAKCAN",
+"Mustafa YALÇIN",
+"Celal Sami TÜFEKÇİ",
+"Ali İhsan UYGUN"
+],
+"sure": 2
 },
 "20150624": {
-"eksik": 0,
+"eksik": 9,
 "iz": "6bb6a1e6fd9c",
-"kaynak": 0,
+"kaynak": 10,
 "madde": [
 "20150624-20.htm",
 "20150624-21.htm",
 "20150624-22.htm"
 ],
-"ornek": [],
-"sure": 47
+"ornek": [
+"Alirıza TANAS",
+"Hüseyin BAYRAKTAR",
+"Recep AKDENİZ",
+"İbrahim TOPRAK",
+"Doğanbey AKGÜL",
+"Mehmet KARAMAN",
+"Alaaddin AYDIN",
+"İlyas CAN",
+"Emin TEKBAŞ"
+],
+"sure": 3
 },
 "20150628": {
 "eksik": 0,
@@ -555,56 +693,112 @@
 "sure": 63
 },
 "20150630": {
-"eksik": 0,
+"eksik": 21,
 "iz": "5e659e743fcd",
-"kaynak": 0,
+"kaynak": 29,
 "madde": [
 "20150630-15.htm"
 ],
-"ornek": [],
-"sure": 4
+"ornek": [
+"Ramazan TEMEL",
+"Berkay ALTUĞ",
+"Mehmet OĞRAŞ",
+"İrfan ŞANCI",
+"Semih ÇAYÖNÜ",
+"Özcan ÇAKIROĞLU",
+"Metin AKDAMAR",
+"Tufan BÜYÜKUZUN",
+"Mustafa GÜNEŞ",
+"Vergi Başmüfettişi Semi OKUMUŞ",
+"Cuma SAĞLAM",
+"Grup Başkanları Uğur ÖZTÜRK",
+"Erkan MACİT",
+"Hasan KURNAZ",
+"Grup Başkanları Hüdaverdi AKKOCA"
+],
+"sure": 1
 },
 "20150701": {
-"eksik": 0,
+"eksik": 571,
 "iz": "46a36888a58a",
-"kaynak": 0,
+"kaynak": 571,
 "madde": [
 "20150701-12.htm",
 "20150701-13.htm"
 ],
-"ornek": [],
-"sure": 44
+"ornek": [
+"Müftüsü Yusuf DOĞAN",
+"İshak ÇİFTÇİ",
+"Dr. Bekir TÜZEL",
+"Ali Ahmet ACET",
+"Ahmet Berki DİBEK",
+"Nejat AKÇAL",
+"Erdoğan KÖK",
+"Serap ATAAY",
+"Ahmet Melih ULUEREN",
+"Kemal KAYGISIZ",
+"Şerife Serap ÖZCOŞKUN",
+"Muhsin Tuğrul KILIÇASLAN",
+"Nuri Kaya BAKKALBAŞI",
+"Kerem Ahmet KIRATLI",
+"Şevki MÜTEVELLİOĞLU"
+],
+"sure": 3
 },
 "20150704": {
-"eksik": 0,
+"eksik": 2,
 "iz": "3c9f577a0692",
-"kaynak": 0,
+"kaynak": 2,
 "madde": [
 "20150704-17.htm"
 ],
-"ornek": [],
-"sure": 45
+"ornek": [
+"Metin KIRATLI",
+"Gürsel KÜSEK"
+],
+"sure": 2
 },
 "20150710": {
-"eksik": 0,
+"eksik": 4,
 "iz": "e60f33d47287",
-"kaynak": 0,
+"kaynak": 5,
 "madde": [
 "20150710-50.htm"
 ],
-"ornek": [],
-"sure": 4
+"ornek": [
+"Doç. Dr. Ömer AÇIKGÖZ",
+"Aytekin SAKARYA",
+"Mustafa SARIKAYA",
+"Doç. Dr. Mustafa ŞAHİN"
+],
+"sure": 8
 },
 "20150716": {
-"eksik": 0,
+"eksik": 41,
 "iz": "393d51690f1b",
-"kaynak": 0,
+"kaynak": 41,
 "madde": [
 "20150716-32.htm",
 "20150716-33.htm"
 ],
-"ornek": [],
-"sure": 42
+"ornek": [
+"Bilal DURDALI",
+"Meclisi Üyeliğine İbrahim ALTINTAŞ",
+"Cemal KARACA",
+"Gülser USTAOĞLU",
+"İrfan MEMİŞOĞLU",
+"Murat TOPALOĞLU",
+"Ender Muhammed GÜMÜŞ",
+"Mehmet KARAYILAN",
+"Hayvancılık Müdürü Muhsin TEMEL",
+"Hayvancılık Müdürü Bülent KORKMAZ",
+"Emre KARAKUŞ",
+"Kayhan ÖZATA",
+"Burcu AVCI",
+"Mehmet Emre NAR",
+"Sami Cankat SEZGİN"
+],
+"sure": 2
 },
 "20150718": {
 "eksik": 0,
@@ -618,25 +812,29 @@
 "sure": 42
 },
 "20150725": {
-"eksik": 0,
+"eksik": 1,
 "iz": "af09c1c5e127",
-"kaynak": 0,
+"kaynak": 7,
 "madde": [
 "20150725-2.htm"
 ],
-"ornek": [],
-"sure": 4
+"ornek": [
+"Adem TAŞCI"
+],
+"sure": 9
 },
 "20150728": {
-"eksik": 0,
+"eksik": 1,
 "iz": "54c66946bbe4",
-"kaynak": 0,
+"kaynak": 5,
 "madde": [
 "20150728-26.htm",
 "20150728-27.htm"
 ],
-"ornek": [],
-"sure": 42
+"ornek": [
+"Dr. Ahmet Mete SAATÇİ"
+],
+"sure": 3
 },
 "20150801": {
 "eksik": 0,
@@ -652,14 +850,14 @@
 "20150804": {
 "eksik": 0,
 "iz": "9288a80f1fc3",
-"kaynak": 0,
+"kaynak": 2,
 "madde": [
 "20150804-6.htm",
 "20150804-7.htm",
 "20150804-8.htm"
 ],
 "ornek": [],
-"sure": 8
+"sure": 17
 },
 "20150806": {
 "eksik": 0,
@@ -685,90 +883,131 @@
 "sure": 45
 },
 "20150808": {
-"eksik": 0,
+"eksik": 2,
 "iz": "95fbae09883f",
-"kaynak": 0,
+"kaynak": 14,
 "madde": [
 "20150808-4.htm"
 ],
-"ornek": [],
-"sure": 5
+"ornek": [
+"Hayrullah COŞKUN",
+"Hüseyin YOZGAT"
+],
+"sure": 1
 },
 "20150821": {
 "eksik": 0,
 "iz": "e34e4329abaf",
-"kaynak": 0,
+"kaynak": 8,
 "madde": [
 "20150821-7.htm"
 ],
 "ornek": [],
-"sure": 41
+"sure": 1
 },
 "20150825": {
-"eksik": 0,
+"eksik": 2,
 "iz": "ac4de8562937",
-"kaynak": 0,
+"kaynak": 4,
 "madde": [
 "20150825-7.htm",
 "20150825-8.htm",
 "20150825-9.htm"
 ],
-"ornek": [],
-"sure": 46
+"ornek": [
+"Yusuf Ziya ALİM",
+"Pervin TÖRE"
+],
+"sure": 3
 },
 "20150826": {
-"eksik": 0,
+"eksik": 53,
 "iz": "7e423ca3b706",
-"kaynak": 0,
+"kaynak": 53,
 "madde": [
 "20150826-7.htm",
 "20150826-8.htm"
 ],
-"ornek": [],
-"sure": 46
+"ornek": [
+"Müftülüğüne İsmail YALÇIN",
+"Hamza TAŞDELEN",
+"Vedat Ali TEKTAŞ",
+"İbrahim ŞAHİN",
+"Alpaslan AZAPAĞASI",
+"Servet GÜL",
+"Birol TERLEMEZ",
+"Bedri ÜNAL",
+"Ümit GÜNER",
+"Süleyman DİNÇER",
+"Abdulbaki AYDIN",
+"Süleyman KARADELİ",
+"Sait MIZRAKLIDAĞ",
+"Orhan KÜLEKÇİ",
+"Osman ÇİZMECİ"
+],
+"sure": 4
 },
 "20150827": {
-"eksik": 0,
+"eksik": 11,
 "iz": "0c11cb6d2dde",
-"kaynak": 0,
+"kaynak": 23,
 "madde": [
 "20150827-12.htm",
 "20150827-13.htm"
 ],
-"ornek": [],
-"sure": 47
+"ornek": [
+"Hayrettin ÖZDEN",
+"Mehmet Kadri UYANIK",
+"İbrahim ÇİFTÇİ",
+"Yusuf KANDAZOĞLU",
+"Ali KILIÇ",
+"Oğuz KASAP",
+"Nazmi KOÇAK",
+"Murat ALP",
+"Dr. Fuat KANTARCI",
+"Murat KAVAK",
+"Aydın ÖZEN"
+],
+"sure": 2
 },
 "20150828": {
-"eksik": 0,
+"eksik": 6,
 "iz": "134c05579009",
-"kaynak": 0,
+"kaynak": 8,
 "madde": [
 "20150828-16.htm",
 "20150828-17.htm",
 "20150828-18.htm"
 ],
-"ornek": [],
-"sure": 28
+"ornek": [
+"Mustafa TARLACI",
+"Ömer ÖĞREDİCİ",
+"Nurcan ÖNDER",
+"Ömer KÜÇÜKEVCİLİOĞLU",
+"Mehmet TUNTAŞ",
+"Abdullah Burak KESER"
+],
+"sure": 3
 },
 "20150829": {
 "eksik": 0,
 "iz": "3b431d23c8c4",
-"kaynak": 0,
+"kaynak": 1,
 "madde": [
 "20150829-4.htm"
 ],
 "ornek": [],
-"sure": 44
+"sure": 8
 },
 "20150902": {
 "eksik": 0,
 "iz": "287a2e95daf8",
-"kaynak": 0,
+"kaynak": 1,
 "madde": [
 "20150902-1.htm"
 ],
 "ornek": [],
-"sure": 47
+"sure": 2
 },
 "20150909": {
 "eksik": 0,
@@ -796,12 +1035,12 @@
 "20150930": {
 "eksik": 0,
 "iz": "8940eb098c4e",
-"kaynak": 0,
+"kaynak": 4,
 "madde": [
 "20150930-6.htm"
 ],
 "ornek": [],
-"sure": 45
+"sure": 2
 },
 "20151004": {
 "eksik": 0,
@@ -816,22 +1055,22 @@
 "20151013": {
 "eksik": 0,
 "iz": "ba03531f69f1",
-"kaynak": 0,
+"kaynak": 1,
 "madde": [
 "20151013-17.htm"
 ],
 "ornek": [],
-"sure": 44
+"sure": 1
 },
 "20151016": {
 "eksik": 0,
 "iz": "76152e1d9a8c",
-"kaynak": 0,
+"kaynak": 1,
 "madde": [
 "20151016-1.htm"
 ],
 "ornek": [],
-"sure": 43
+"sure": 1
 },
 "20151022": {
 "eksik": 0,
@@ -856,14 +1095,14 @@
 "20151104": {
 "eksik": 0,
 "iz": "6fd2a52258b3",
-"kaynak": 0,
+"kaynak": 35,
 "madde": [
 "20151104-3.htm",
 "20151104-4.htm",
 "20151104-5.htm"
 ],
 "ornek": [],
-"sure": 88
+"sure": 3
 },
 "20151111": {
 "eksik": 0,
@@ -879,23 +1118,23 @@
 "20151113": {
 "eksik": 0,
 "iz": "585f5a454ffd",
-"kaynak": 0,
+"kaynak": 5,
 "madde": [
 "20151113-21.htm",
 "20151113-2.pdf"
 ],
 "ornek": [],
-"sure": 63
+"sure": 4
 },
 "20151118": {
 "eksik": 0,
 "iz": "a974d24e2b55",
-"kaynak": 0,
+"kaynak": 10,
 "madde": [
 "20151118-30.htm"
 ],
 "ornek": [],
-"sure": 4
+"sure": 1
 },
 "20151122": {
 "eksik": 0,
@@ -910,33 +1149,35 @@
 "20151218": {
 "eksik": 0,
 "iz": "3b3e574558f7",
-"kaynak": 0,
+"kaynak": 7,
 "madde": [
 "20151218-16.htm",
 "20151218-3.htm"
 ],
 "ornek": [],
-"sure": 45
+"sure": 3
 },
 "20151219": {
-"eksik": 0,
+"eksik": 1,
 "iz": "0ed40257a217",
-"kaynak": 0,
+"kaynak": 1,
 "madde": [
 "20151219-22.htm"
 ],
-"ornek": [],
-"sure": 5
+"ornek": [
+"Ali Naci KORU"
+],
+"sure": 2
 },
 "20151223": {
 "eksik": 0,
 "iz": "aacd8506d69d",
-"kaynak": 0,
+"kaynak": 1,
 "madde": [
 "20151223-4.htm"
 ],
 "ornek": [],
-"sure": 39
+"sure": 1
 },
 "20151224": {
 "eksik": 0,
@@ -979,5 +1220,5 @@
 "sure": 6
 }
 },
-"tarih": "2026-12-08"
+"tarih": "2026-12-09"
 }

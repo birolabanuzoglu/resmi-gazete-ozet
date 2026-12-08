@@ -1161,25 +1161,28 @@
 "20161223": {
 "eksik": 0,
 "iz": "bd32f9ae3e5f",
-"kaynak": 1,
+"kaynak": 2,
 "madde": [
 "20161223-11.htm",
 "20161223-12.htm"
 ],
 "ornek": [],
-"sure": 43
+"sure": 3
 },
 "20161224": {
-"eksik": 0,
+"eksik": 2,
 "iz": "299f5d8adb96",
-"kaynak": 0,
+"kaynak": 3,
 "madde": [
 "20161224-4.pdf",
 "20161224-5.htm"
 ],
-"ornek": [],
-"sure": 82
+"ornek": [
+"Müsteşar Yardımcılığına Muammer YILDIZ",
+"Ensar KILIÇ"
+],
+"sure": 2
 }
 },
-"tarih": "2026-12-08"
+"tarih": "2026-12-09"
 }
