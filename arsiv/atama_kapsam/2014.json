@@ -1,0 +1,1237 @@
+{
+"gunler": {
+"20140103": {
+"eksik": 0,
+"iz": "ee535bef71b5",
+"kaynak": 0,
+"madde": [
+"20140103-1.htm"
+],
+"ornek": [],
+"sure": 10
+},
+"20140107": {
+"eksik": 0,
+"iz": "0b10fcd06733",
+"kaynak": 0,
+"madde": [
+"20140107-12.htm"
+],
+"ornek": [],
+"sure": 44
+},
+"20140108": {
+"eksik": 0,
+"iz": "22083418c325",
+"kaynak": 0,
+"madde": [],
+"ornek": [],
+"sure": 41
+},
+"20140110": {
+"eksik": 0,
+"iz": "3b6d74c7caa4",
+"kaynak": 0,
+"madde": [
+"20140110-2.htm"
+],
+"ornek": [],
+"sure": 5
+},
+"20140111": {
+"eksik": 0,
+"iz": "52b8cc2878e1",
+"kaynak": 0,
+"madde": [
+"20140111-4.htm"
+],
+"ornek": [],
+"sure": 40
+},
+"20140116": {
+"eksik": 0,
+"iz": "43a39c8a50b0",
+"kaynak": 0,
+"madde": [],
+"ornek": [],
+"sure": 2
+},
+"20140120": {
+"eksik": 0,
+"iz": "40395633fdd9",
+"kaynak": 0,
+"madde": [],
+"ornek": [],
+"sure": 2
+},
+"20140121": {
+"eksik": 0,
+"iz": "e0ef7abbdd9b",
+"kaynak": 0,
+"madde": [],
+"ornek": [],
+"sure": 41
+},
+"20140122": {
+"eksik": 1,
+"iz": "a38076f6f72b",
+"kaynak": 4,
+"madde": [
+"20140122-6.htm",
+"20140122-7.htm",
+"20140122-8.htm"
+],
+"ornek": [
+"Abdullah GÜL"
+],
+"sure": 47
+},
+"20140124": {
+"eksik": 0,
+"iz": "a41876477495",
+"kaynak": 0,
+"madde": [
+"20140124-33.htm",
+"20140124-3.htm"
+],
+"ornek": [],
+"sure": 48
+},
+"20140127": {
+"eksik": 0,
+"iz": "8e19f7c64951",
+"kaynak": 0,
+"madde": [
+"20140127-4.htm"
+],
+"ornek": [],
+"sure": 51
+},
+"20140128": {
+"eksik": 0,
+"iz": "a9712a47b98e",
+"kaynak": 0,
+"madde": [
+"20140128-39.htm",
+"20140128-20.htm",
+"20140128-21.htm",
+"20140128-22.htm",
+"20140128-23.htm",
+"20140128-24.htm",
+"20140128-25.htm",
+"20140128-26.htm",
+"20140128-27.htm",
+"20140128-28.htm",
+"20140128-29.htm",
+"20140128-30.htm",
+"20140128-31.htm",
+"20140128-32.htm",
+"20140128-33.htm",
+"20140128-34.htm",
+"20140128-35.htm",
+"20140128-36.htm",
+"20140128-37.htm",
+"20140128-38.htm"
+],
+"ornek": [],
+"sure": 447
+},
+"20140204": {
+"eksik": 0,
+"iz": "a20af866b29a",
+"kaynak": 0,
+"madde": [
+"20140204-8.htm",
+"20140204-9.htm",
+"20140204-10.htm"
+],
+"ornek": [],
+"sure": 91
+},
+"20140208": {
+"eksik": 0,
+"iz": "f5d80152ef67",
+"kaynak": 0,
+"madde": [
+"20140208-8.htm"
+],
+"ornek": [],
+"sure": 43
+},
+"20140213": {
+"eksik": 0,
+"iz": "f4ab74c48d71",
+"kaynak": 0,
+"madde": [
+"20140213-9.htm",
+"20140213-4.pdf"
+],
+"ornek": [],
+"sure": 55
+},
+"20140216": {
+"eksik": 0,
+"iz": "c9bbd35efa3c",
+"kaynak": 0,
+"madde": [
+"20140216-2.htm",
+"20140216-6.htm"
+],
+"ornek": [],
+"sure": 85
+},
+"20140220": {
+"eksik": 0,
+"iz": "ed5005f3e78d",
+"kaynak": 0,
+"madde": [
+"20140220-1.htm",
+"20140220-2.htm"
+],
+"ornek": [],
+"sure": 45
+},
+"20140221": {
+"eksik": 0,
+"iz": "88847a121638",
+"kaynak": 0,
+"madde": [
+"20140221-1.htm"
+],
+"ornek": [],
+"sure": 4
+},
+"20140227": {
+"eksik": 0,
+"iz": "6f9b4e48debe",
+"kaynak": 0,
+"madde": [
+"20140227-9.htm"
+],
+"ornek": [],
+"sure": 43
+},
+"20140228": {
+"eksik": 0,
+"iz": "41e36bc95a57",
+"kaynak": 0,
+"madde": [
+"20140228-1.htm"
+],
+"ornek": [],
+"sure": 41
+},
+"20140305": {
+"eksik": 0,
+"iz": "5d8cf94e5373",
+"kaynak": 0,
+"madde": [
+"20140305-11.htm"
+],
+"ornek": [],
+"sure": 44
+},
+"20140306": {
+"eksik": 0,
+"iz": "e85377dbde4c",
+"kaynak": 0,
+"madde": [
+"20140306-14.htm"
+],
+"ornek": [],
+"sure": 45
+},
+"20140307": {
+"eksik": 0,
+"iz": "2556543f610f",
+"kaynak": 0,
+"madde": [
+"20140307-10.htm"
+],
+"ornek": [],
+"sure": 44
+},
+"20140309": {
+"eksik": 0,
+"iz": "78f79ad09188",
+"kaynak": 0,
+"madde": [
+"20140309-12.htm",
+"20140309-13.htm"
+],
+"ornek": [],
+"sure": 87
+},
+"20140312": {
+"eksik": 0,
+"iz": "5e6781a82961",
+"kaynak": 0,
+"madde": [
+"20140312-10.htm",
+"20140312-11.htm"
+],
+"ornek": [],
+"sure": 45
+},
+"20140315": {
+"eksik": 0,
+"iz": "61106de94d12",
+"kaynak": 0,
+"madde": [
+"20140315-28.htm",
+"20140315-8.htm",
+"20140315-29.htm",
+"20140315-30.htm",
+"20140315-31.htm",
+"20140315-32.htm",
+"20140315-33.htm"
+],
+"ornek": [],
+"sure": 129
+},
+"20140320": {
+"eksik": 0,
+"iz": "5cee0bc610e8",
+"kaynak": 0,
+"madde": [
+"20140320-1.htm"
+],
+"ornek": [],
+"sure": 44
+},
+"20140322": {
+"eksik": 0,
+"iz": "606ac902e316",
+"kaynak": 0,
+"madde": [
+"20140322-2.htm",
+"20140322-3.htm"
+],
+"ornek": [],
+"sure": 45
+},
+"20140323": {
+"eksik": 0,
+"iz": "e0279df9ec1a",
+"kaynak": 0,
+"madde": [
+"20140323-4.htm"
+],
+"ornek": [],
+"sure": 44
+},
+"20140328": {
+"eksik": 0,
+"iz": "f0e7a17f4e3d",
+"kaynak": 0,
+"madde": [
+"20140328-1.htm"
+],
+"ornek": [],
+"sure": 43
+},
+"20140329": {
+"eksik": 0,
+"iz": "7a576e540af5",
+"kaynak": 0,
+"madde": [
+"20140329-1.htm"
+],
+"ornek": [],
+"sure": 44
+},
+"20140401": {
+"eksik": 0,
+"iz": "508f28f35178",
+"kaynak": 0,
+"madde": [],
+"ornek": [],
+"sure": 2
+},
+"20140402": {
+"eksik": 0,
+"iz": "d18b50ba0c6b",
+"kaynak": 0,
+"madde": [
+"20140402-16.htm",
+"20140402-17.htm"
+],
+"ornek": [],
+"sure": 46
+},
+"20140408": {
+"eksik": 0,
+"iz": "610b3dfc1d7b",
+"kaynak": 0,
+"madde": [
+"20140408-1.htm"
+],
+"ornek": [],
+"sure": 43
+},
+"20140411": {
+"eksik": 0,
+"iz": "c8410add0466",
+"kaynak": 0,
+"madde": [
+"20140411-12.htm",
+"20140411-13.htm"
+],
+"ornek": [],
+"sure": 46
+},
+"20140412": {
+"eksik": 0,
+"iz": "d6a3e3950b1d",
+"kaynak": 0,
+"madde": [
+"20140412-19.htm"
+],
+"ornek": [],
+"sure": 39
+},
+"20140415": {
+"eksik": 0,
+"iz": "b0665a45f1cc",
+"kaynak": 0,
+"madde": [
+"20140415-1.htm",
+"20140415-2.htm"
+],
+"ornek": [],
+"sure": 49
+},
+"20140416": {
+"eksik": 0,
+"iz": "ff26e7182cf8",
+"kaynak": 0,
+"madde": [
+"20140416-4.htm"
+],
+"ornek": [],
+"sure": 43
+},
+"20140418": {
+"eksik": 0,
+"iz": "34505ded2370",
+"kaynak": 0,
+"madde": [
+"20140418-11.htm"
+],
+"ornek": [],
+"sure": 48
+},
+"20140425": {
+"eksik": 0,
+"iz": "55e50c39c198",
+"kaynak": 0,
+"madde": [
+"20140425-7.htm"
+],
+"ornek": [],
+"sure": 48
+},
+"20140426": {
+"eksik": 0,
+"iz": "9ca779dea4d9",
+"kaynak": 0,
+"madde": [
+"20140426-9.htm"
+],
+"ornek": [],
+"sure": 7
+},
+"20140429": {
+"eksik": 0,
+"iz": "bea8545e9ed4",
+"kaynak": 0,
+"madde": [
+"20140429-11.htm"
+],
+"ornek": [],
+"sure": 44
+},
+"20140502": {
+"eksik": 0,
+"iz": "f5da7409b10f",
+"kaynak": 0,
+"madde": [
+"20140502-16.htm"
+],
+"ornek": [],
+"sure": 85
+},
+"20140509": {
+"eksik": 0,
+"iz": "a4d5b218f89b",
+"kaynak": 0,
+"madde": [
+"20140509-25.htm"
+],
+"ornek": [],
+"sure": 45
+},
+"20140510": {
+"eksik": 0,
+"iz": "f0286fb0f45f",
+"kaynak": 0,
+"madde": [
+"20140510-30.htm",
+"20140510-9.htm",
+"20140510-31.htm"
+],
+"ornek": [],
+"sure": 93
+},
+"20140514": {
+"eksik": 0,
+"iz": "070fc0aaf0d8",
+"kaynak": 0,
+"madde": [
+"20140514-2.htm"
+],
+"ornek": [],
+"sure": 43
+},
+"20140516": {
+"eksik": 0,
+"iz": "b1d0b8dca2f4",
+"kaynak": 0,
+"madde": [
+"20140516-3.htm"
+],
+"ornek": [],
+"sure": 4
+},
+"20140517": {
+"eksik": 0,
+"iz": "f92e8265a213",
+"kaynak": 0,
+"madde": [
+"20140517-20.htm"
+],
+"ornek": [],
+"sure": 40
+},
+"20140522": {
+"eksik": 0,
+"iz": "e27c2614f7d1",
+"kaynak": 0,
+"madde": [
+"20140522-10.htm"
+],
+"ornek": [],
+"sure": 43
+},
+"20140523": {
+"eksik": 0,
+"iz": "42c9e75b8939",
+"kaynak": 0,
+"madde": [
+"20140523-20.htm",
+"20140523-21.htm"
+],
+"ornek": [],
+"sure": 45
+},
+"20140524": {
+"eksik": 1,
+"iz": "db891a92e762",
+"kaynak": 3,
+"madde": [
+"20140524-14.htm",
+"20140524-15.htm",
+"20140524-16.htm",
+"20140524-17.htm",
+"20140524-18.htm",
+"20140524-19.htm",
+"20140524-20.htm"
+],
+"ornek": [
+"Abdullah GÜL"
+],
+"sure": 182
+},
+"20140528": {
+"eksik": 0,
+"iz": "058850376bf6",
+"kaynak": 0,
+"madde": [],
+"ornek": [],
+"sure": 5
+},
+"20140603": {
+"eksik": 0,
+"iz": "397bfb960b8c",
+"kaynak": 0,
+"madde": [
+"20140603-17.htm"
+],
+"ornek": [],
+"sure": 46
+},
+"20140610": {
+"eksik": 0,
+"iz": "89235ffa354b",
+"kaynak": 0,
+"madde": [
+"20140610-3.htm",
+"20140610-4.htm"
+],
+"ornek": [],
+"sure": 85
+},
+"20140617": {
+"eksik": 0,
+"iz": "8c9464b6e8ad",
+"kaynak": 0,
+"madde": [
+"20140617-4.htm"
+],
+"ornek": [],
+"sure": 48
+},
+"20140618": {
+"eksik": 0,
+"iz": "8da583b83afe",
+"kaynak": 0,
+"madde": [
+"20140618-7.htm"
+],
+"ornek": [],
+"sure": 46
+},
+"20140624": {
+"eksik": 1,
+"iz": "16306f5b8ebd",
+"kaynak": 3,
+"madde": [
+"20140624-12.htm",
+"20140624-13.htm",
+"20140624-14.htm",
+"20140624-15.htm",
+"20140624-16.htm"
+],
+"ornek": [
+"Abdullah GÜL"
+],
+"sure": 131
+},
+"20140628": {
+"eksik": 16,
+"iz": "fec5c5ff3ba4",
+"kaynak": 46,
+"madde": [
+"20140628-13.htm",
+"20140628-14.htm",
+"20140628-15.htm",
+"20140628-16.htm",
+"20140628-17.htm",
+"20140628-18.htm"
+],
+"ornek": [
+"Abdullah GÜL",
+"Ali BABACAN",
+"Ayşenur İSLAM",
+"Fikri IŞIK",
+"İdris GÜLLÜCE",
+"Nihat ZEYBEKCİ",
+"Taner YILDIZ",
+"Hayati YAZICI",
+"Ömer ÇELİK",
+"Nabi AVCI",
+"İsmet YILMAZ",
+"İdare Mahkemesi Üyeliğine AYİM",
+"Veysel EROĞLU",
+"Adnan KÖKLÜKAYA",
+"Lütfi ELVAN"
+],
+"sure": 177
+},
+"20140630": {
+"eksik": 0,
+"iz": "7bf7d822852d",
+"kaynak": 0,
+"madde": [],
+"ornek": [],
+"sure": 5
+},
+"20140701": {
+"eksik": 0,
+"iz": "0e322c0d1874",
+"kaynak": 0,
+"madde": [],
+"ornek": [],
+"sure": 41
+},
+"20140707": {
+"eksik": 0,
+"iz": "5ae7981029fa",
+"kaynak": 0,
+"madde": [
+"20140707-9.htm"
+],
+"ornek": [],
+"sure": 44
+},
+"20140710": {
+"eksik": 0,
+"iz": "d1fef22a2c10",
+"kaynak": 0,
+"madde": [
+"20140710-4.htm"
+],
+"ornek": [],
+"sure": 45
+},
+"20140715": {
+"eksik": 0,
+"iz": "fbda367142bd",
+"kaynak": 0,
+"madde": [
+"20140715-1.htm"
+],
+"ornek": [],
+"sure": 3
+},
+"20140716": {
+"eksik": 0,
+"iz": "8dbe8d8693f1",
+"kaynak": 0,
+"madde": [
+"20140716-4.htm",
+"20140716-5.htm"
+],
+"ornek": [],
+"sure": 127
+},
+"20140723": {
+"eksik": 0,
+"iz": "d5b89b5747f4",
+"kaynak": 0,
+"madde": [
+"20140723-10.htm"
+],
+"ornek": [],
+"sure": 45
+},
+"20140724": {
+"eksik": 0,
+"iz": "21f5c00c4c34",
+"kaynak": 0,
+"madde": [
+"20140724-21.htm"
+],
+"ornek": [],
+"sure": 46
+},
+"20140726": {
+"eksik": 0,
+"iz": "c2ecd1589a30",
+"kaynak": 0,
+"madde": [
+"20140726-21.htm",
+"20140726-1.pdf"
+],
+"ornek": [],
+"sure": 93
+},
+"20140727": {
+"eksik": 0,
+"iz": "76a45d25a207",
+"kaynak": 0,
+"madde": [],
+"ornek": [],
+"sure": 5
+},
+"20140802": {
+"eksik": 0,
+"iz": "61b54b352821",
+"kaynak": 0,
+"madde": [
+"20140802-5.htm",
+"20140802-6.htm"
+],
+"ornek": [],
+"sure": 51
+},
+"20140803": {
+"eksik": 0,
+"iz": "3b4062597f22",
+"kaynak": 0,
+"madde": [],
+"ornek": [],
+"sure": 41
+},
+"20140806": {
+"eksik": 0,
+"iz": "abe78be1eff6",
+"kaynak": 0,
+"madde": [
+"20140806-11.htm"
+],
+"ornek": [],
+"sure": 5
+},
+"20140807": {
+"eksik": 16,
+"iz": "deafe856dc4d",
+"kaynak": 18,
+"madde": [
+"20140807-11.htm",
+"20140807-12.htm",
+"20140807-13.htm",
+"20140807-14.htm",
+"20140807-15.htm",
+"20140807-16.htm",
+"20140807-17.htm",
+"20140807-18.htm",
+"20140807-19.htm",
+"20140807-20.htm",
+"20140807-21.htm",
+"20140807-22.htm",
+"20140807-23.htm",
+"20140807-24.htm",
+"20140807-25.htm",
+"20140807-26.htm",
+"20140807-27.htm"
+],
+"ornek": [
+"Abdullah GÜL",
+"Komutanı Orgeneral Abdullah ATAY",
+"Efkan ALA",
+"Millî Savunma Bakanı ORGENERAL ATAMA",
+"Tümgeneral Harun OCAKLI",
+"Tuğgeneral Salih KARATAŞ",
+"Tuğgeneral Ali ÇARDAKCI",
+"Kurmay Albay Sadık KÖROĞLU",
+"Albay Ali Osman GÜRCAN",
+"Kurmay Albay Faruk BAL",
+"Kurmay Albay Mehmet ARTAR",
+"Jandarma Albay Birol ŞİMŞEK",
+"Bakanı JANDARMA GENEL",
+"Komutanı Tümamiral Hakan ÜSTEM",
+"Tuğgeneral Abdullah ARSLAN"
+],
+"sure": 316
+},
+"20140808": {
+"eksik": 0,
+"iz": "a93ef199e70e",
+"kaynak": 0,
+"madde": [
+"20140808-11.htm",
+"20140808-12.htm",
+"20140808-13.htm",
+"20140808-14.htm",
+"20140808-15.htm",
+"20140808-16.htm",
+"20140808-17.htm"
+],
+"ornek": [],
+"sure": 184
+},
+"20140809": {
+"eksik": 0,
+"iz": "f9245146ce55",
+"kaynak": 0,
+"madde": [
+"20140809-22.htm"
+],
+"ornek": [],
+"sure": 44
+},
+"20140814": {
+"eksik": 0,
+"iz": "3bd33c9a7438",
+"kaynak": 0,
+"madde": [
+"20140814-2.htm",
+"20140814-3.htm"
+],
+"ornek": [],
+"sure": 53
+},
+"20140815": {
+"eksik": 51,
+"iz": "37d3557f5ad3",
+"kaynak": 69,
+"madde": [
+"20140815-1.htm",
+"20140815-2.htm",
+"20140815-3.htm",
+"20140815-4.htm",
+"20140815-5.htm",
+"20140815-6.htm",
+"20140815-7.htm",
+"20140815-8.htm",
+"20140815-9.htm",
+"20140815-10.htm"
+],
+"ornek": [
+"Abdullah GÜL",
+"Bülent ARINÇ",
+"Ali BABACAN",
+"Bekir BOZDAĞ",
+"Faruk ÇELİK",
+"Kemal TAŞDEMİR",
+"Cevdet KILIÇ",
+"Turan GÜLTEN",
+"İdris GÜLLÜCE",
+"Gürcan BALIK",
+"Ahmet DAVUTOĞLU",
+"Tanju BİLGİÇ",
+"Dr. Adnan KÖSE",
+"Taner YILDIZ",
+"Mehmet Feridun ALAK"
+],
+"sure": 218
+},
+"20140817": {
+"eksik": 0,
+"iz": "331378305875",
+"kaynak": 0,
+"madde": [
+"20140817-1.htm",
+"20140817-2.htm"
+],
+"ornek": [],
+"sure": 45
+},
+"20140822": {
+"eksik": 0,
+"iz": "f8eca80ff380",
+"kaynak": 0,
+"madde": [],
+"ornek": [],
+"sure": 2
+},
+"20140826": {
+"eksik": 0,
+"iz": "350f7fef3308",
+"kaynak": 0,
+"madde": [
+"20140826-13.htm",
+"20140826-7.htm"
+],
+"ornek": [],
+"sure": 87
+},
+"20140827": {
+"eksik": 0,
+"iz": "f7cf6d3b6a9a",
+"kaynak": 0,
+"madde": [],
+"ornek": [],
+"sure": 5
+},
+"20140903": {
+"eksik": 0,
+"iz": "e9ceaba8c861",
+"kaynak": 0,
+"madde": [
+"20140903-3.pdf"
+],
+"ornek": [],
+"sure": 71
+},
+"20140912": {
+"eksik": 0,
+"iz": "79da9f9427af",
+"kaynak": 0,
+"madde": [
+"20140912-17.htm"
+],
+"ornek": [],
+"sure": 7
+},
+"20140913": {
+"eksik": 0,
+"iz": "1f31f32531ce",
+"kaynak": 0,
+"madde": [
+"20140913-5.htm"
+],
+"ornek": [],
+"sure": 40
+},
+"20140916": {
+"eksik": 0,
+"iz": "a1bdf3111764",
+"kaynak": 0,
+"madde": [
+"20140916-8.htm"
+],
+"ornek": [],
+"sure": 43
+},
+"20140922": {
+"eksik": 0,
+"iz": "8e6fe79c5147",
+"kaynak": 0,
+"madde": [],
+"ornek": [],
+"sure": 5
+},
+"20141001": {
+"eksik": 0,
+"iz": "55e934cf31aa",
+"kaynak": 0,
+"madde": [
+"20141001-25.htm",
+"20141001-26.htm"
+],
+"ornek": [],
+"sure": 84
+},
+"20141003": {
+"eksik": 0,
+"iz": "7ec117664817",
+"kaynak": 0,
+"madde": [
+"20141003-5.htm"
+],
+"ornek": [],
+"sure": 47
+},
+"20141009": {
+"eksik": 0,
+"iz": "5463c17d2f90",
+"kaynak": 0,
+"madde": [
+"20141009-4.pdf",
+"20141009-5.pdf"
+],
+"ornek": [],
+"sure": 27
+},
+"20141010": {
+"eksik": 0,
+"iz": "c2f4b6b10e7c",
+"kaynak": 0,
+"madde": [
+"20141010-7.htm"
+],
+"ornek": [],
+"sure": 11
+},
+"20141015": {
+"eksik": 0,
+"iz": "f99e61654382",
+"kaynak": 0,
+"madde": [
+"20141015-12.htm"
+],
+"ornek": [],
+"sure": 44
+},
+"20141016": {
+"eksik": 0,
+"iz": "a3205753ff5d",
+"kaynak": 0,
+"madde": [
+"20141016-21.htm"
+],
+"ornek": [],
+"sure": 3
+},
+"20141017": {
+"eksik": 0,
+"iz": "1de2fca5a98d",
+"kaynak": 0,
+"madde": [
+"20141017-15.htm",
+"20141017-6.htm"
+],
+"ornek": [],
+"sure": 45
+},
+"20141018": {
+"eksik": 0,
+"iz": "1640be6b7f96",
+"kaynak": 0,
+"madde": [
+"20141018-11.htm",
+"20141018-12.htm"
+],
+"ornek": [],
+"sure": 46
+},
+"20141022": {
+"eksik": 0,
+"iz": "f5cf1b461f5a",
+"kaynak": 0,
+"madde": [
+"20141022-14.htm"
+],
+"ornek": [],
+"sure": 43
+},
+"20141023": {
+"eksik": 0,
+"iz": "f8b5dfcece81",
+"kaynak": 0,
+"madde": [
+"20141023-6.htm"
+],
+"ornek": [],
+"sure": 44
+},
+"20141107": {
+"eksik": 0,
+"iz": "cd27af344575",
+"kaynak": 0,
+"madde": [
+"20141107-5.htm",
+"20141107-6.htm",
+"20141107-7.htm"
+],
+"ornek": [],
+"sure": 90
+},
+"20141113": {
+"eksik": 0,
+"iz": "0a25590d3167",
+"kaynak": 0,
+"madde": [
+"20141113-12.htm"
+],
+"ornek": [],
+"sure": 46
+},
+"20141118": {
+"eksik": 0,
+"iz": "8a47d096f2dd",
+"kaynak": 14,
+"madde": [
+"20141118-7.htm",
+"20141118-8.htm",
+"20141118-9.htm",
+"20141118-10.htm",
+"20141118-11.htm",
+"20141118-12.htm",
+"20141118-13.htm",
+"20141118-14.htm",
+"20141118-15.htm",
+"20141118-16.htm",
+"20141118-17.htm",
+"20141118-18.htm",
+"20141118-19.htm",
+"20141118-20.htm"
+],
+"ornek": [],
+"sure": 269
+},
+"20141126": {
+"eksik": 0,
+"iz": "4022abc793ea",
+"kaynak": 0,
+"madde": [
+"20141126-13.htm"
+],
+"ornek": [],
+"sure": 40
+},
+"20141202": {
+"eksik": 0,
+"iz": "ef4ff00f9d69",
+"kaynak": 0,
+"madde": [
+"20141202-1.htm",
+"20141202-2.htm"
+],
+"ornek": [],
+"sure": 48
+},
+"20141203": {
+"eksik": 0,
+"iz": "1a8286e20275",
+"kaynak": 0,
+"madde": [
+"20141203-8.htm",
+"20141203-9.htm"
+],
+"ornek": [],
+"sure": 86
+},
+"20141205": {
+"eksik": 0,
+"iz": "40b32f5f68df",
+"kaynak": 0,
+"madde": [
+"20141205-10.htm"
+],
+"ornek": [],
+"sure": 48
+},
+"20141206": {
+"eksik": 0,
+"iz": "a28bab15cdcf",
+"kaynak": 0,
+"madde": [
+"20141206-1.htm"
+],
+"ornek": [],
+"sure": 48
+},
+"20141210": {
+"eksik": 0,
+"iz": "17e77659c9d3",
+"kaynak": 6,
+"madde": [
+"20141210-10.htm",
+"20141210-11.htm",
+"20141210-12.htm",
+"20141210-13.htm",
+"20141210-14.htm",
+"20141210-15.htm",
+"20141210-16.htm"
+],
+"ornek": [],
+"sure": 178
+},
+"20141212": {
+"eksik": 0,
+"iz": "afa901d7671d",
+"kaynak": 0,
+"madde": [
+"20141212-1.pdf"
+],
+"ornek": [],
+"sure": 50
+},
+"20141219": {
+"eksik": 0,
+"iz": "9198fe3e22d3",
+"kaynak": 0,
+"madde": [
+"20141219-7.htm",
+"20141219-8.htm",
+"20141219-9.htm"
+],
+"ornek": [],
+"sure": 89
+},
+"20141220": {
+"eksik": 0,
+"iz": "0e2bd97f614d",
+"kaynak": 0,
+"madde": [
+"20141220-1.htm"
+],
+"ornek": [],
+"sure": 86
+},
+"20141227": {
+"eksik": 0,
+"iz": "35a214d6e404",
+"kaynak": 0,
+"madde": [
+"20141227-5.htm"
+],
+"ornek": [],
+"sure": 43
+}
+},
+"tarih": "2026-12-08"
+}
