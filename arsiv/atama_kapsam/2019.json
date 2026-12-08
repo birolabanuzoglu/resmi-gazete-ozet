@@ -1,0 +1,942 @@
+{
+"gunler": {
+"20190104": {
+"eksik": 0,
+"iz": "b96a61feb2f9",
+"kaynak": 8,
+"madde": [
+"20190104-11.pdf",
+"20190104-12.pdf",
+"20190104-13.pdf",
+"20190104-14.pdf",
+"20190104-15.pdf",
+"20190104-16.pdf"
+],
+"ornek": [],
+"sure": 135
+},
+"20190108": {
+"eksik": 0,
+"iz": "30d12e391f30",
+"kaynak": 23,
+"madde": [
+"20190108-6.pdf"
+],
+"ornek": [],
+"sure": 10
+},
+"20190118": {
+"eksik": 0,
+"iz": "31b893e89e74",
+"kaynak": 31,
+"madde": [
+"20190118-3.pdf"
+],
+"ornek": [],
+"sure": 94
+},
+"20190125": {
+"eksik": 0,
+"iz": "a3428dbf31d4",
+"kaynak": 2,
+"madde": [
+"20190125-9.pdf"
+],
+"ornek": [],
+"sure": 47
+},
+"20190201": {
+"eksik": 0,
+"iz": "50f98bcd7d0b",
+"kaynak": 1,
+"madde": [
+"20190201-14.pdf"
+],
+"ornek": [],
+"sure": 42
+},
+"20190205": {
+"eksik": 5,
+"iz": "1e34b6066099",
+"kaynak": 6,
+"madde": [
+"20190205-14.pdf",
+"20190205-15.pdf"
+],
+"ornek": [
+"Zafer DEMİRCAN",
+"Necati YAMAÇ",
+"Hakkı ARIKAN",
+"Afşın Burak BOSTANCI",
+"Mehmet Fatih ALPTEKİN"
+],
+"sure": 51
+},
+"20190208": {
+"eksik": 0,
+"iz": "761e8004dad3",
+"kaynak": 12,
+"madde": [
+"20190208-6.pdf"
+],
+"ornek": [],
+"sure": 7
+},
+"20190212": {
+"eksik": 0,
+"iz": "3b058935be28",
+"kaynak": 0,
+"madde": [
+"20190212-1.pdf"
+],
+"ornek": [],
+"sure": 43
+},
+"20190219": {
+"eksik": 0,
+"iz": "6956b9a83e8e",
+"kaynak": 8,
+"madde": [
+"20190219-1.pdf",
+"20190219-2.pdf"
+],
+"ornek": [],
+"sure": 47
+},
+"20190222": {
+"eksik": 53,
+"iz": "211f7a67448b",
+"kaynak": 59,
+"madde": [
+"20190222-12.pdf",
+"20190222-13.pdf",
+"20190222-14.pdf",
+"20190222-15.pdf",
+"20190222-16.pdf"
+],
+"ornek": [
+"Ahmet ÇETİN",
+"Ahmet Gökhan BAYGÜL",
+"Ali ORAL",
+"Arif BİRKENT",
+"Aslı BATUR",
+"Ayça SAZAK",
+"Ayşe Sekine POSTALLI",
+"Bekir ZAL",
+"Burak BARLAK",
+"Cansu KARATAŞ",
+"Çağla DOĞAN",
+"Demet ÖZKAN",
+"Elif ÇAKIR",
+"Emrah GÜMÜŞ",
+"Erozan Tuğben ELYİGİT"
+],
+"sure": 133
+},
+"20190308": {
+"eksik": 0,
+"iz": "f11e4e718e58",
+"kaynak": 2,
+"madde": [
+"20190308-9.pdf"
+],
+"ornek": [],
+"sure": 6
+},
+"20190315": {
+"eksik": 0,
+"iz": "0b541df9829f",
+"kaynak": 4,
+"madde": [
+"20190315-6.pdf",
+"20190315-7.pdf",
+"20190315-8.pdf",
+"20190315-9.pdf"
+],
+"ornek": [],
+"sure": 128
+},
+"20190330": {
+"eksik": 227,
+"iz": "6f9e23620da7",
+"kaynak": 235,
+"madde": [
+"20190330-1.pdf",
+"20190330-2.pdf",
+"20190330-3.pdf"
+],
+"ornek": [
+"AYDIN ALTINAY",
+"AYDIN DUMAN",
+"AYDIN KOCAKAHYA",
+"AYDIN ŞAHİN",
+"AYHAN CAN",
+"AYKUT ACAR",
+"AYSEL YÖRÜK",
+"AYŞE KIZILAY",
+"AYŞE AKCAN KOÇER",
+"AYŞE BURÇAK",
+"AYŞE NUR KARAMAN",
+"BAHADIR YILDIRIM",
+"BAHRİYE EFENDİOĞLU",
+"BAHTİYAR POSTA",
+"BANU SARAÇ TOY"
+],
+"sure": 58
+},
+"20190401": {
+"eksik": 0,
+"iz": "04d1b2823303",
+"kaynak": 1,
+"madde": [
+"20190401-4.pdf"
+],
+"ornek": [],
+"sure": 41
+},
+"20190412": {
+"eksik": 0,
+"iz": "548fb8faa4ab",
+"kaynak": 4,
+"madde": [
+"20190412-5.pdf"
+],
+"ornek": [],
+"sure": 47
+},
+"20190413": {
+"eksik": 0,
+"iz": "e2bca56aaabc",
+"kaynak": 1,
+"madde": [
+"20190413-2.pdf"
+],
+"ornek": [],
+"sure": 47
+},
+"20190416": {
+"eksik": 0,
+"iz": "a3a0e9a8c7a0",
+"kaynak": 1,
+"madde": [
+"20190416-5.pdf"
+],
+"ornek": [],
+"sure": 7
+},
+"20190418": {
+"eksik": 0,
+"iz": "c248b3439fb8",
+"kaynak": 4,
+"madde": [
+"20190418-19.pdf",
+"20190418-20.pdf",
+"20190418-21.pdf",
+"20190418-22.pdf",
+"20190418-23.pdf"
+],
+"ornek": [],
+"sure": 133
+},
+"20190419": {
+"eksik": 0,
+"iz": "6e6551fc8e9e",
+"kaynak": 3,
+"madde": [
+"20190419-17.pdf",
+"20190419-18.pdf",
+"20190419-19.pdf"
+],
+"ornek": [],
+"sure": 50
+},
+"20190427": {
+"eksik": 0,
+"iz": "0f7a7fb42589",
+"kaynak": 27,
+"madde": [
+"20190427-10.pdf",
+"20190427-11.pdf",
+"20190427-15.pdf",
+"20190427-16.pdf"
+],
+"ornek": [],
+"sure": 93
+},
+"20190503": {
+"eksik": 0,
+"iz": "4a4bda882e12",
+"kaynak": 13,
+"madde": [
+"20190503-17.pdf",
+"20190503-18.pdf",
+"20190503-19.pdf",
+"20190503-20.pdf",
+"20190503-21.pdf",
+"20190503-22.pdf"
+],
+"ornek": [],
+"sure": 134
+},
+"20190511": {
+"eksik": 0,
+"iz": "cffe4ebaf7d4",
+"kaynak": 3,
+"madde": [
+"20190511-2.pdf",
+"20190511-3.pdf",
+"20190511-4.pdf"
+],
+"ornek": [],
+"sure": 85
+},
+"20190514": {
+"eksik": 0,
+"iz": "9112ab2e9b80",
+"kaynak": 4,
+"madde": [
+"20190514-5.pdf"
+],
+"ornek": [],
+"sure": 46
+},
+"20190515": {
+"eksik": 0,
+"iz": "52f0898288d2",
+"kaynak": 17,
+"madde": [
+"20190515-7.pdf",
+"20190515-8.pdf",
+"20190515-9.pdf",
+"20190515-10.pdf",
+"20190515-11.pdf"
+],
+"ornek": [],
+"sure": 95
+},
+"20190516": {
+"eksik": 0,
+"iz": "ab8cc5776185",
+"kaynak": 4,
+"madde": [
+"20190516-4.pdf",
+"20190516-5.pdf",
+"20190516-6.pdf",
+"20190516-7.pdf",
+"20190516-8.pdf"
+],
+"ornek": [],
+"sure": 173
+},
+"20190524": {
+"eksik": 0,
+"iz": "b5213e45fd36",
+"kaynak": 11,
+"madde": [
+"20190524-12.pdf"
+],
+"ornek": [],
+"sure": 8
+},
+"20190601": {
+"eksik": 0,
+"iz": "f4921ab15bf6",
+"kaynak": 0,
+"madde": [
+"20190601-1.pdf"
+],
+"ornek": [],
+"sure": 102
+},
+"20190625": {
+"eksik": 37,
+"iz": "ace768f7b95e",
+"kaynak": 137,
+"madde": [
+"20190625-24.pdf"
+],
+"ornek": [
+"KAMİL ÇALIKUŞU",
+"KORAY GÜNDOĞDU",
+"KORAY ZEYTİN",
+"LEVENT SÖZEN",
+"MEHMET KAMİL GÜLSOY",
+"MERYEM SARIÇİÇEK",
+"MUHAMMED FATİH SARILAR",
+"MUHAMMED TOLGA GEDİKKAYA",
+"MURAT MANYASLI",
+"MURAT TEPE",
+"MUSTAFA KAHRAMAN",
+"MÜLKİCİHAN ARSLAN",
+"MÜŞERREF ÖZLEM AKKURT",
+"NAZ BAŞARAN",
+"NEFSET CANDEMİR"
+],
+"sure": 11
+},
+"20190626": {
+"eksik": 0,
+"iz": "34a59006d881",
+"kaynak": 78,
+"madde": [
+"20190626-14.pdf",
+"20190626-15.pdf",
+"20190626-16.pdf",
+"20190626-17.pdf",
+"20190626-18.pdf",
+"20190626-19.pdf"
+],
+"ornek": [],
+"sure": 141
+},
+"20190627": {
+"eksik": 12,
+"iz": "7485abec69b4",
+"kaynak": 12,
+"madde": [
+"20190627-31.pdf",
+"20190627-32.pdf",
+"20190627-33.pdf",
+"20190627-34.pdf",
+"20190627-35.pdf",
+"20190627-36.pdf"
+],
+"ornek": [
+"Müftüsü Yusuf DOĞAN",
+"Müftülüğüne Abdülcelil ÇAKAR",
+"Müftüsü Sinan CİHAN",
+"Müftüsü Mehmet SÖNMEZOĞLU",
+"Müftülüğüne Ömer KESKİN",
+"Selami KORKMAZ",
+"Ekrem TOSUN",
+"Edip MÜYESSEROĞLU",
+"Gökhan YAZGI",
+"Yahya COŞKUN",
+"Fatoş ALTUNÇ",
+"Nihat Umut DÖKTÜR"
+],
+"sure": 169
+},
+"20190703": {
+"eksik": 0,
+"iz": "7e6515feae4c",
+"kaynak": 0,
+"madde": [
+"20190703-1.pdf"
+],
+"ornek": [],
+"sure": 49
+},
+"20190706": {
+"eksik": 96,
+"iz": "29a6a108c2b1",
+"kaynak": 98,
+"madde": [
+"20190706-3.pdf"
+],
+"ornek": [
+"Murat UYSAL",
+"Mehmet Metin EKER",
+"Bütçe Başkanlığı İSEDAK",
+"Ertan TOSUN",
+"Zehra Gülşah ARABACIOĞLU",
+"Talip DÖNMEZ",
+"Tevfik Mustafa TUNA",
+"Abdullah YILDIZ",
+"Zeynep AKYÜREK ORMAN",
+"Uğur MAVİ",
+"Vehbi Cankat GÜNEŞ",
+"Ahmet Altan AKBAŞ",
+"Beste DESTİCİOĞLU",
+"Merve DEMİRCİ",
+"Yasemin SAKARYA"
+],
+"sure": 54
+},
+"20190708": {
+"eksik": 0,
+"iz": "739e34b834b4",
+"kaynak": 3,
+"madde": [
+"20190708-2.pdf",
+"20190708-3.pdf",
+"20190708-4.pdf"
+],
+"ornek": [],
+"sure": 52
+},
+"20190713": {
+"eksik": 0,
+"iz": "0d64bcb60719",
+"kaynak": 2,
+"madde": [
+"20190713-1.pdf",
+"20190713-2.pdf",
+"20190713-3.pdf"
+],
+"ornek": [],
+"sure": 49
+},
+"20190715": {
+"eksik": 0,
+"iz": "d16b7565c149",
+"kaynak": 0,
+"madde": [
+"20190715-2.pdf"
+],
+"ornek": [],
+"sure": 6
+},
+"20190718": {
+"eksik": 0,
+"iz": "b27d02213033",
+"kaynak": 4,
+"madde": [
+"20190718-12.pdf"
+],
+"ornek": [],
+"sure": 43
+},
+"20190722": {
+"eksik": 0,
+"iz": "cfbcf7253cff",
+"kaynak": 6,
+"madde": [
+"20190722-4.pdf",
+"20190722-5.pdf"
+],
+"ornek": [],
+"sure": 47
+},
+"20190725": {
+"eksik": 14,
+"iz": "16f5283c1110",
+"kaynak": 63,
+"madde": [
+"20190725-17.pdf"
+],
+"ornek": [
+"Geliştirme Başkanı Veysel ERDEL",
+"Mehmet Fatih LEBLEBİCİ",
+"İbrahim KAHRAMAN",
+"Hüseyin ŞİRİN",
+"Toper AKBABA",
+"Özcan DUMAN",
+"Necati TULGAR",
+"Mehmet ÖZGÜN",
+"Mehmet Emin GÜVEN",
+"Mehmet Mustafa GÖZÜKARA",
+"Hüseyin AKBAŞ",
+"Ali KARATAŞ",
+"Süleyman OKCU",
+"Hüseyin KESKİN"
+],
+"sure": 48
+},
+"20190727": {
+"eksik": 1,
+"iz": "1b2c901d0fac",
+"kaynak": 18,
+"madde": [
+"20190727-13.pdf"
+],
+"ornek": [
+"Prof. Dr. AHAKDOĞAN"
+],
+"sure": 44
+},
+"20190731": {
+"eksik": 0,
+"iz": "de8d3fbd4805",
+"kaynak": 1,
+"madde": [
+"20190731-1.pdf"
+],
+"ornek": [],
+"sure": 42
+},
+"20190802": {
+"eksik": 24,
+"iz": "ddc5a5082a44",
+"kaynak": 26,
+"madde": [
+"20190802-8.pdf"
+],
+"ornek": [
+"Ii TUĞG",
+"Remzi BİRCAN",
+"Fatih Mehmet KARACA",
+"Demet KOÇ",
+"Yakup TURAN",
+"Necati AKKURT",
+"Ali KÖSE",
+"Osman ELMALI",
+"Mustafa ALTINSOY",
+"Halis İŞLER",
+"Turgut ÖZBEK",
+"Turan AKPINAR",
+"Veysel DURGUN",
+"Levent YAZICI",
+"Murat KÜÇÜKALİ"
+],
+"sure": 51
+},
+"20190807": {
+"eksik": 0,
+"iz": "e46ce306dbec",
+"kaynak": 7,
+"madde": [
+"20190807-5.pdf"
+],
+"ornek": [],
+"sure": 43
+},
+"20190808": {
+"eksik": 2,
+"iz": "e838eed5a22a",
+"kaynak": 343,
+"madde": [
+"20190808-1.pdf"
+],
+"ornek": [
+"Ahmet TÜRKOÖZ",
+"Boğazlıyan Kaymakamı Davut SİNANOGCLU"
+],
+"sure": 64
+},
+"20190816": {
+"eksik": 0,
+"iz": "d148574e2c40",
+"kaynak": 16,
+"madde": [
+"20190816-7.pdf"
+],
+"ornek": [],
+"sure": 8
+},
+"20190822": {
+"eksik": 17,
+"iz": "5d7f1c624f79",
+"kaynak": 50,
+"madde": [
+"20190822-11.pdf"
+],
+"ornek": [
+"İrüme. ÖMER ERTUĞRU",
+"İruğg. İTAMER ATAY",
+"İruğe. OYİURK",
+"Üs DEN VE",
+"İruğa. İBÜLENTTURAN DZ",
+"Ni İDONANMA",
+"İruğa. İMURATDİNÇMAN DZ",
+"Ni MSB YNT",
+"İruğa. RAFET OKTAR",
+"İvuğa. JAHMET CEVDET",
+"Ni KARADENİZ BLG",
+"İruğa. İRAMİSAKIN DZ",
+"Ni İMSÜ REKTÖR",
+"Ji İFUĞG",
+"İrvğe. SELİM"
+],
+"sure": 55
+},
+"20190823": {
+"eksik": 0,
+"iz": "b99439ad7959",
+"kaynak": 6,
+"madde": [
+"20190823-11.pdf"
+],
+"ornek": [],
+"sure": 42
+},
+"20190828": {
+"eksik": 0,
+"iz": "bf787c44d416",
+"kaynak": 0,
+"madde": [
+"20190828-1.pdf"
+],
+"ornek": [],
+"sure": 44
+},
+"20190829": {
+"eksik": 0,
+"iz": "1174c084a205",
+"kaynak": 1,
+"madde": [
+"20190829-1.pdf"
+],
+"ornek": [],
+"sure": 10
+},
+"20190831": {
+"eksik": 0,
+"iz": "5522ec52be60",
+"kaynak": 3,
+"madde": [
+"20190831-13.pdf",
+"20190831-16.pdf",
+"20190831-17.pdf"
+],
+"ornek": [],
+"sure": 87
+},
+"20190912": {
+"eksik": 0,
+"iz": "58dfc9c87c3a",
+"kaynak": 10,
+"madde": [
+"20190912-12.pdf"
+],
+"ornek": [],
+"sure": 43
+},
+"20190913": {
+"eksik": 0,
+"iz": "0382ee244e0a",
+"kaynak": 2,
+"madde": [
+"20190913-25.pdf",
+"20190913-26.pdf"
+],
+"ornek": [],
+"sure": 47
+},
+"20190918": {
+"eksik": 0,
+"iz": "f3ab139931fa",
+"kaynak": 3,
+"madde": [
+"20190918-20.pdf"
+],
+"ornek": [],
+"sure": 6
+},
+"20190920": {
+"eksik": 2,
+"iz": "f6ae4b6e364c",
+"kaynak": 86,
+"madde": [
+"20190920-12.pdf"
+],
+"ornek": [
+"Kırıkkale PMYO",
+"Kırşehir POMEM"
+],
+"sure": 52
+},
+"20190922": {
+"eksik": 0,
+"iz": "c7632eb3682a",
+"kaynak": 2,
+"madde": [
+"20190922-6.pdf",
+"20190922-7.pdf"
+],
+"ornek": [],
+"sure": 82
+},
+"20191004": {
+"eksik": 12,
+"iz": "961ea15e23fd",
+"kaynak": 13,
+"madde": [
+"20191004-23.pdf"
+],
+"ornek": [
+"Derya TOPUKSAK",
+"Elif TÜRK",
+"Furkan YILMAZ",
+"Gökhan AKYOL",
+"Gökhan KIRAÇ",
+"Muammer AKIN",
+"Mustafa Orkun ÇELİK",
+"Nefiset AKKAYA",
+"Recep GÜNER",
+"Rıza Harun ÖZER",
+"Yaşar ERTAN",
+"Prof. Dr. Yılmaz ÇOLAK"
+],
+"sure": 47
+},
+"20191017": {
+"eksik": 0,
+"iz": "00d3c024649a",
+"kaynak": 5,
+"madde": [
+"20191017-6.pdf",
+"20191017-7.pdf"
+],
+"ornek": [],
+"sure": 50
+},
+"20191018": {
+"eksik": 0,
+"iz": "97647733a4ce",
+"kaynak": 18,
+"madde": [
+"20191018-8.pdf"
+],
+"ornek": [],
+"sure": 44
+},
+"20191024": {
+"eksik": 0,
+"iz": "923bb24e6da7",
+"kaynak": 2,
+"madde": [
+"20191024-23.pdf",
+"20191024-24.pdf"
+],
+"ornek": [],
+"sure": 45
+},
+"20191025": {
+"eksik": 0,
+"iz": "e0ca84d7a004",
+"kaynak": 11,
+"madde": [
+"20191025-1.pdf"
+],
+"ornek": [],
+"sure": 9
+},
+"20191102": {
+"eksik": 0,
+"iz": "584e2515a991",
+"kaynak": 10,
+"madde": [
+"20191102-1.pdf"
+],
+"ornek": [],
+"sure": 44
+},
+"20191106": {
+"eksik": 468,
+"iz": "9a4d9edca052",
+"kaynak": 472,
+"madde": [
+"20191106-10.pdf"
+],
+"ornek": [
+"Pl AHMET ALTUN",
+"Pp AHMET BEKMEZCİ",
+"San AHMET BİRİNCİOĞLU",
+"Orhan ŞAHİN",
+"Orman Müdürü Bestami ZABUN",
+"Orman Müdürü Nurettin KIYAS",
+"Orman Müdürü Seyfettin BAYDAR",
+"Orman Müdütü Erol SARAÇOĞULLARI",
+"Orman Müdürlüğüne İbrahim ACAR",
+"Orman Müdürlüğüne Kerim METE",
+"Ayşe GEMİCİ",
+"Serkan TEPE",
+"Serdar AYGÜN",
+"Fatih DAĞLI",
+"Hayrettin ÖZTAŞ"
+],
+"sure": 61
+},
+"20191112": {
+"eksik": 0,
+"iz": "2a38abfac5ec",
+"kaynak": 26,
+"madde": [
+"20191112-10.pdf"
+],
+"ornek": [],
+"sure": 53
+},
+"20191126": {
+"eksik": 0,
+"iz": "0b0660e6d2b1",
+"kaynak": 5,
+"madde": [
+"20191126-3.pdf"
+],
+"ornek": [],
+"sure": 9
+},
+"20191129": {
+"eksik": 0,
+"iz": "ee5a09aff90c",
+"kaynak": 31,
+"madde": [
+"20191129-3.pdf"
+],
+"ornek": [],
+"sure": 48
+},
+"20191207": {
+"eksik": 1,
+"iz": "1681f8dc08d1",
+"kaynak": 16,
+"madde": [
+"20191207-7.pdf"
+],
+"ornek": [
+"Bütçe Başkanlığı İSEDAK"
+],
+"sure": 52
+},
+"20191213": {
+"eksik": 14,
+"iz": "fa8a0b642460",
+"kaynak": 14,
+"madde": [
+"20191213-13.pdf"
+],
+"ornek": [
+"Sabri AKPOLAT",
+"Tahir TURAL",
+"Dr. Hacı Mehmet GÜNAY",
+"Doç. Dr. Berker ÖZKAN",
+"Dr. Muhammed Tayyib KADAK",
+"Murat Halit DURCEYLAN",
+"Hazine Kontrolörleri Meryem KOŞAR",
+"Adem TÜRKYILMAZ",
+"Hazine Kontrolörleri Okan SÜLER",
+"Selçuk Erdal GÜNAL",
+"Tunç ERSEVER",
+"Durmaz BAYRAKTAR",
+"Ekrem DİLER",
+"İzzet GÜVEN"
+],
+"sure": 45
+},
+"20191226": {
+"eksik": 10,
+"iz": "5d8974251c89",
+"kaynak": 28,
+"madde": [
+"20191226-15.pdf"
+],
+"ornek": [
+"Burhan AYAR",
+"Mehmet UYGUN",
+"Murat Halit DURCEYLAN",
+"Muhammet Safa TOPUZ",
+"Adem KESKİN",
+"İsa SERTKAYA",
+"Orman Müdürü Mehmet ERDEMİR",
+"Ahmet Yavuz KARACA",
+"Şahin AYBAL",
+"Burak YILDIZ"
+],
+"sure": 49
+},
+"20191227": {
+"eksik": 0,
+"iz": "7d0809e9933f",
+"kaynak": 1,
+"madde": [
+"20191227-3.pdf",
+"20191227-4.pdf"
+],
+"ornek": [],
+"sure": 46
+}
+},
+"tarih": "2026-12-08"
+}
