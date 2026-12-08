@@ -14,6 +14,7 @@ gibi kalir ve yayin yapilmaz.
 Evren, Gemini ve Karinca betikleri kullanir. cagir(sistem, istem) -> metin: modele tek istek gonderen islev;
 API/kota hatalari cagirana aynen gecer (ozet dosyasini o geri alir).
 """
+import html
 import os
 import re
 import subprocess
@@ -137,6 +138,23 @@ def _atama_kaynagi(tarih, sinir=CAGRI_KARAKTERI):
     return "\n\n".join(parcalar)[:sinir]
 
 
+def kaynaktaki_adlar(hucre, kaynak):
+    """Hucredeki "; " ile ayrilmis adlardan kaynakta gecenler.
+
+    09.12.2026: Uyusmayan tek ad butun satirlarin geri alinmasina yol aciyordu (28.01.2023: 44 ad). Uyusmayan ad
+    ayiklanir, kalanlar eklenir. Adin basindaki unvan ("Prof. Dr.", "Vergi Basmufettisi") kaynakta ayni yazimla
+    gecmiyorsa unvan atilir, ad ve soyad korunur.
+    """
+    sonuc = []
+    for ad in (a.strip() for a in hucre.split(";")):
+        sozcukler = ad.split()
+        while len(sozcukler) > 2 and not dt.ad_kaynakta(" ".join(sozcukler), kaynak) and not sozcukler[1].startswith("("):
+            sozcukler.pop(0)
+        if ad and dt.ad_kaynakta(" ".join(sozcukler), kaynak):
+            sonuc.append(" ".join(sozcukler))
+    return sonuc
+
+
 def atama_tamamla(tarih, metin, cagir):
     """Kaynaktaki atama adlarindan tabloda olmayanlari satir olarak ekler; baska hicbir yere dokunmaz."""
     for tur in range(1, ATAMA_TURU + 1):
@@ -172,20 +190,31 @@ def atama_tamamla(tarih, metin, cagir):
         satirlar = [r for r in re.findall(r"(?is)<tr[^>]*>.*?</tr>", cikti)
                     if len(re.findall(r"(?is)<td[^>]*>", r)) == 4 and "<th" not in r.lower()]
         # Kaynakta gecmeyen ad (OCR'dan "duzeltilmis" ya da uydurma) satirdan cikarilir; tabloda zaten olan atlanir
-        kaynak_kok = dt._kok(dt.kaynak_metni(tarih)[0])
+        kaynak_kok = dt.kaynak_metni(tarih)[0]
         var_olan = {dt._kok(dt.duz(r)) for r in mevcut}
-        temiz = []
+        temiz, atilan = [], 0
         for r in satirlar:
-            hucre = re.findall(r"(?is)<td[^>]*>(.*?)</td>", r)
-            adlar_ = [a.strip() for a in dt.duz(hucre[2]).split(";") if a.strip()]
-            kalan = [a for a in adlar_ if a in ("—", "-") or
-                     all(dt._kok(k) in kaynak_kok for k in re.findall(r"[A-ZÇĞİÖŞÜ]{3,}", a.split("(")[0]))]
-            if not kalan or dt._kok(dt.duz(r)) in var_olan:
+            hucre = [dt.duz(h) for h in re.findall(r"(?is)<td[^>]*>(.*?)</td>", r)]
+            yeni, eski = hucre[2], hucre[1]
+            if not arsiv.BOS_HUCRE.match(yeni):
+                kalan = kaynaktaki_adlar(yeni, kaynak_kok)
+                atilan += len([a for a in yeni.split(";") if a.strip()]) - len(kalan)
+                if not kalan:
+                    continue
+                yeni = "; ".join(kalan)
+            elif arsiv.BOS_HUCRE.match(eski):
+                continue  # kimsenin adi yok
+            if not arsiv.BOS_HUCRE.match(eski) and not dt.ad_kaynakta(eski, kaynak_kok):
+                eski, hucre[3] = "Belirtilmemiş", "—"
+                if arsiv.BOS_HUCRE.match(yeni):
+                    continue
+            r = "<tr>" + "".join("<td>%s</td>" % html.escape(h, quote=False) for h in (hucre[0], eski, yeni, hucre[3])) + "</tr>"
+            if dt._kok(dt.duz(r)) in var_olan:
                 continue
-            if kalan != adlar_:
-                r = r.replace(hucre[2], "; ".join(kalan), 1)
             temiz.append(r)
             var_olan.add(dt._kok(dt.duz(r)))
+        if atilan:
+            print("[%s] kaynakla uyuşmayan %d ad ayıklandı" % (tarih, atilan))
         if not temiz:
             print("[%s] atama tamamlama: yeni satır gelmedi" % tarih)
             return metin
@@ -351,8 +380,9 @@ def eksikleri_tamamla(tarih, metin, cagir):
     Dosya donuste bu metni icerir. Cagirma hatasinda (kota, ag) istisna gecer; dosyayi cagiran geri alir.
     """
     metin = metin.replace("\r\n", "\n")
-    if arsiv.atama_eksik(metin, tarih):
-        metin = atama_tamamla(tarih, metin, cagir)
+    # 09.12.2026: atama_eksik'e bakilmaz; uzun suren tur kapsam dosyalarini basta okuyup bellekte tuttugu icin sonradan
+    # eklenen gunler "eksik degil" sanilip atlaniyordu. atama_tamamla zaten kaynaktaki adlara bakar, eksik yoksa cagri yapmaz.
+    metin = atama_tamamla(tarih, metin, cagir)
     metin = madde_tamamla(tarih, metin, cagir)
     metin = ust_tamamla(tarih, metin, cagir)
     _yaz(tarih, metin)

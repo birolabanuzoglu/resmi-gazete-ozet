@@ -80,6 +80,7 @@ ATAMA_SINIRI = 2  # 05.12.2026: eksik atamali gun en cok bu kadar yeniden secili
 # (gorev/tamamla.py). Secim sayaci "parca", secildigi andaki ozet izi "parca_iz". Eski sayaclar (duzeltme,
 # duzeltme2, atama3) gecmis kayittir, secimde kullanilmaz. Gun en cok PARCA_SINIRI kez secilir.
 PARCA_SINIRI = 2
+ATAMA_PARCA_SINIRI = 5  # 09.12.2026: eksik atamali gunler; ilk haklari tamamla.py'deki hatalarla bosa gitmisti
 ATAMALAR_BOLUMU = re.compile(r"<h2>\s*Atamalar\s*</h2>(.*?)(?=<h2|\Z)", re.S | re.I)
 
 
@@ -196,7 +197,8 @@ def duzeltilecekler(veri):
         t = ad[:8]
         if not (ad.endswith(".html") and t.isdigit() and ARALIK_BAS <= t <= DUZELTME_SON):
             continue
-        if veri["gunler"].get(t, {}).get("parca", 0) >= PARCA_SINIRI:
+        hak = veri["gunler"].get(t, {}).get("parca", 0)
+        if hak >= ATAMA_PARCA_SINIRI:
             continue
         try:
             with open(os.path.join(klasor, ad), "rb") as f:
@@ -205,7 +207,7 @@ def duzeltilecekler(veri):
             continue
         if atama_eksik(metin, t):
             atama.append(t)
-        elif okunamaz(metin):
+        elif hak < PARCA_SINIRI and okunamaz(metin):
             (atama if atama_okunamadi(metin) else diger).append(t)
     return atama + diger
 

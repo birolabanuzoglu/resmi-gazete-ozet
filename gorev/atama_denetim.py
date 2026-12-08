@@ -69,7 +69,9 @@ def gun_denetle(t):
     if not os.path.exists(ozet_yolu):
         return {"madde": indirilen, "kaynak": len(adlar), "ozet": False}
     with open(ozet_yolu, "rb") as f:
-        ham = f.read()
+        ham = f.read().replace(b"
+", b"
+")  # iz, depodaki (LF) bayta gore; Windows kopyasi CRLF olabilir
     ozet = ham.decode("utf-8", "replace")
     bolum = re.search(r"(?is)<h2[^>]*>\s*Atamalar.*?</h2>(.*?)(?=<h2|\Z)", ozet)
     govde = denetle._kok(denetle.duz(bolum.group(1))) if bolum else ""

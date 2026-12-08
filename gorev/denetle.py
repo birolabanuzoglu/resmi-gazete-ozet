@@ -173,7 +173,7 @@ UNVAN_KELIMESI = re.compile(r"(?i)m[üu]d[üu]r|yard[ıi]mc|[üu]yeli|[üu]yesi|
                             r"bakanl|hizmet|daire|[şs]ube|kurum|m[üu][şs]avir|uzman|sekreter|temsilci|el[çc]i|vali|kaymakam|"
                             r"rekt[öo]r|dekan|[ıi]l$|il[çc]e|teftis|tefti[şs]|hukuk|merkez|i[şs]leri|[ıi]daresi|ba[şs]")
 LISTE_ADI = re.compile(r"(?m)^\s*\d{1,4}[\s.)|-]+((?:[%s]{2,}\s+){1,3}[%s]{2,})\s*$" % (BUYUK, BUYUK))
-AD_DISI = re.compile(r"^(?:ERDO[GĞ]AN|CUMHURBA[SŞ]KANI|T\.?C\.?|TBMM|KARAR|SAYILI|TAR[İI]HL[İI]|EK[İI]|L[İI]STE|ADI|SOYADI|"
+AD_DISI = re.compile(r"^(?:ATAMA|KARARLARI|ERDO[GĞ]AN|CUMHURBA[SŞ]KANI|T\.?C\.?|TBMM|KARAR|SAYILI|TAR[İI]HL[İI]|EK[İI]|L[İI]STE|ADI|SOYADI|"
                      r"UNVANI|KURUMU|G[ÖO]REV|YER[İI]|S[İI]C[İI]L|NO|SIRA|ANKARA|[İI]STANBUL)$")
 
 
@@ -221,12 +221,13 @@ def kaynak_atama_adlari(tarih):
                 sozcukler.pop(0)
             if not sozcukler:
                 continue
-            adlar.setdefault(_kok(soyad), " ".join(sozcukler) + " " + soyad)
+            # 09.12.2026: anahtar son ad + soyad (once yalniz soyaddi: listedeki ikinci YILMAZ hic aranmiyordu)
+            adlar.setdefault(_kok(sozcukler[-1] + " " + soyad), " ".join(sozcukler) + " " + soyad)
         for m in LISTE_ADI.finditer(metin):
             tam = " ".join(m.group(1).split())
             soyad = tam.split()[-1]
             if not AD_DISI.match(soyad):
-                adlar.setdefault(_kok(soyad), tam)
+                adlar.setdefault(_kok(" ".join(tam.split()[-2:])), tam)
     return list(adlar.items())
 
 
@@ -312,6 +313,13 @@ def kaynak_metni(tarih):
 
 
 KAYNAK_ALT = 1500  # bundan kisa kaynak metniyle adlar denetlenmez (taranmis PDF, eksik indirme)
+
+
+def ad_kaynakta(ad, kaynak):
+    """Tek bir kisi adinin butun sozcukleri (3+ harf) kaynakta geciyor mu; kaynak_dogrula ile ayni olcut."""
+    ad = re.sub(r"[’'`´][^\s;,]*", "", ad.split("(")[0]).strip()
+    kelimeler = re.findall(r"[^\W\d_]{3,}", _kok(ad))
+    return bool(kelimeler) and all(k in kaynak for k in kelimeler)
 
 
 def kaynak_yeterli(tarih):
