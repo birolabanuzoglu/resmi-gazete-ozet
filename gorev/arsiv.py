@@ -125,8 +125,33 @@ def atama_gunleri():
     return _atama_gunleri[0]
 
 
+ATAMA_KAPSAM = os.path.join(KOK, "arsiv", "atama_kapsam")
+_atama_kapsam = []
+
+
+def atama_kapsam():
+    """arsiv/atama_kapsam/<yil>.json (gorev/atama_denetim.py): gun -> kaynakta/ozette eksik ad sayilari."""
+    if not _atama_kapsam:
+        veri = {}
+        if os.path.isdir(ATAMA_KAPSAM):
+            for ad in sorted(os.listdir(ATAMA_KAPSAM)):
+                if ad.endswith(".json"):
+                    try:
+                        with open(os.path.join(ATAMA_KAPSAM, ad), encoding="utf-8") as f:
+                            veri.update(json.load(f).get("gunler", {}))
+                    except (OSError, ValueError):
+                        continue
+        _atama_kapsam.append(veri)
+    return _atama_kapsam[0]
+
+
 def atama_eksik(metin, tarih=None):
     """Ozette atama karari var (madde basligindan ya da fihristten bilinen) ama adlar tabloya (tam) girmemis mi."""
+    # 08.12.2026: kaynakla karsilastirma (atama_denetim) bu ozetin bu hali icin eksik ad bulduysa
+    k = atama_kapsam().get(tarih) if tarih else None
+    if k and k.get("iz") and k.get("iz") == ozet_izi(metin.encode("utf-8")):
+        if k.get("eksik", 0) >= 3 and k.get("eksik", 0) >= 0.1 * max(1, k.get("kaynak", 0)):
+            return True
     fihristte = bool(tarih) and tarih in atama_gunleri()
     if not fihristte and not ATAMA_MADDESI.search(metin):
         return False

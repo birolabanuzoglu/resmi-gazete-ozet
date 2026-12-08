@@ -387,7 +387,12 @@ gösteren kartlar olarak gösterir.
 2. Ardından tek bir tablo; başlık satırı tam olarak
    `<tr><th>Kurum ve görev</th><th>Eski</th><th>Yeni</th><th>Eski görevlinin kaynağı</th></tr>`.
    Her satır bir görevdir. Kararlardaki **bütün** atamaları, kararlardaki sırayla yaz; satır
-   sınırı yoktur (uygulama uzun listeyi kendisi katlar).
+   sınırı yoktur (uygulama uzun listeyi kendisi katlar). Tek kararla ya da ekli listeyle aynı
+   unvana toplu atamada (müfettiş, başmüfettiş, uzman, kurul üyesi listeleri gibi; görev yeri
+   kişiden kişiye değişmiyorsa) kişi başına ayrı satır yazma: karar başına tek satır yaz, `Yeni`
+   hücresine adları listedeki sırayla `; ` ile ayırarak hepsini yaz, `Eski` hücresine
+   `Belirtilmemiş` yaz. Uzun listeler böylece özete sığar; adların hiçbirini atlama. Görev yeri
+   kişiye göre değişen listelerde (kaymakam, il müdürü, bölge müdürü gibi) her görev yine ayrı satırdır.
    - `Kurum ve görev`: kurumu ve görevin adını (unvanı) metindeki gibi, aralarına " · " koyarak
      yaz (`Hazine ve Maliye Bakanlığı · Gelir Politikaları Genel Müdürü`).
    - `Yeni`: o göreve atanan kişinin adı ve soyadı. Vekâleten atamada adın ardına

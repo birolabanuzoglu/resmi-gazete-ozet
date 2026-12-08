@@ -1,0 +1,56 @@
+name: Atama Kapsam Denetimi
+
+# 08.12.2026: Fihristinde ATAMA KARARLARI olan gunlerde yalniz atama maddelerini indirip (OCR dahil) kararlarda
+# gecen adlari ozetteki Atamalar tablosuyla karsilastirir; hicbir LLM API'si kullanmaz. Sonuc
+# arsiv/atama_kapsam/<yil>.json'a yazilir; arsiv.py adlari eksik gunleri duzeltme kuyrugunun basina alir.
+on:
+  workflow_dispatch:
+    inputs:
+      yillar:
+        description: 'Yillar, JSON dizisi (ornek: ["2023","2024"])'
+        required: false
+        default: '["2014","2015","2016","2017","2018","2019","2020","2021","2022","2023","2024","2025","2026"]'
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  denetle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      max-parallel: 4  # Evren turlarina is yeri birakmak ve siteyi yormamak icin
+      matrix:
+        yil: ${{ fromJSON(inputs.yillar) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Bagimliliklari kur
+        run: |
+          pip install requests pypdf openpyxl xlrd
+          sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils tesseract-ocr tesseract-ocr-tur > /dev/null || true
+      - name: Denetle
+        run: python -u gorev/atama_denetim.py "${{ matrix.yil }}"
+      - name: Sonucu ana dala yaz
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          f="arsiv/atama_kapsam/${{ matrix.yil }}.json"
+          [ -f "$f" ] || exit 0
+          cp "$f" /tmp/sonuc.json
+          for i in 1 2 3 4 5 6 7 8; do
+            git fetch -q origin main && git reset -q --hard origin/main
+            mkdir -p arsiv/atama_kapsam && cp /tmp/sonuc.json "$f"
+            git add "$f"
+            git commit -q -m "Atama kapsam denetimi ${{ matrix.yil }}" || exit 0
+            git push -q origin HEAD:main && exit 0
+            sleep $((RANDOM % 20 + 5))
+          done
+          exit 1

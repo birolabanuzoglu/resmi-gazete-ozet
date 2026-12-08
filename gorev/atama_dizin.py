@@ -94,13 +94,18 @@ def uret(kok=None):
             if not gorev or BILGISIZ.search(h[0]) or not h[2] or BOS.match(h[2]):
                 atlanan += 1
                 continue
-            kayit = {"t": t, "n": sayi.group(1) if sayi else "", "k": kurum, "g": gorev, "y": h[2],
-                     "e": "" if BOS.match(h[1] or "-") else h[1], "q": h[3] if len(h) > 3 else ""}
-            if UST.search(gorev):
-                kayit["u"] = 1
-            if dogrulanamadi:
-                kayit["d"] = 1
-            raflar.setdefault(raf_bul(kurum, gorev), []).append(kayit)
+            # 08.12.2026: toplu listeler (ayni unvana cok kisi) tek satirda "; " ile yaziliyor; her kisi ayri kayit olur
+            # ki Atamalar sayfasinda ve aramada tek tek gorunsun. Eski gorevli hucresi bu satirlarda kullanilmaz.
+            adlar = [a.strip() for a in h[2].split(";") if a.strip()] if ";" in h[2] else [h[2]]
+            for ad_ in adlar:
+                kayit = {"t": t, "n": sayi.group(1) if sayi else "", "k": kurum, "g": gorev, "y": ad_,
+                         "e": "" if (len(adlar) > 1 or BOS.match(h[1] or "-")) else h[1],
+                         "q": h[3] if len(h) > 3 else ""}
+                if UST.search(gorev):
+                    kayit["u"] = 1
+                if dogrulanamadi:
+                    kayit["d"] = 1
+                raflar.setdefault(raf_bul(kurum, gorev), []).append(kayit)
     return raflar, atlanan
 
 

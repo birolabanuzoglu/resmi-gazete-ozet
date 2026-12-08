@@ -158,7 +158,72 @@ def denetle(tarih, arsiv):
     uyarilar += u2
     if arsiv:
         uyarilar += bosuna_incelenemedi(ozet, tarih)
+    uyarilar += atama_kapsami_uyarisi(ozet, tarih)
     return hatalar, uyarilar
+
+
+# 08.12.2026: Atamalar tablosu kaynakta gecen adlarin tamamini iceriyor mu (ters yonlu denetim). 20.04.2023'te 35
+# atama kararindan yalnizca 4'u tabloya girmisti (Et ve Sut Kurumu Genel Muduru Mustafa KAYHAN dahil eksik).
+ATAMA_FIILI = re.compile(r"atanm[ıi][sş]t[ıi]r|atanm[ıi][sş]lard[ıi]r|g[öo]revden al[ıi]nm[ıi][sş]|g[öo]revlerinden al[ıi]nm", re.I)
+BUYUK = "A-ZÇĞİÖŞÜÂÎÛ"
+KUCUK = "a-zçğıöşüâîû"
+AD_SOYAD = re.compile(r"\b((?:[%s][%s]+\.?\s+){1,3})([%s]{3,}(?:[ -][%s]{2,})?)\b" % (BUYUK, KUCUK, BUYUK, BUYUK))
+UNVAN_KELIMESI = re.compile(r"(?i)m[üu]d[üu]r|yard[ıi]mc|[üu]yeli|[üu]yesi|kurul|b[öo]lge|genel|ba[sş]kan|m[üu]fetti|e[gğ]itim|"
+                            r"bakanl|hizmet|daire|[şs]ube|kurum|m[üu][şs]avir|uzman|sekreter|temsilci|el[çc]i|vali|kaymakam|"
+                            r"rekt[öo]r|dekan|[ıi]l$|il[çc]e|teftis|tefti[şs]|hukuk|merkez|i[şs]leri|[ıi]daresi|ba[şs]")
+LISTE_ADI = re.compile(r"(?m)^\s*\d{1,4}[\s.)|-]+((?:[%s]{2,}\s+){1,3}[%s]{2,})\s*$" % (BUYUK, BUYUK))
+AD_DISI = re.compile(r"^(?:ERDO[GĞ]AN|CUMHURBA[SŞ]KANI|T\.?C\.?|TBMM|KARAR|SAYILI|TAR[İI]HL[İI]|EK[İI]|L[İI]STE|ADI|SOYADI|"
+                     r"UNVANI|KURUMU|G[ÖO]REV|YER[İI]|S[İI]C[İI]L|NO|SIRA|ANKARA|[İI]STANBUL)$")
+
+
+def kaynak_atama_adlari(tarih):
+    """calisma/<tarih>/ icindeki atama kararlarinda gecen kisi adlari: [(goruntu, soyad_koku)]."""
+    klasor = os.path.join(KOK, "calisma", tarih)
+    if not os.path.isdir(klasor):
+        return []
+    adlar = {}
+    for ad in sorted(os.listdir(klasor)):
+        if not ad.endswith(".txt") or ad.startswith("fihrist"):
+            continue
+        try:
+            with open(os.path.join(klasor, ad), encoding="utf-8", errors="replace") as f:
+                metin = f.read()
+        except OSError:
+            continue
+        if len(ATAMA_FIILI.findall(metin)) < 1 or "Recep Tayyip" not in metin and "CUMHURBAŞKANI" not in metin.upper():
+            continue
+        for m in AD_SOYAD.finditer(metin):
+            ilk, soyad = " ".join(m.group(1).split()), m.group(2).strip()
+            if ilk.startswith(("Recep Tayyip",)) or AD_DISI.match(soyad.split()[0]):
+                continue
+            # Gorunen ad: soyaddan onceki ad sozcukleri (unvan sozcukleri atilir); karsilastirma soyadla yapilir
+            sozcukler = ilk.split()
+            while sozcukler and UNVAN_KELIMESI.search(sozcukler[0]):
+                sozcukler.pop(0)
+            if not sozcukler:
+                continue
+            adlar.setdefault(_kok(soyad), " ".join(sozcukler) + " " + soyad)
+        for m in LISTE_ADI.finditer(metin):
+            tam = " ".join(m.group(1).split())
+            soyad = tam.split()[-1]
+            if not AD_DISI.match(soyad):
+                adlar.setdefault(_kok(soyad), tam)
+    return list(adlar.items())
+
+
+def atama_kapsami_uyarisi(ozet, tarih):
+    """Kaynaktaki atama adlarinin (soyad olarak) Atamalar bolumunde gecmeyenleri; cogu eksikse UYARI."""
+    adlar = kaynak_atama_adlari(tarih)
+    if len(adlar) < 2:
+        return []
+    bolum = re.search(r"(?is)<h2[^>]*>\s*Atamalar.*?</h2>(.*?)(?=<h2|\Z)", ozet)
+    govde = _kok(duz(bolum.group(1))) if bolum else ""
+    eksik = [gorunen for kok, gorunen in adlar if kok not in govde]
+    if len(eksik) < 3 or len(eksik) < 0.1 * len(adlar):
+        return []
+    return ["Atamalar tablosu eksik olabilir: atama kararlarinda gecen %d kisiden %d'i tabloda yok. Kararlari yeniden tara "
+            "ve eksikleri ekle (toplu listelerde adlari tek satirda '; ' ile yaz): %s"
+            % (len(adlar), len(eksik), "; ".join(eksik[:25]))]
 
 
 VERILEN_METIN_ALT = 1500  # bu kadar metni indirilmis maddeye "incelenemedi" yazilmamali
