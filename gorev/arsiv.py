@@ -152,6 +152,20 @@ def atama_kapsam():
     return _atama_kapsam[0]
 
 
+BOS_HUCRE = re.compile(r"(?:belirtilmem|okunamad|—|-|–|$)", re.I)
+
+
+def adsiz_satirlar(govde):
+    """Atamalar tablosunda ne eski ne yeni gorevlinin adi olan satirlar (08.12.2026: 31.12.2021 ve 29 gunde model
+    adlari okuyamayinca "Atama Karari 2021/617 | Belirtilmemis | Belirtilmemis" yazmisti; tablo dolu sayiliyordu)."""
+    sonuc = []
+    for satir in re.findall(r"<tr[^>]*>.*?</tr>", govde, re.S | re.I):
+        hucre = re.findall(r"<td[^>]*>(.*?)</td>", satir, re.S | re.I)
+        if len(hucre) >= 3 and all(BOS_HUCRE.match(re.sub(r"<[^>]+>", "", h).strip()) for h in hucre[1:3]):
+            sonuc.append(satir)
+    return sonuc
+
+
 def atama_eksik(metin, tarih=None):
     """Ozette atama karari var (madde basligindan ya da fihristten bilinen) ama adlar tabloya (tam) girmemis mi."""
     # 08.12.2026: kaynakla karsilastirma (atama_denetim) bu ozetin bu hali icin eksik ad bulduysa
@@ -168,6 +182,8 @@ def atama_eksik(metin, tarih=None):
     govde = m.group(1)
     if not re.search(r"<td", govde, re.I) or okunamaz(govde):
         return True  # tablo yok/bos ya da adlarin bir kismi okunamamis (OCR iyilestirmesiyle yeniden denenir)
+    if 2 * len(adsiz_satirlar(govde)) >= len(re.findall(r"<tr[^>]*>(?=\s*<td)", govde, re.I)):
+        return True  # satirlarin en az yarisinda kimsenin adi yok
     return bool(ATAMA_KISMI.search(re.sub(r"<[^>]+>", " ", govde.split("<table")[0])))
 
 

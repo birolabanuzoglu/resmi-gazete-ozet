@@ -142,7 +142,8 @@ def atama_tamamla(tarih, metin, cagir):
     for tur in range(1, ATAMA_TURU + 1):
         adlar = dt.kaynak_atama_adlari(tarih)
         bolum = ATAMALAR.search(metin)
-        tablo_var = bool(bolum and re.search(r"(?i)<td", bolum.group(2)))
+        adsiz = arsiv.adsiz_satirlar(bolum.group(2)) if bolum else []
+        tablo_var = bool(bolum and len(re.findall(r"(?i)<tr[^>]*>(?=\s*<td)", bolum.group(2))) > len(adsiz))
         govde = dt._kok(dt.duz(bolum.group(2))) if bolum else ""
         eksik = [gorunen for kok, gorunen in adlar if kok not in govde]
         if tablo_var and (len(eksik) < 3 or len(eksik) < 0.1 * max(1, len(adlar))):
@@ -150,7 +151,7 @@ def atama_tamamla(tarih, metin, cagir):
         kaynak = _atama_kaynagi(tarih)
         if not kaynak or not adlar:
             return metin
-        mevcut = re.findall(r"(?is)<tr[^>]*>.*?</tr>", bolum.group(2)) if bolum else []
+        mevcut = [r for r in re.findall(r"(?is)<tr[^>]*>.*?</tr>", bolum.group(2)) if r not in adsiz] if bolum else []
         print("[%s] atama tamamlama %d. tur: kaynakta %d ad, tabloda yok %d" % (tarih, tur, len(adlar), len(eksik)))
         istem = (
             "Aşağıda bir Resmî Gazete sayısının atama kararlarının metni ve özetteki Atamalar tablosunda şu an bulunan "
@@ -191,7 +192,11 @@ def atama_tamamla(tarih, metin, cagir):
         giris = re.search(r"(?is)<p>(.*?)</p>", cikti.split("<tr", 1)[0])
         giris = giris.group(1).strip() if giris and not izli(giris.group(1)) and len(giris.group(1)) < 600 else ""
         if bolum and "</table>" in bolum.group(2):
-            yeni_govde = bolum.group(2).replace("</table>", "\n".join(temiz) + "\n</table>", 1)
+            eski_govde = bolum.group(2)
+            for r in adsiz if not tablo_var else []:  # yalniz karar numarasi yazan adsiz satirlarin yerini adlar alir
+                eski_govde = eski_govde.replace(r, "", 1)
+            yeni_govde = re.sub(r"\n{2,}(?=<tr|</table)", "\n", eski_govde).replace(
+                "</table>", "\n".join(temiz) + "\n</table>", 1)
             # Giris cumlesi ("Bu sayida 4 atama karari var") artik eksik kalir; modelin yeni cumlesiyle degistirilir
             ilk_p = re.search(r"(?is)<p>.*?</p>", yeni_govde.split("<table", 1)[0])
             if giris and ilk_p:
