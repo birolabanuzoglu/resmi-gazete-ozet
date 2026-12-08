@@ -1,0 +1,779 @@
+{
+"gunler": {
+"20180103": {
+"eksik": 0,
+"iz": "92e374b66f48",
+"kaynak": 0,
+"madde": [
+"20180103-12.htm"
+],
+"ornek": [],
+"sure": 5
+},
+"20180111": {
+"eksik": 0,
+"iz": "9b5c8cf2ea62",
+"kaynak": 0,
+"madde": [
+"20180111-10.pdf"
+],
+"ornek": [],
+"sure": 43
+},
+"20180112": {
+"eksik": 0,
+"iz": "b8eaa47fb915",
+"kaynak": 0,
+"madde": [
+"20180112-22.pdf",
+"20180112-23.htm"
+],
+"ornek": [],
+"sure": 45
+},
+"20180119": {
+"eksik": 0,
+"iz": "f058cd50609f",
+"kaynak": 0,
+"madde": [
+"20180119-2.htm"
+],
+"ornek": [],
+"sure": 4
+},
+"20180123": {
+"eksik": 0,
+"iz": "2a396ae4ce7f",
+"kaynak": 0,
+"madde": [
+"20180123-1.pdf",
+"20180123-1.htm"
+],
+"ornek": [],
+"sure": 87
+},
+"20180124": {
+"eksik": 0,
+"iz": "9edd0805e808",
+"kaynak": 0,
+"madde": [
+"20180124-2.htm"
+],
+"ornek": [],
+"sure": 4
+},
+"20180125": {
+"eksik": 0,
+"iz": "c6d6f732f128",
+"kaynak": 0,
+"madde": [
+"20180125-16.htm",
+"20180125-4.pdf"
+],
+"ornek": [],
+"sure": 78
+},
+"20180126": {
+"eksik": 0,
+"iz": "81727664a57c",
+"kaynak": 0,
+"madde": [
+"20180126-7.htm"
+],
+"ornek": [],
+"sure": 4
+},
+"20180203": {
+"eksik": 0,
+"iz": "3da3ba6f740f",
+"kaynak": 0,
+"madde": [
+"20180203-3.htm"
+],
+"ornek": [],
+"sure": 40
+},
+"20180207": {
+"eksik": 0,
+"iz": "6c04cf8ce225",
+"kaynak": 0,
+"madde": [
+"20180207-9.htm"
+],
+"ornek": [],
+"sure": 4
+},
+"20180209": {
+"eksik": 0,
+"iz": "7199ea9c35f5",
+"kaynak": 0,
+"madde": [
+"20180209-9.htm"
+],
+"ornek": [],
+"sure": 40
+},
+"20180210": {
+"eksik": 0,
+"iz": "31ebbee08f96",
+"kaynak": 0,
+"madde": [],
+"ornek": [],
+"sure": 2
+},
+"20180222": {
+"eksik": 0,
+"iz": "707a3318bbc3",
+"kaynak": 0,
+"madde": [
+"20180222-14.htm"
+],
+"ornek": [],
+"sure": 4
+},
+"20180225": {
+"eksik": 0,
+"iz": "d4c240c63683",
+"kaynak": 0,
+"madde": [
+"20180225-3.htm"
+],
+"ornek": [],
+"sure": 39
+},
+"20180310": {
+"eksik": 0,
+"iz": "b32b3c2b99b9",
+"kaynak": 0,
+"madde": [
+"20180310-8.pdf"
+],
+"ornek": [],
+"sure": 6
+},
+"20180313": {
+"eksik": 0,
+"iz": "60796001fc42",
+"kaynak": 0,
+"madde": [
+"20180313-30.htm",
+"20180313-9.pdf",
+"20180313-31.htm"
+],
+"ornek": [],
+"sure": 81
+},
+"20180316": {
+"eksik": 0,
+"iz": "a93e3c09b714",
+"kaynak": 1,
+"madde": [
+"20180316-13.htm",
+"20180316-14.pdf",
+"20180316-27.htm"
+],
+"ornek": [],
+"sure": 46
+},
+"20180328": {
+"eksik": 28,
+"iz": "9708baf506c2",
+"kaynak": 50,
+"madde": [
+"20180328-16.htm",
+"20180328-17.pdf",
+"20180328-18.pdf",
+"20180328-19.pdf",
+"20180328-20.htm"
+],
+"ornek": [
+"Mehmet ŞİMŞEK",
+"Bekir BOZDAĞ",
+"Ömer ÇELİK",
+"Mehmet ÖZHASEKİ",
+"Ahmet Eşref FAKIBABA",
+"Numan KURTULMUŞ",
+"Naci AĞBAL",
+"Vergi Müfettişi İbrahim KAYA",
+"Vergi Başmüfettişliğine Dilşad DERİN",
+"Mücahit CİVRİZ",
+"İlhan HATİPOĞLU",
+"Murat ALAN",
+"Hakkı YAZICI",
+"Sayıştay Savcılığına Yusuf GEZBELİ",
+"Hacı Ömer KARTAL"
+],
+"sure": 92
+},
+"20180329": {
+"eksik": 0,
+"iz": "6ccb85f890ac",
+"kaynak": 0,
+"madde": [
+"20180329-17.htm"
+],
+"ornek": [],
+"sure": 40
+},
+"20180330": {
+"eksik": 0,
+"iz": "2a23d4e2fcf9",
+"kaynak": 0,
+"madde": [
+"20180330-15.htm"
+],
+"ornek": [],
+"sure": 5
+},
+"20180331": {
+"eksik": 0,
+"iz": "621d2e6e6531",
+"kaynak": 0,
+"madde": [
+"20180331-13.htm"
+],
+"ornek": [],
+"sure": 39
+},
+"20180406": {
+"eksik": 6,
+"iz": "467842c529e3",
+"kaynak": 14,
+"madde": [
+"20180406-7.htm"
+],
+"ornek": [
+"Binali YILDIRIM",
+"Mevlüt ÇAVUŞOĞLU",
+"Berat ALBAYRAK",
+"Ahmet Eşref FAKIBABA",
+"Numan KURTULMUŞ",
+"Ahmet ARSLAN"
+],
+"sure": 4
+},
+"20180407": {
+"eksik": 0,
+"iz": "682ba4f7c15d",
+"kaynak": 1,
+"madde": [
+"20180407-11.htm",
+"20180407-2.pdf",
+"20180407-3.pdf"
+],
+"ornek": [],
+"sure": 83
+},
+"20180410": {
+"eksik": 4,
+"iz": "0d757f34b139",
+"kaynak": 12,
+"madde": [
+"20180410-12.htm"
+],
+"ornek": [
+"Binali YILDIRIM",
+"Bekir BOZDAĞ",
+"Berat ALBAYRAK",
+"Nurettin CANİKLİ"
+],
+"sure": 4
+},
+"20180413": {
+"eksik": 0,
+"iz": "470b5cc53c4f",
+"kaynak": 0,
+"madde": [
+"20180413-10.htm"
+],
+"ornek": [],
+"sure": 39
+},
+"20180417": {
+"eksik": 0,
+"iz": "dbc4287460df",
+"kaynak": 0,
+"madde": [
+"20180417-10.pdf"
+],
+"ornek": [],
+"sure": 6
+},
+"20180418": {
+"eksik": 0,
+"iz": "1365e82a7703",
+"kaynak": 0,
+"madde": [
+"20180418-1.htm",
+"20180418-2.pdf"
+],
+"ornek": [],
+"sure": 43
+},
+"20180419": {
+"eksik": 0,
+"iz": "795576e063c7",
+"kaynak": 0,
+"madde": [
+"20180419-2.htm",
+"20180419-3.pdf"
+],
+"ornek": [],
+"sure": 47
+},
+"20180420": {
+"eksik": 0,
+"iz": "393659793409",
+"kaynak": 0,
+"madde": [
+"20180420-1.htm"
+],
+"ornek": [],
+"sure": 40
+},
+"20180427": {
+"eksik": 0,
+"iz": "a1ce8e216e96",
+"kaynak": 0,
+"madde": [
+"20180427-6.pdf"
+],
+"ornek": [],
+"sure": 5
+},
+"20180429": {
+"eksik": 8,
+"iz": "ce8f3c7f9ec6",
+"kaynak": 23,
+"madde": [
+"20180429-7.htm",
+"20180429-8.pdf"
+],
+"ornek": [
+"Binali YILDIRIM",
+"Hakan ÇAVUŞOĞLU",
+"Faruk ÖZLÜ",
+"Jülide SARIEROĞLU",
+"Ahmet Eşref FAKIBABA",
+"Jülide SARLIEROĞLU",
+"Bülent TÜFENKCİ",
+"Numan KURTULMUŞ"
+],
+"sure": 48
+},
+"20180504": {
+"eksik": 0,
+"iz": "306227d5ee9a",
+"kaynak": 0,
+"madde": [
+"20180504-11.htm"
+],
+"ornek": [],
+"sure": 41
+},
+"20180505": {
+"eksik": 0,
+"iz": "afec49307745",
+"kaynak": 0,
+"madde": [
+"20180505-9.htm"
+],
+"ornek": [],
+"sure": 4
+},
+"20180518": {
+"eksik": 0,
+"iz": "62976660c7fe",
+"kaynak": 0,
+"madde": [
+"20180518-5.pdf",
+"20180518-6.htm"
+],
+"ornek": [],
+"sure": 81
+},
+"20180523": {
+"eksik": 0,
+"iz": "90c400fa29ec",
+"kaynak": 0,
+"madde": [
+"20180523-12.htm",
+"20180523-1.pdf"
+],
+"ornek": [],
+"sure": 9
+},
+"20180525": {
+"eksik": 0,
+"iz": "144a30032c5b",
+"kaynak": 3,
+"madde": [
+"20180525-23.htm",
+"20180525-24.htm",
+"20180525-25.htm",
+"20180525-26.pdf",
+"20180525-27.htm"
+],
+"ornek": [],
+"sure": 86
+},
+"20180526": {
+"eksik": 0,
+"iz": "bd6b8024f53d",
+"kaynak": 0,
+"madde": [
+"20180526-4.pdf"
+],
+"ornek": [],
+"sure": 5
+},
+"20180605": {
+"eksik": 0,
+"iz": "79772a95aaaf",
+"kaynak": 0,
+"madde": [
+"20180605-5.pdf",
+"20180605-6.pdf",
+"20180605-7.htm"
+],
+"ornek": [],
+"sure": 86
+},
+"20180614": {
+"eksik": 0,
+"iz": "81982448b3d9",
+"kaynak": 7,
+"madde": [
+"20180614-23.htm",
+"20180614-24.htm",
+"20180614-25.htm",
+"20180614-26.htm",
+"20180614-27.htm",
+"20180614-28.htm",
+"20180614-29.htm",
+"20180614-30.htm",
+"20180614-13.pdf",
+"20180614-14.htm"
+],
+"ornek": [],
+"sure": 132
+},
+"20180620": {
+"eksik": 0,
+"iz": "c7f6f4b474c7",
+"kaynak": 0,
+"madde": [
+"20180620-2.pdf",
+"20180620-3.pdf"
+],
+"ornek": [],
+"sure": 46
+},
+"20180623": {
+"eksik": 0,
+"iz": "6dc22a72b657",
+"kaynak": 0,
+"madde": [
+"20180623-26.pdf",
+"20180623-27.pdf",
+"20180623-28.pdf",
+"20180623-29.pdf",
+"20180623-30.pdf",
+"20180623-31.pdf",
+"20180623-32.pdf",
+"20180623-33.pdf"
+],
+"ornek": [],
+"sure": 122
+},
+"20180624": {
+"eksik": 0,
+"iz": "eed04655d253",
+"kaynak": 0,
+"madde": [
+"20180624-22.htm"
+],
+"ornek": [],
+"sure": 40
+},
+"20180626": {
+"eksik": 0,
+"iz": "aea8ffe827eb",
+"kaynak": 0,
+"madde": [
+"20180626-14.pdf",
+"20180626-15.pdf"
+],
+"ornek": [],
+"sure": 28
+},
+"20180704": {
+"eksik": 27,
+"iz": "94b783c0d8ea",
+"kaynak": 44,
+"madde": [
+"20180704-2.pdf",
+"20180704-3.htm"
+],
+"ornek": [
+"Binali YILDIRIM",
+"Mehmet ŞİMŞEK",
+"Fatma Betül SAYAN KAYA",
+"Suat KENÇ",
+"Jülide SARIEROĞLU",
+"Mustafa ÖZAŞIK",
+"Şükran DOĞAN",
+"Ali AYBEY",
+"Emrah UZAR",
+"Hami AKSOY",
+"Mevlüt ÇAVUŞOĞLU",
+"Ömer SEZGİN",
+"Tuğrul ALPER",
+"Üyeleri Mustafa ÖZDİNGİŞ",
+"Muammer BULUT"
+],
+"sure": 84
+},
+"20180707": {
+"eksik": 0,
+"iz": "38ebc6285615",
+"kaynak": 0,
+"madde": [
+"20180707-3.htm"
+],
+"ornek": [],
+"sure": 4
+},
+"20180708": {
+"eksik": 0,
+"iz": "5d3c33773a3b",
+"kaynak": 0,
+"madde": [
+"20180708-2.pdf"
+],
+"ornek": [],
+"sure": 26
+},
+"20180819": {
+"eksik": 0,
+"iz": "f362a795a2b3",
+"kaynak": 0,
+"madde": [],
+"ornek": [],
+"sure": 22
+},
+"20180901": {
+"eksik": 0,
+"iz": "b6853f2fd8f7",
+"kaynak": 0,
+"madde": [],
+"ornek": [],
+"sure": 22
+},
+"20180915": {
+"eksik": 0,
+"iz": "fed4c33d058d",
+"kaynak": 7,
+"madde": [
+"20180915-11.pdf",
+"20180915-12.pdf",
+"20180915-13.pdf",
+"20180915-14.pdf",
+"20180915-15.pdf",
+"20180915-16.pdf",
+"20180915-17.pdf"
+],
+"ornek": [],
+"sure": 200
+},
+"20181027": {
+"eksik": 6,
+"iz": "dce514b96390",
+"kaynak": 72,
+"madde": [
+"20181027-3.pdf"
+],
+"ornek": [
+"Mülkiye Başmüfettişi Mehmet CEYLAN",
+"Bursa Valisi Mustafa ÇİFTÇİ TBMM",
+"Strateji Yunus SEZER NN",
+"Mehmet Abdulhalim TÜRKKANI",
+"Bülent TEKBIYIKOĞLU",
+"Mustafa Selçuk YAVUZKANAT"
+],
+"sure": 9
+},
+"20181031": {
+"eksik": 0,
+"iz": "373cd21efaa2",
+"kaynak": 0,
+"madde": [
+"20181031-13.pdf"
+],
+"ornek": [],
+"sure": 76
+},
+"20181102": {
+"eksik": 0,
+"iz": "87f3c42754d3",
+"kaynak": 5,
+"madde": [
+"20181102-9.pdf",
+"20181102-10.pdf",
+"20181102-11.pdf",
+"20181102-12.pdf",
+"20181102-13.pdf"
+],
+"ornek": [],
+"sure": 96
+},
+"20181109": {
+"eksik": 0,
+"iz": "6b4ade646cf3",
+"kaynak": 14,
+"madde": [
+"20181109-24.pdf",
+"20181109-25.pdf",
+"20181109-26.pdf",
+"20181109-27.pdf",
+"20181109-28.pdf",
+"20181109-29.pdf",
+"20181109-1.pdf"
+],
+"ornek": [],
+"sure": 202
+},
+"20181120": {
+"eksik": 0,
+"iz": "baa7ec2a4024",
+"kaynak": 23,
+"madde": [
+"20181120-2.pdf",
+"20181120-3.pdf",
+"20181120-4.pdf",
+"20181120-5.pdf"
+],
+"ornek": [],
+"sure": 108
+},
+"20181123": {
+"eksik": 0,
+"iz": "a26c36fe72f7",
+"kaynak": 17,
+"madde": [
+"20181123-7.pdf",
+"20181123-8.pdf",
+"20181123-9.pdf",
+"20181123-10.pdf"
+],
+"ornek": [],
+"sure": 91
+},
+"20181129": {
+"eksik": 19,
+"iz": "91646989c386",
+"kaynak": 19,
+"madde": [
+"20181129-2.pdf",
+"20181129-3.pdf"
+],
+"ornek": [
+"Hüseyin YAZICI",
+"Adnan GAYHAN",
+"Ahmet ÇAPOĞLU",
+"Hilmi GÜL",
+"Gökhan KIRDI",
+"Ayhan GACAR",
+"Kübra DOLAŞ",
+"Sezgi ALPASLAN",
+"Zeynep GÜNER",
+"Yusuf Oğuz DÜNDAR",
+"Hasan ÇAĞLAYANKAYA",
+"Samet DOĞAN",
+"Asuman SALMAN",
+"Fatih DİLER",
+"Reha Bertan GÜNAY"
+],
+"sure": 51
+},
+"20181211": {
+"eksik": 0,
+"iz": "f51febe50732",
+"kaynak": 1,
+"madde": [
+"20181211-13.pdf"
+],
+"ornek": [],
+"sure": 42
+},
+"20181214": {
+"eksik": 0,
+"iz": "b0b1ee77d2ca",
+"kaynak": 4,
+"madde": [
+"20181214-11.pdf",
+"20181214-12.pdf",
+"20181214-13.pdf",
+"20181214-14.pdf"
+],
+"ornek": [],
+"sure": 89
+},
+"20181220": {
+"eksik": 0,
+"iz": "e767ea96c098",
+"kaynak": 45,
+"madde": [
+"20181220-4.pdf",
+"20181220-5.pdf",
+"20181220-6.pdf",
+"20181220-7.pdf"
+],
+"ornek": [],
+"sure": 132
+},
+"20181227": {
+"eksik": 10,
+"iz": "6766984ee3df",
+"kaynak": 116,
+"madde": [
+"20181227-2.pdf",
+"20181227-3.pdf"
+],
+"ornek": [
+"Mehmet Bahattin ATÇI",
+"Ergun GÜNGOR",
+"Emniyet Müdürü Mustafa TOKYAY",
+"Emniyet Müdürlüğüne Saruhan KIZILAY",
+"Prof. Dr. Zeliha KOÇAK TUFAN",
+"Prof. Dr. İlter KUŞ",
+"Prof. Dr. Sami ÖZGÜL",
+"Prof. Dr. Mehmet KUL",
+"Prof. Dr. Kerim GÜNEY",
+"Prof. Dr. Can ÇOĞUN"
+],
+"sure": 42
+},
+"20181228": {
+"eksik": 0,
+"iz": "68a5cb728b4a",
+"kaynak": 9,
+"madde": [
+"20181228-6.pdf"
+],
+"ornek": [],
+"sure": 8
+},
+"20181231": {
+"eksik": 0,
+"iz": "320214abf573",
+"kaynak": 0,
+"madde": [
+"20181231-4.pdf"
+],
+"ornek": [],
+"sure": 42
+}
+},
+"tarih": "2026-12-08"
+}
