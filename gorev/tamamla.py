@@ -1,0 +1,354 @@
+#!/usr/bin/env python3
+"""Yayimlanmis arsiv ozetinin yalnizca eksik parcasini tamamlar (08.12.2026, patronun istegi).
+
+Kural: var olan ozet bastan yazilmaz. Sorun neredeyse yalniz orasi yazilir, sayfanin geri kalani harfi harfine
+kalir:
+  1. Atamalar eksikse: yalniz eksik tablo satirlari eklenir (atama_tamamla).
+  2. "Metni incelenemedi" izli maddeler: yalniz o maddelerin bloklari, kendi belgelerinden yeniden yazilir
+     (madde_tamamla).
+  3. Maddeler tamamlaninca ust bolumlerde (Gunun ozeti, One cikanlar, Yorum) kalan "incelenemedi" cumleleri:
+     yalniz o paragraf ya da liste satiri (ust_tamamla).
+Her adimdan sonra denetim yapilir; adim yeni bir HATA getirirse geri alinir. Hicbir sey duzelmezse ozet oldugu
+gibi kalir ve yayin yapilmaz.
+
+Evren, Gemini ve Karinca betikleri kullanir. cagir(sistem, istem) -> metin: modele tek istek gonderen islev;
+API/kota hatalari cagirana aynen gecer (ozet dosyasini o geri alir).
+"""
+import os
+import re
+import subprocess
+import sys
+import urllib.parse
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import arsiv  # noqa: E402
+import denetle as dt  # noqa: E402
+
+KOK = dt.KOK
+ATAMA_TURU = 4         # atama satirlari icin en cok cagri
+MADDE_CAGRISI = 4      # izli maddeler icin en cok cagri
+CAGRI_KARAKTERI = 110000
+BELGE_KARAKTERI = 60000
+BELGE_ALT = 300        # bundan kisa metinle madde yazilmaz (taranmis PDF, bos sayfa)
+MADDE_BASI = re.compile(r'(?i)(?=<p>\s*(?:<b>\s*)?<a\s+href=)')
+ATAMALAR = re.compile(r"(?is)(<h2[^>]*>\s*Atamalar.*?</h2>)(.*?)(?=<h2|\Z)")
+MADDELER = re.compile(r"(?is)(<h2[^>]*>\s*Maddeler.*?</h2>)(.*?)(?=<h2|\Z)")
+
+
+# --- yayin durumu ------------------------------------------------------------------------------------------
+
+def uzaktaki(tarih):
+    """origin/main'deki ozetin baytlari; yoksa None. Paralel turlar ayni gunu iki kez yayimlamasin diye."""
+    subprocess.run(["git", "-C", KOK, "fetch", "-q", "origin", "main"], capture_output=True)
+    r = subprocess.run(["git", "-C", KOK, "show", "origin/main:ozetler/%s.html" % tarih], capture_output=True)
+    return r.stdout if r.returncode == 0 else None
+
+
+def baskasi_yazdi(tarih, eski_ozet):
+    """Bu calisma surerken baska bir tur gunu yayimladi mi (yeni gun: main'de var; duzeltme: main'deki degisti)."""
+    uzak = uzaktaki(tarih)
+    if eski_ozet is None:
+        return uzak is not None
+    return uzak is not None and uzak.replace(b"\r\n", b"\n") != eski_ozet.replace(b"\r\n", b"\n")
+
+
+# --- yardimcilar -------------------------------------------------------------------------------------------
+
+def _yol(tarih):
+    return os.path.join(KOK, "ozetler", tarih + ".html")
+
+
+def _yaz(tarih, metin):
+    with open(_yol(tarih), "w", encoding="utf-8", newline="\n") as f:
+        f.write(metin)
+
+
+def _hatalar(tarih, metin):
+    _yaz(tarih, metin)
+    return set(dt.denetle(tarih, True)[0])
+
+
+def _kabul(tarih, onceki, aday, ad):
+    """aday metin yeni bir denetim hatasi getirmiyorsa aday, getiriyorsa onceki."""
+    eski = _hatalar(tarih, onceki)
+    yeni = _hatalar(tarih, aday) - eski
+    if yeni:
+        print("[%s] %s denetimden geçmedi, geri alındı: %s" % (tarih, ad, "; ".join(sorted(yeni))[:300]))
+        _yaz(tarih, onceki)
+        return onceki
+    return aday
+
+
+def izli(parca):
+    """Parcada "incelenemedi" izi var mi (karsilastirma tablolari sayilmaz)."""
+    return arsiv.okunamaz(parca)
+
+
+def izli_maddeler(metin):
+    """[(dosya, blok)]: Maddeler bolumunde okunamadi izi tasiyan madde bloklari, sirayla."""
+    m = MADDELER.search(metin)
+    sonuc = []
+    for parca in MADDE_BASI.split(m.group(2)) if m else []:
+        b = re.match(r'(?is)<p>\s*(?:<b>\s*)?<a\s+href="([^"]+)"', parca)
+        if not b:
+            continue
+        blok = re.split(r"(?i)<h[23]", parca, maxsplit=1)[0]  # sonraki grubun basligi bloga girmez
+        if izli(blok):
+            dosya = urllib.parse.unquote(b.group(1)).split("/")[-1].replace(" ", "")
+            sonuc.append((dosya, blok))
+    return sonuc
+
+
+def belge_metni(tarih, dosya):
+    """Maddenin ve eklerinin indirilmis metni (calisma/<tarih>/)."""
+    klasor = os.path.join(KOK, "calisma", tarih)
+    taban = os.path.splitext(dosya)[0]
+    if not re.fullmatch(r"\d{8}(?:M\d+)?-\d+(?:-\d+)?", taban) or not os.path.isdir(klasor):
+        return ""
+    ana, ek = "", []
+    for ad in sorted(os.listdir(klasor)):
+        if not ad.endswith(".txt"):
+            continue
+        govde = re.sub(r"(?:\.(?:pdf|xlsx?|docx?|html?))?\.txt$", "", ad, flags=re.I)
+        if govde != taban and not govde.startswith(taban + "-"):
+            continue
+        with open(os.path.join(klasor, ad), encoding="utf-8", errors="replace") as f:
+            icerik = f.read().strip()
+        if govde == taban:
+            ana += icerik + "\n"
+        elif icerik:
+            ek.append("[EK %s]\n%s" % (ad, icerik))
+    return (ana + "\n".join(ek)).strip()
+
+
+# --- 1. atamalar -------------------------------------------------------------------------------------------
+
+def _atama_kaynagi(tarih, sinir=CAGRI_KARAKTERI):
+    klasor = os.path.join(KOK, "calisma", tarih)
+    parcalar = []
+    for ad in sorted(os.listdir(klasor)) if os.path.isdir(klasor) else []:
+        if not ad.endswith(".txt") or ad.startswith("fihrist"):
+            continue
+        with open(os.path.join(klasor, ad), encoding="utf-8", errors="replace") as f:
+            metin = f.read()
+        metin = dt.atama_hukmu(metin)
+        if metin:
+            parcalar.append("--- DOSYA: %s ---\n%s" % (ad, metin))
+    return "\n\n".join(parcalar)[:sinir]
+
+
+def atama_tamamla(tarih, metin, cagir):
+    """Kaynaktaki atama adlarindan tabloda olmayanlari satir olarak ekler; baska hicbir yere dokunmaz."""
+    for tur in range(1, ATAMA_TURU + 1):
+        adlar = dt.kaynak_atama_adlari(tarih)
+        bolum = ATAMALAR.search(metin)
+        tablo_var = bool(bolum and re.search(r"(?i)<td", bolum.group(2)))
+        govde = dt._kok(dt.duz(bolum.group(2))) if bolum else ""
+        eksik = [gorunen for kok, gorunen in adlar if kok not in govde]
+        if tablo_var and (len(eksik) < 3 or len(eksik) < 0.1 * max(1, len(adlar))):
+            return metin
+        kaynak = _atama_kaynagi(tarih)
+        if not kaynak or not adlar:
+            return metin
+        mevcut = re.findall(r"(?is)<tr[^>]*>.*?</tr>", bolum.group(2)) if bolum else []
+        print("[%s] atama tamamlama %d. tur: kaynakta %d ad, tabloda yok %d" % (tarih, tur, len(adlar), len(eksik)))
+        istem = (
+            "Aşağıda bir Resmî Gazete sayısının atama kararlarının metni ve özetteki Atamalar tablosunda şu an bulunan "
+            "satırlar var. Kararlarda olup tabloda henüz bulunmayan bütün atama, görevden alma ve görev yeri "
+            "değişikliklerini tablo satırı olarak yaz.\n"
+            "KURALLAR: Yalnızca <tr><td>Kurum · görev</td><td>Eski</td><td>Yeni</td><td>Eski görevlinin kaynağı</td></tr> "
+            "satırları yaz; başka hiçbir metin, başlık, açıklama ya da kod bloğu yazma. Adları kararlardaki yazımıyla harfi "
+            "harfine aktar; okuyamadığın adı yazma. Aynı unvana toplu atamada (müfettiş, başmüfettiş, uzman listeleri gibi) "
+            "karar başına tek satır yaz ve Yeni hücresine adları '; ' ile ayırarak listedeki sırayla hepsini yaz; Eski hücresi "
+            "'Belirtilmemiş', kaynak hücresi '—' olsun. Görev yeri kişiye göre değişen atamalarda (kaymakam, il müdürü gibi) "
+            "her görev ayrı satırdır; aynı kararda önceki görevli yazıyorsa Eski hücresine onu ve kaynak hücresine 'Bu karar' "
+            "yaz, yazmıyorsa 'Belirtilmemiş' ve '—'. Tabloda zaten olan satırları tekrar yazma. Satırlardan önce, bu sayıdaki "
+            "bütün atama kararlarının sayısını ve kapsadığı kurumları söyleyen tek cümlelik bir <p>...</p> paragrafı yaz.\n"
+            "Tabloda bulunmayan adlardan örnekler: " + "; ".join(eksik[:40]) + "\n\n"
+            "TABLODAKİ MEVCUT SATIRLAR:\n" + "\n".join(mevcut[-60:]) + "\n\nATAMA KARARLARININ METNİ:\n" + kaynak
+        )
+        cikti = cagir("Resmî Gazete atama kararlarından HTML tablo satırı çıkaran dikkatli bir yardımcısın.", istem)
+        satirlar = [r for r in re.findall(r"(?is)<tr[^>]*>.*?</tr>", cikti)
+                    if len(re.findall(r"(?is)<td[^>]*>", r)) == 4 and "<th" not in r.lower()]
+        # Kaynakta gecmeyen ad (OCR'dan "duzeltilmis" ya da uydurma) satirdan cikarilir; tabloda zaten olan atlanir
+        kaynak_kok = dt._kok(dt.kaynak_metni(tarih)[0])
+        var_olan = {dt._kok(dt.duz(r)) for r in mevcut}
+        temiz = []
+        for r in satirlar:
+            hucre = re.findall(r"(?is)<td[^>]*>(.*?)</td>", r)
+            adlar_ = [a.strip() for a in dt.duz(hucre[2]).split(";") if a.strip()]
+            kalan = [a for a in adlar_ if a in ("—", "-") or
+                     all(dt._kok(k) in kaynak_kok for k in re.findall(r"[A-ZÇĞİÖŞÜ]{3,}", a.split("(")[0]))]
+            if not kalan or dt._kok(dt.duz(r)) in var_olan:
+                continue
+            if kalan != adlar_:
+                r = r.replace(hucre[2], "; ".join(kalan), 1)
+            temiz.append(r)
+            var_olan.add(dt._kok(dt.duz(r)))
+        if not temiz:
+            print("[%s] atama tamamlama: yeni satır gelmedi" % tarih)
+            return metin
+        giris = re.search(r"(?is)<p>(.*?)</p>", cikti.split("<tr", 1)[0])
+        giris = giris.group(1).strip() if giris and not izli(giris.group(1)) and len(giris.group(1)) < 600 else ""
+        if bolum and "</table>" in bolum.group(2):
+            yeni_govde = bolum.group(2).replace("</table>", "\n".join(temiz) + "\n</table>", 1)
+            # Giris cumlesi ("Bu sayida 4 atama karari var") artik eksik kalir; modelin yeni cumlesiyle degistirilir
+            ilk_p = re.search(r"(?is)<p>.*?</p>", yeni_govde.split("<table", 1)[0])
+            if giris and ilk_p:
+                yeni_govde = yeni_govde.replace(ilk_p.group(0), "<p>" + giris + "</p>", 1)
+        else:
+            baslik = "<tr>" + "".join("<th>%s</th>" % b for b in dt.ATAMA_BASLIGI) + "</tr>"
+            yeni_govde = ("\n<p>" + (giris or "Bu sayıdaki atama kararlarının görev ve adları aşağıdaki tablodadır.")
+                          + "</p>\n<table>\n" + baslik + "\n" + "\n".join(temiz) + "\n</table>\n\n")
+        if bolum:
+            aday = metin[:bolum.start(2)] + yeni_govde + metin[bolum.end(2):]
+        else:
+            m = MADDELER.search(metin)
+            if not m:
+                return metin
+            aday = metin[:m.start()] + "<h2>Atamalar</h2>" + yeni_govde + metin[m.start():]
+        sonuc = _kabul(tarih, metin, aday, "atama satırları")
+        if sonuc == metin:
+            return metin
+        print("[%s] atama tamamlama: %d satır eklendi" % (tarih, len(temiz)))
+        metin = sonuc
+    return metin
+
+
+# --- 2. maddeler -------------------------------------------------------------------------------------------
+
+def _blok_gecerli(dosya, blok, kaynak):
+    """Modelin yazdigi madde blogu kullanilabilir mi; degilse neden (metin), uygunsa ""."""
+    bas = re.match(r'(?is)\s*<p>\s*<a\s+href="([^"]+)"[^>]*>(.*?)</a>\s*</p>', blok)
+    if not bas or urllib.parse.unquote(bas.group(1)).split("/")[-1].replace(" ", "") != dosya:
+        return "bağlantı paragrafı yok ya da başka maddeye ait"
+    if len(re.findall(r'(?i)<p>\s*(?:<b>\s*)?<a\s+href=', blok)) != 1:
+        return "birden çok madde"
+    etiketler = {e.lower() for e in re.findall(r"<\s*/?\s*([a-zA-Z][a-zA-Z0-9]*)", blok)}
+    if etiketler - {"p", "ul", "li", "b", "i", "mark", "a", "table", "tr", "th", "td"}:
+        return "izin verilmeyen etiket"
+    for e in ("p", "ul", "li", "table", "tr", "td"):
+        if len(re.findall(r"(?i)<%s[\s>]" % e, blok)) != len(re.findall(r"(?i)</%s>" % e, blok)):
+            return "kapanmamış etiket (%s)" % e
+    if izli(blok):
+        return "yine incelenemedi yazıyor"
+    if len(dt.duz(blok[bas.end():])) < 60:
+        return "açıklama çok kısa"
+    duz_kaynak = re.sub(r"\s+", "", kaynak)
+    sayilar = {s for s in re.findall(r"\d[\d./,]*\d", dt.duz(blok[bas.end():])) if len(re.sub(r"\D", "", s)) >= 3}
+    # Tarihler GG.AA.YYYY'ye cevrilebilir; yil kaynakta geciyorsa kabul
+    yok = [s for s in sayilar if s not in duz_kaynak and re.split(r"[./]", s)[-1] not in duz_kaynak]
+    if len(yok) >= 2 and len(yok) > 0.3 * len(sayilar):
+        return "kaynakta olmayan sayılar: " + ", ".join(sorted(yok)[:5])
+    return ""
+
+
+def madde_tamamla(tarih, metin, cagir):
+    """Izli maddelerin bloklarini kendi belgelerinden yeniden yazar; oteki maddeler aynen kalir."""
+    isler, metinsiz = [], []
+    for dosya, blok in izli_maddeler(metin):
+        belge = belge_metni(tarih, dosya)
+        if len(belge) < BELGE_ALT:
+            metinsiz.append(dosya)
+            continue
+        isler.append((dosya, blok, belge))
+    if metinsiz:
+        print("[%s] okunabilir metni olmayan %d maddeye dokunulmadı: %s" % (tarih, len(metinsiz), ", ".join(metinsiz[:8])))
+    if not isler:
+        return metin
+    saglam = [p for p in MADDE_BASI.split(MADDELER.search(metin).group(2))
+              if re.match(r"(?i)<p>\s*<a\s", p) and not izli(p) and "<b>Kurum:" in p]
+    ornek = "\n".join(re.split(r"(?i)<h[23]", p, maxsplit=1)[0].strip()[:1500] for p in saglam[:2])
+    for _ in range(MADDE_CAGRISI):
+        if not isler:
+            break
+        grup, toplam = [], 0
+        while isler and len(grup) < 8 and (not grup or toplam + min(len(isler[0][2]), BELGE_KARAKTERI) <= CAGRI_KARAKTERI):
+            grup.append(isler.pop(0))
+            toplam += min(len(grup[-1][2]), BELGE_KARAKTERI)
+        print("[%s] yalnız şu maddeler yazılıyor: %s" % (tarih, ", ".join(d for d, _, _ in grup)))
+        istem = (
+            "Yayımlanmış bir Resmî Gazete özetinde aşağıdaki maddelerin metni daha önce okunamadığı için eksik kalmış. Her "
+            "madde için sana belgenin metni ve özetteki mevcut hâli veriliyor. Yalnız bu maddelerin bloklarını yeniden yaz.\n"
+            "BİÇİM: Her bloktan önce tek satırda '=== dosya adı ===' yaz, altına HTML bloğunu koy:\n"
+            "<p><a href=\"mevcut bağlantı aynen\">Maddenin resmî başlığı</a></p>\n"
+            "<p><b>Kurum:</b> Kurum adı · <b>Yürürlük:</b> Yayımı tarihinde ya da GG.AA.YYYY</p>\n"
+            "<p>Ne getirdiğini ve kimi etkilediğini sade Türkçeyle anlatan 1-3 cümle.</p>\n"
+            "KURALLAR: Yalnızca verilen metne dayan; tahmin etme, hafızandan ekleme. Rakam, tarih ve adları metindeki gibi yaz. "
+            "Metinde yürürlük maddesi yoksa Yürürlük kısmını yazma. Var olan bir düzenlemeyi değiştiriyorsa ve eski ile yeni hâl "
+            "metinde birlikte veriliyorsa sonuna <table> ile Hüküm, Eski, Yeni sütunlu tablo ekleyebilirsin. Atama kararında "
+            "adları sayma, kapsamı bir cümleyle söyle. 'incelenemedi', 'okunamadı' yazma; metin yarıda kesildiyse yalnızca "
+            "'Özet metnin ilk bölümüne dayanır.' cümlesini ekle. Mevcut blokta doğru olan bilgileri koru. Göreli zaman (bugün, "
+            "yarın) kullanma. Kod bloğu ya da açıklama yazma.\n"
+            + ("\nAYNI ÖZETTEN BİÇİM ÖRNEĞİ:\n" + ornek + "\n" if ornek else "")
+        )
+        for dosya, blok, belge in grup:
+            kesik = belge[:BELGE_KARAKTERI] + ("\n[metin burada kesildi]" if len(belge) > BELGE_KARAKTERI else "")
+            istem += "\n\n##### MADDE %s\nMEVCUT BLOK:\n%s\nBELGENİN METNİ:\n%s" % (dosya, blok.strip(), kesik)
+        cikti = cagir("Resmî Gazete maddelerini yalnızca verilen metne dayanarak özetleyen dikkatli bir yardımcısın.", istem)
+        yeniler = {}
+        parcalar = re.split(r"(?m)^\s*===\s*(\S+)\s*===\s*$", cikti)
+        for ad, govde in zip(parcalar[1::2], parcalar[2::2]):
+            yeniler[ad.strip()] = govde.strip()
+        for dosya, blok, belge in grup:
+            yeni = yeniler.get(dosya, "")
+            neden = _blok_gecerli(dosya, yeni, belge) if yeni else "yanıtta yok"
+            if neden:
+                print("[%s] %s yazılmadı: %s" % (tarih, dosya, neden))
+                continue
+            metin = _kabul(tarih, metin, metin.replace(blok, yeni + "\n\n", 1), dosya)
+    return metin
+
+
+# --- 3. ust bolumler ---------------------------------------------------------------------------------------
+
+def ust_tamamla(tarih, metin, cagir):
+    """Maddeler tamamlandiktan sonra ust bolumlerde kalan "incelenemedi" paragraflari/satirlari."""
+    if izli_maddeler(metin):
+        return metin  # hala okunamayan madde var: cumle dogru, kalsin
+    disi = []
+    for b in re.finditer(r"(?is)<h2[^>]*>(.*?)</h2>(.*?)(?=<h2|\Z)", metin):
+        if re.match(r"(?i)\s*(Maddeler|Atamalar)", b.group(1)):
+            continue
+        disi += [p for p in re.findall(r"(?is)<p>.*?</p>|<li>.*?</li>", b.group(2)) if izli(p)]
+    disi = [p for p in dict.fromkeys(disi) if metin.count(p) == 1][:8]
+    m = MADDELER.search(metin)
+    if not disi or not m:
+        return metin
+    istem = (
+        "Bir Resmî Gazete özetinin üst bölümlerindeki aşağıdaki parçalar bazı maddelerin metninin incelenemediğini söylüyor; "
+        "maddeler sonradan tamamlandı. Her parçayı, yalnızca aşağıdaki Maddeler bölümüne dayanarak, incelenemedi/okunamadı "
+        "ifadesi kalmayacak biçimde yeniden yaz; parçanın doğru olan kısımlarını ve etiketini (<p> ya da <li>) koru. Her "
+        "parçadan önce tek satırda '=== numara ===' yaz. Başka açıklama yazma.\n\n"
+        + "\n\n".join("=== %d ===\n%s" % (i, p) for i, p in enumerate(disi, 1))
+        + "\n\nMADDELER BÖLÜMÜ:\n" + m.group(2)[:60000]
+    )
+    cikti = cagir("Resmî Gazete özetindeki cümleleri verilen bilgiye göre güncelleyen dikkatli bir yardımcısın.", istem)
+    parcalar = re.split(r"(?m)^\s*===\s*(\d+)\s*===\s*$", cikti)
+    for no, govde in zip(parcalar[1::2], parcalar[2::2]):
+        i, govde = int(no), govde.strip()
+        if not 1 <= i <= len(disi):
+            continue
+        etiket = disi[i - 1][1:3].strip(">").lower()
+        if not re.fullmatch(r"(?is)<%s>.*</%s>" % (etiket, etiket), govde) or izli(govde) or len(dt.duz(govde)) < 20 \
+                or len(re.findall(r"(?i)<%s>" % etiket, govde)) != 1 or re.search(r"(?i)<h\d|<table|```", govde):
+            print("[%s] üst bölüm parçası %d kullanılmadı" % (tarih, i))
+            continue
+        metin = _kabul(tarih, metin, metin.replace(disi[i - 1], govde, 1), "üst bölüm parçası")
+    return metin
+
+
+# --- hepsi -------------------------------------------------------------------------------------------------
+
+def eksikleri_tamamla(tarih, metin, cagir):
+    """Ozetin yalniz eksik parcalarini tamamlar; yeni metni dondurur (degisiklik yoksa ayni metin).
+
+    Dosya donuste bu metni icerir. Cagirma hatasinda (kota, ag) istisna gecer; dosyayi cagiran geri alir.
+    """
+    metin = metin.replace("\r\n", "\n")
+    if arsiv.atama_eksik(metin, tarih):
+        metin = atama_tamamla(tarih, metin, cagir)
+    metin = madde_tamamla(tarih, metin, cagir)
+    metin = ust_tamamla(tarih, metin, cagir)
+    _yaz(tarih, metin)
+    return metin

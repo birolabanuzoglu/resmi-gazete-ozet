@@ -6,7 +6,10 @@ bicimde, yeniden eskiye dogru. Ilk asama 90 gunluk deneme (ARALIK_BAS - ARALIK_S
 yalnizca bu dosyada degisir; arsiv rutini betiklere dokunamaz (is akisi reddeder).
 
 Kullanim:
-  python3 gorev/arsiv.py sonraki                    siradaki gunu verir ve denemesini kaydeder
+  python3 gorev/arsiv.py sonraki                    siradaki (ozeti olmayan) gunu verir, denemesini kaydeder
+  python3 gorev/arsiv.py sonraki --parca            ayrica ozeti olup bir parcasi eksik gunleri de verir (DUZELTME
+                                                    satiriyla); yalniz gorev/tamamla.py kullananlar icin: var olan
+                                                    ozet bastan yazilmaz, yalniz eksik parca tamamlanir
   python3 gorev/arsiv.py hata <yyyyMMdd> "<neden>"  o gunu sorunlu olarak kaydeder (atlanir)
   python3 gorev/arsiv.py durum                      ilerleme: yazilan, kalan, sorunlu gunler
 
@@ -73,6 +76,10 @@ IZ_DISI = re.compile(r"önceki metne ulaşılamad\w*"
 # iceren gunler once gelir (patronun 02.12.2026 istegi: gorsel atamalar Atamalar bolumunde gorunsun).
 DUZELTME_SINIRI = 3
 ATAMA_SINIRI = 2  # 05.12.2026: eksik atamali gun en cok bu kadar yeniden secilir (atama3 sayaci)
+# 08.12.2026 (patronun istegi): var olan ozet artik bastan yazilmaz; yalniz eksik parcasi tamamlanir
+# (gorev/tamamla.py). Secim sayaci "parca", secildigi andaki ozet izi "parca_iz". Eski sayaclar (duzeltme,
+# duzeltme2, atama3) gecmis kayittir, secimde kullanilmaz. Gun en cok PARCA_SINIRI kez secilir.
+PARCA_SINIRI = 2
 ATAMALAR_BOLUMU = re.compile(r"<h2>\s*Atamalar\s*</h2>(.*?)(?=<h2|\Z)", re.S | re.I)
 
 
@@ -165,34 +172,24 @@ def atama_eksik(metin, tarih=None):
 
 
 def duzeltilecekler(veri):
-    """Okunamayan madde iceren ve bu turda yeniden yazilmamis arsiv ozetleri: once okunamayan ya da eksik
-    atama icerenler (atama_eksik), sonra digerleri; ikisinde de en yeni basta."""
+    """Bir parcasi eksik arsiv ozetleri (PARCA_SINIRI'na ulasmamis): once okunamayan ya da eksik atama icerenler,
+    sonra okunamayan maddesi olanlar; ikisinde de en yeni basta."""
     klasor = os.path.join(KOK, "ozetler")
     atama, diger = [], []
     for ad in sorted(os.listdir(klasor), reverse=True):
         t = ad[:8]
         if not (ad.endswith(".html") and t.isdigit() and ARALIK_BAS <= t <= DUZELTME_SON):
             continue
-        kayit = veri["gunler"].get(t, {})
+        if veri["gunler"].get(t, {}).get("parca", 0) >= PARCA_SINIRI:
+            continue
         try:
             with open(os.path.join(klasor, ad), "rb") as f:
-                ham = f.read()
+                metin = f.read().decode("utf-8", "replace")
         except OSError:
             continue
-        metin = ham.decode("utf-8", "replace")
         if atama_eksik(metin, t):
-            # Ayri sayac (atama3): 05.12.2026'daki OCR ve girdi iyilestirmelerinden once ikinci turda yeniden
-            # yazilmis gunler de bir sans daha alir.
-            secim = kayit.get("atama3", 0)
-            if secim < ATAMA_SINIRI and not (secim and kayit.get("atama3_iz") != ozet_izi(ham)):
-                atama.append(t)
-            continue
-        secim = kayit.get("duzeltme2", 0)
-        if secim >= DUZELTME_SINIRI:
-            continue
-        if secim and kayit.get("duzeltme2_iz") != ozet_izi(ham):
-            continue  # secildikten sonra yeniden yazildi: bu turda bitti
-        if okunamaz(metin):
+            atama.append(t)
+        elif okunamaz(metin):
             (atama if atama_okunamadi(metin) else diger).append(t)
     return atama + diger
 
@@ -273,7 +270,7 @@ def ana_dal():
     return yayinda, uzak
 
 
-SAYACLAR = ("deneme", "duzeltme", "duzeltme2", "atama3")
+SAYACLAR = ("deneme", "duzeltme", "duzeltme2", "atama3", "parca")
 
 
 def birlestir(gunler_, uzak):
@@ -307,7 +304,7 @@ def mesgul(kayit, simdi):
     return simdi - son < datetime.timedelta(minutes=MESGUL_DAKIKA)
 
 
-def sonraki():
+def sonraki(parca=False):
     if False:
         print("GUNLUK_BEKLENIYOR", bugun())
         return
@@ -316,7 +313,7 @@ def sonraki():
     birlestir(veri["gunler"], uzak)
     simdi = datetime.datetime.now(TR)
     kalan = [t for t in gunler() if not ozet_var(t) and t not in yayinda]
-    duzelt = duzeltilecekler(veri)
+    duzelt = duzeltilecekler(veri) if parca else []
     sira = [("duzeltme", duzelt), ("yeni", kalan)]
     if simdi.minute % 2:
         sira.reverse()
@@ -338,9 +335,8 @@ def sonraki():
             if tur == "duzeltme":
                 with open(os.path.join(KOK, "ozetler", t + ".html"), "rb") as f:
                     ham = f.read()
-                sayac = "atama3" if atama_eksik(ham.decode("utf-8", "replace"), t) else "duzeltme2"
-                kayit[sayac] = kayit.get(sayac, 0) + 1
-                kayit[sayac + "_iz"] = ozet_izi(ham)
+                kayit["parca"] = kayit.get("parca", 0) + 1
+                kayit["parca_iz"] = ozet_izi(ham)
             else:
                 kayit["deneme"] = kayit.get("deneme", 0) + 1
             kayit["son"] = datetime.datetime.now(TR).strftime("%Y-%m-%d %H:%M")
@@ -388,14 +384,14 @@ def main():
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     komut = sys.argv[1] if len(sys.argv) > 1 else ""
-    if komut == "sonraki" and len(sys.argv) == 2:
-        sonraki()
+    if komut == "sonraki" and sys.argv[2:] in ([], ["--parca"]):
+        sonraki(parca="--parca" in sys.argv)
     elif komut == "hata" and len(sys.argv) >= 3 and len(sys.argv[2]) == 8 and sys.argv[2].isdigit():
         hata(sys.argv[2], " ".join(sys.argv[3:]))
     elif komut == "durum" and len(sys.argv) == 2:
         rapor()
     else:
-        sys.exit("Kullanim: arsiv.py sonraki | hata <yyyyMMdd> <neden> | durum")
+        sys.exit("Kullanim: arsiv.py sonraki [--parca] | hata <yyyyMMdd> <neden> | durum")
 
 
 if __name__ == "__main__":

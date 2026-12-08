@@ -7,6 +7,8 @@ import time
 from pathlib import Path
 import requests
 
+import tamamla  # yalniz eksik parcayi tamamlar (ayni klasorde)
+
 KOK = Path(__file__).resolve().parent.parent
 TALIMAT_YOLU = KOK / "gorev" / "TALIMAT.md"
 OZETLER_DIZINI = KOK / "ozetler"
@@ -309,7 +311,7 @@ def isaret_satiri(cikti: str) -> str:
 
 def duzeltme_secimi(cikti: str) -> bool:
     """02.12.2026: arsiv.py sonraki ciktisinda DUZELTME satiri varsa gun "Metni incelenemedi" duzeltmesi icin
-    secilmistir: ozeti zaten vardir, atlanmaz, yeniden yazilir."""
+    secilmistir: ozeti zaten vardir; bastan yazilmaz, yalniz eksik parcasi tamamlanir (gorev/tamamla.py)."""
     return any(s.strip().startswith("DUZELTME") for s in (cikti or "").splitlines())
 
 
@@ -363,6 +365,9 @@ def main() -> int:
         "Yanıt olarak yalnızca saf HTML döndür; açıklama veya ```html etiketi yazma."
     )
 
+    def parca_cagir(sis, ist):
+        return karinca_cagir(karinca_key, sis, [{"role": "user", "content": ist}])
+
     tamamlanan = 0
     beklenmeyen = 0
     indirme_hatasi = 0
@@ -378,7 +383,7 @@ def main() -> int:
             print("Tur zaman butcesi (38 dk) doldu; sonraki saatlik tur devam edecek.")
             break
         calistir(["git", "pull", "--rebase", "origin", "main"])
-        _, cikti = calistir([sys.executable, "gorev/arsiv.py", "sonraki"])
+        _, cikti = calistir([sys.executable, "gorev/arsiv.py", "sonraki", "--parca"])
         ilk_satir = isaret_satiri(cikti)
         print(f"\n[arsiv.py] {ilk_satir}")
 
@@ -429,6 +434,35 @@ def main() -> int:
         gun_basarili = False
         for boyut in (85000, 70000, 55000):  # 27.11.2026: 35000'de TALIMAT tek basina siniri asiyor, belge gitmiyordu
             try:
+                # 08.12.2026 (patronun istegi): var olan ozet bastan yazilmaz; yalniz eksik parcasi (atama satirlari, okunamamis
+                # maddeler) tamamlanir. Sonuc alinamazsa eski ozet oldugu gibi kalir.
+                if eski_ozet is not None:
+                    eski_metin = eski_ozet.decode("utf-8", "replace").replace("\r\n", "\n")
+                    yeni_metin = tamamla.eksikleri_tamamla(
+                        tarih, eski_metin, parca_cagir)
+                    if yeni_metin == eski_metin:
+                        geri_al(hedef_html, eski_ozet)
+                        print(f"[{tarih}] eksik parça tamamlanamadı; özet olduğu gibi kaldı")
+                        gun_basarili = True
+                        break
+                    if tamamla.baskasi_yazdi(tarih, eski_ozet):
+                        geri_al(hedef_html, eski_ozet)
+                        print(f"[{tarih}] bu sırada başka bir tur güncelledi; atlandı")
+                        gun_basarili = True
+                        break
+                    yayin_kod, yayin_cikti = calistir([sys.executable, "gorev/yayinla.py", tarih, "main"])
+                    print(f"[yayinla.py {tarih}] kod={yayin_kod}\n{yayin_cikti}")
+                    if yayin_kod != 0:
+                        return 1
+                    tamamlanan += 1
+                    print(f"Bu turda tamamlanan: {tamamlanan}/{hedef_adet} (yalnız eksik parça)")
+                    gun_basarili = True
+                    break
+                if tamamla.baskasi_yazdi(tarih, None):
+                    print(f"[{tarih}] başka bir tur zaten yayımladı; atlandı")
+                    gun_basarili = True
+                    break
+
                 kullanici_metni = metin_icerigi_hazirla(klasor, tarih, talimat, maks_karakter=boyut)
                 mesajlar = [{"role": "user", "content": kullanici_metni}]
                 html_icerik = karinca_cagir(karinca_key, sistem, mesajlar)
@@ -469,6 +503,11 @@ def main() -> int:
                     gun_basarili = True
                     break
 
+                if tamamla.baskasi_yazdi(tarih, None):
+                    hedef_html.unlink(missing_ok=True)
+                    print(f"[{tarih}] bu sırada başka bir tur yayımladı; ikinci kez yayımlanmadı")
+                    gun_basarili = True
+                    break
                 calistir(["git", "pull", "--rebase", "origin", "main"])
                 yayin_kod, yayin_cikti = calistir([sys.executable, "gorev/yayinla.py", tarih, "main"])
                 if yayin_kod != 0:

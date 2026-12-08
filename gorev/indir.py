@@ -474,14 +474,15 @@ def karisik_ocr(yol, metin, ocr=None):
 
 def duzeltme_secildi(tarih):
     """27.11.2026: arsiv.py bu gunu "Metni incelenemedi" duzeltmesi icin sectiyse (yalniz --arsiv kipinde)
-    ozet var olsa da gun yeniden indirilir ve ozet yeniden yazilir. 02.12.2026: ikinci tur ("duzeltme2")."""
+    ozet var olsa da gunun belgeleri yeniden indirilir (08.12.2026: "parca"; yalniz
+    eksik parca yazilir, bkz. gorev/tamamla.py)."""
     if BEKLEME != ARSIV_BEKLEME:
         return False
     import json
     try:
         with open(os.path.join(KOK, "arsiv", "durum.json"), encoding="utf-8") as f:
             kayit = json.load(f).get("gunler", {}).get(tarih, {})
-        return kayit.get("duzeltme", 0) > 0 or kayit.get("duzeltme2", 0) > 0 or kayit.get("atama3", 0) > 0
+        return any(kayit.get(ad, 0) > 0 for ad in ("duzeltme", "duzeltme2", "atama3", "parca"))
     except (OSError, ValueError, AttributeError):
         return False
 

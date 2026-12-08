@@ -116,7 +116,8 @@ def denetle(tarih, arsiv):
     eksik = []
     for ad, metin in sayilar:
         for dosya in dict.fromkeys(FIHRIST_MADDESI.findall(metin)):
-            if dosya.lower() not in ozetteki:
+            # 08.12.2026: yayim yapilmayan gunun duyurusu baska tarihli (2011) olu bir sayfaya baglanir; gunun maddesi degildir
+            if dosya[:8] == tarih and dosya.lower() not in ozetteki:
                 eksik.append(dosya)
         if ad and not re.search(r"(?i)%s\.\s*Mükerrer" % ad[1:], ozet):
             hatalar.append("%s. Mükerrer sayi ozette yok (fihrist-%s)" % (ad[1:], ad))
@@ -176,6 +177,21 @@ AD_DISI = re.compile(r"^(?:ERDO[GĞ]AN|CUMHURBA[SŞ]KANI|T\.?C\.?|TBMM|KARAR|SAY
                      r"UNVANI|KURUMU|G[ÖO]REV|YER[İI]|S[İI]C[İI]L|NO|SIRA|ANKARA|[İI]STANBUL)$")
 
 
+# 08.12.2026: 2018 oncesi musterek kararlarda kalip baskadir: "... Ad SOYAD'in atanmasi, ... uygun gorulmustur. / 2 - Bu
+# Karari ... Bakani yurutur." Bu kararlarda ad yalnizca hukum bolumunde aranir (alttaki bakan imzalari atama degildir).
+ESKI_KARAR = re.compile(r"Karar Say[ıi]s[ıi](.*?)(?=Bu Karar[ıi]|\Z)", re.S | re.I)
+ESKI_FIIL = re.compile(r"(?:atanma(?:s[ıi]|lar[ıi])|al[ıi]nma(?:s[ıi]|lar[ıi])|g[öo]revlendirilme)", re.I)
+
+
+def atama_hukmu(metin):
+    """Atama karari metninin adlarin gectigi kismi; metin atama karari degilse bos."""
+    if ATAMA_FIILI.search(metin):
+        return metin
+    if not re.search(r"ATAMA KARAR", metin) or not re.search(r"uygun g[öo]r[üu]lm[üu][şs]", metin, re.I):
+        return ""
+    return "\n".join(h for h in ESKI_KARAR.findall(metin) if ESKI_FIIL.search(h))
+
+
 def kaynak_atama_adlari(tarih):
     """calisma/<tarih>/ icindeki atama kararlarinda gecen kisi adlari: [(goruntu, soyad_koku)]."""
     klasor = os.path.join(KOK, "calisma", tarih)
@@ -190,7 +206,10 @@ def kaynak_atama_adlari(tarih):
                 metin = f.read()
         except OSError:
             continue
-        if len(ATAMA_FIILI.findall(metin)) < 1 or "Recep Tayyip" not in metin and "CUMHURBAŞKANI" not in metin.upper():
+        if "Recep Tayyip" not in metin and "CUMHURBAŞKANI" not in metin.upper():
+            continue
+        metin = atama_hukmu(metin)
+        if not metin:
             continue
         for m in AD_SOYAD.finditer(metin):
             ilk, soyad = " ".join(m.group(1).split()), m.group(2).strip()

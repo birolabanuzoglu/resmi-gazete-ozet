@@ -7,6 +7,8 @@ import time
 from pathlib import Path
 import requests
 
+import tamamla  # yalniz eksik parcayi tamamlar (ayni klasorde)
+
 KOK = Path(__file__).resolve().parent.parent
 TALIMAT_YOLU = KOK / "gorev" / "TALIMAT.md"
 OZETLER_DIZINI = KOK / "ozetler"
@@ -144,8 +146,8 @@ def icerik_parcalari_hazirla(klasor: Path, tarih: str, talimat: str) -> list[dic
 KOTA_DOLU_MODELLER: set[str] = set()
 
 
-def gemini_cagir(api_key: str, modeller: list[str], icerikler: list[dict]) -> str:
-    sistem = (
+def gemini_cagir(api_key: str, modeller: list[str], icerikler: list[dict], sistem: str = "") -> str:
+    sistem = sistem or (
         "Sen T.C. Resmî Gazete arşiv özetleyicisisin. "
         "Yalnızca verilen o günün belgelerindeki gerçek maddeleri özetle. "
         "TALIMAT.md içindeki şablon örneklerini asla kopyalama. "
@@ -239,7 +241,7 @@ def isaret_satiri(cikti: str) -> str:
 
 def duzeltme_secimi(cikti: str) -> bool:
     """02.12.2026: arsiv.py sonraki ciktisinda DUZELTME satiri varsa gun "Metni incelenemedi" duzeltmesi icin
-    secilmistir: ozeti zaten vardir, atlanmaz, yeniden yazilir."""
+    secilmistir: ozeti zaten vardir; bastan yazilmaz, yalniz eksik parcasi tamamlanir (gorev/tamamla.py)."""
     return any(s.strip().startswith("DUZELTME") for s in (cikti or "").splitlines())
 
 
@@ -274,6 +276,9 @@ def main() -> int:
     talimat = TALIMAT_YOLU.read_text(encoding="utf-8")
     OZETLER_DIZINI.mkdir(parents=True, exist_ok=True)
     modeller = aktif_modelleri_bul(api_key)
+    def parca_cagir(sis, ist):
+        return gemini_cagir(api_key, modeller, [{"role": "user", "parts": [{"text": ist}]}], sis)
+
     tamamlanan = 0
     beklenmeyen = 0
 
@@ -283,7 +288,7 @@ def main() -> int:
             print("Tur zaman butcesi (38 dk) doldu; sonraki saatlik tur devam edecek.")
             break
         calistir(["git", "pull", "--rebase", "origin", "main"])
-        _, cikti = calistir([sys.executable, "gorev/arsiv.py", "sonraki"])
+        _, cikti = calistir([sys.executable, "gorev/arsiv.py", "sonraki", "--parca"])
         ilk_satir = isaret_satiri(cikti)
         print(f"\n[arsiv.py] {ilk_satir}")
 
@@ -322,6 +327,31 @@ def main() -> int:
         eski_ozet = hedef_html.read_bytes() if duzeltme_secimi(cikti) and hedef_html.exists() else None
 
         try:
+            # 08.12.2026 (patronun istegi): var olan ozet bastan yazilmaz; yalniz eksik parcasi (atama satirlari, okunamamis
+            # maddeler) tamamlanir. Sonuc alinamazsa eski ozet oldugu gibi kalir.
+            if eski_ozet is not None:
+                eski_metin = eski_ozet.decode("utf-8", "replace").replace("\r\n", "\n")
+                yeni_metin = tamamla.eksikleri_tamamla(
+                    tarih, eski_metin, parca_cagir)
+                if yeni_metin == eski_metin:
+                    geri_al(hedef_html, eski_ozet)
+                    print(f"[{tarih}] eksik parça tamamlanamadı; özet olduğu gibi kaldı")
+                    continue
+                if tamamla.baskasi_yazdi(tarih, eski_ozet):
+                    geri_al(hedef_html, eski_ozet)
+                    print(f"[{tarih}] bu sırada başka bir tur güncelledi; atlandı")
+                    continue
+                yayin_kod, yayin_cikti = calistir([sys.executable, "gorev/yayinla.py", tarih, "main"])
+                print(f"[yayinla.py {tarih}] kod={yayin_kod}\n{yayin_cikti}")
+                if yayin_kod != 0:
+                    return 1
+                tamamlanan += 1
+                print(f"Bu turda tamamlanan: {tamamlanan}/{hedef_adet} (yalnız eksik parça)")
+                continue
+            if tamamla.baskasi_yazdi(tarih, None):
+                print(f"[{tarih}] başka bir tur zaten yayımladı; atlandı")
+                continue
+
             ilk_parcalar = icerik_parcalari_hazirla(klasor, tarih, talimat)
             icerikler = [{"role": "user", "parts": ilk_parcalar}]
             html_icerik = gemini_cagir(api_key, modeller, icerikler)
@@ -360,6 +390,10 @@ def main() -> int:
                 print(f"[{tarih}] denetim gecmedi ({hata_satiri[:80]}): gun isaretlenmedi, sonraki turda yeniden denenecek")
                 continue
 
+            if tamamla.baskasi_yazdi(tarih, None):
+                hedef_html.unlink(missing_ok=True)
+                print(f"[{tarih}] bu sırada başka bir tur yayımladı; ikinci kez yayımlanmadı")
+                continue
             yayin_kod, yayin_cikti = calistir([sys.executable, "gorev/yayinla.py", tarih, "main"])
             print(f"[yayinla.py {tarih}] kod={yayin_kod}\n{yayin_cikti}")
             if yayin_kod != 0:
