@@ -216,15 +216,23 @@ def kaynak_isaretle(tarih):
         import denetle
         deger = "tam" if denetle.kaynak_yeterli(tarih) else "kisa"
         yol = os.path.join(KOK, "arsiv", "durum.json")
+        # 08.12.2026: dosya okunamayinca bos kayitla bastan yaziliyordu; 6-8 Aralik'ta butun deneme kayitlari alti
+        # kez silindi. Artik main'deki saglam surumden devam edilir; o da okunamazsa dosyaya dokunulmaz.
+        onarildi = False
         try:
             with open(yol, encoding="utf-8") as f:
                 veri = json.load(f)
-        except (OSError, ValueError):
-            veri = {}
-        if not isinstance(veri, dict) or not isinstance(veri.get("gunler"), dict):
-            veri = {"gunler": {}}
+            if not isinstance(veri["gunler"], dict):
+                raise ValueError("gunler sozluk degil")
+        except (OSError, ValueError, KeyError, TypeError) as hata:
+            print("UYARI durum.json okunamadi, main'deki surum aliniyor:", hata)
+            r = subprocess.run(["git", "-C", KOK, "show", "origin/main:arsiv/durum.json"], capture_output=True)
+            veri = json.loads(r.stdout.decode("utf-8"))  # bozuksa asagidaki except: dosya yazilmaz
+            if not isinstance(veri["gunler"], dict):
+                raise ValueError("main'deki durum.json gecersiz")
+            onarildi = True
         kayit = veri["gunler"].setdefault(tarih, {})
-        if kayit.get("kaynak") == deger:
+        if kayit.get("kaynak") == deger and not onarildi:
             return False
         kayit["kaynak"] = deger
         veri["gunler"] = dict(sorted(veri["gunler"].items(), reverse=True))  # arsiv.durum_yaz ile ayni bicim
