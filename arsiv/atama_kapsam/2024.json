@@ -1,0 +1,704 @@
+{
+"gunler": {
+"20240106": {
+"eksik": 0,
+"iz": "beab0318a88b",
+"kaynak": 3,
+"madde": [
+"20240106-11.pdf"
+],
+"ornek": [],
+"sure": 15
+},
+"20240120": {
+"eksik": 0,
+"iz": "fdf1f113aaea",
+"kaynak": 46,
+"madde": [
+"20240120-1.pdf",
+"20240120-2.pdf"
+],
+"ornek": [],
+"sure": 95
+},
+"20240127": {
+"eksik": 9,
+"iz": "026531593bda",
+"kaynak": 152,
+"madde": [
+"20240127-1.pdf"
+],
+"ornek": [
+"Dersi Elan İbrahim DÜNDAR",
+"Mehmet Gökhan ZENGİN",
+"Mehmet Levent KEPÇELİ",
+"Mehmet PARLAK",
+"Devrek Kaymakamı Onur TİTİZ",
+"Hikmet DENGEŞİK",
+"Aziz MERCAN",
+"Kenan ESKİN",
+"Mehmet KEKLİK"
+],
+"sure": 47
+},
+"20240203": {
+"eksik": 0,
+"iz": "10d795e86f48",
+"kaynak": 2,
+"madde": [
+"20240203-15.pdf"
+],
+"ornek": [],
+"sure": 42
+},
+"20240213": {
+"eksik": 5,
+"iz": "4a4db5b79551",
+"kaynak": 6,
+"madde": [
+"20240213-12.pdf"
+],
+"ornek": [
+"Alper GEZERAVCI",
+"Alper GÜZEL",
+"Mustafa Arif KARABEYOĞLU",
+"Elvan KUZUCU HIDIR",
+"Mustafa Mehmet NEFES"
+],
+"sure": 41
+},
+"20240216": {
+"eksik": 0,
+"iz": "1fb1489d64c3",
+"kaynak": 13,
+"madde": [
+"20240216-1.pdf"
+],
+"ornek": [],
+"sure": 45
+},
+"20240223": {
+"eksik": 29,
+"iz": "9163d29538aa",
+"kaynak": 74,
+"madde": [
+"20240223-16.pdf"
+],
+"ornek": [
+"Hande HACIMAHMUTOĞLU",
+"Ali İmran TURGUT",
+"Mustafa YALINIZ",
+"Uğur ÜLGEN",
+"Sabri İŞBİLEN",
+"Recep KÜÇÜKECE",
+"Ömer Hamidullah Ammar MÜSLÜMANOĞLU",
+"Dr. Ziya SALİHOĞLU",
+"Doç. Dr. Meliha ORHON ERGÜN",
+"Ercan DEMİRYÜREK",
+"Mehmet Ali ÖZEN",
+"Ahmeti ÖZKAYA",
+"Yönetim Kurulu Üyesi KARAVELİ",
+"Muhammed Ali OFLAZ",
+"İsmet KESKİN"
+],
+"sure": 50
+},
+"20240224": {
+"eksik": 0,
+"iz": "9e5c5b290e4d",
+"kaynak": 0,
+"madde": [
+"20240224-2.pdf"
+],
+"ornek": [],
+"sure": 49
+},
+"20240302": {
+"eksik": 0,
+"iz": "4ae61bf291b7",
+"kaynak": 37,
+"madde": [
+"20240302-8.pdf"
+],
+"ornek": [],
+"sure": 45
+},
+"20240305": {
+"eksik": 0,
+"iz": "985bdb7769a9",
+"kaynak": 1,
+"madde": [
+"20240305-1.pdf"
+],
+"ornek": [],
+"sure": 46
+},
+"20240309": {
+"eksik": 0,
+"iz": "af67965fe8c1",
+"kaynak": 24,
+"madde": [
+"20240309-1.pdf"
+],
+"ornek": [],
+"sure": 47
+},
+"20240319": {
+"eksik": 0,
+"iz": "db51ebee8609",
+"kaynak": 6,
+"madde": [
+"20240319-1.pdf"
+],
+"ornek": [],
+"sure": 44
+},
+"20240405": {
+"eksik": 92,
+"iz": "1ffbc4109a83",
+"kaynak": 110,
+"madde": [
+"20240405-10.pdf"
+],
+"ornek": [
+"Pp ALP EREN",
+"Ne Di CEBRAİL ÖDEVCİ",
+"Okan BAL",
+"Emrah KÖLEOĞLU",
+"Şükrü BAYSAL",
+"Mehmet ALP",
+"İbrahim YAROĞLU",
+"Celal TOKALAK",
+"Köksal Buğra ÇELİK",
+"Sebahattin ŞAMCI",
+"Faruk YÜCEGÖK",
+"Rahmi ŞAHİN",
+"Özhan ERDANIŞMAN",
+"Ali Naci KÖSALI",
+"Cihan AKSOY"
+],
+"sure": 9
+},
+"20240406": {
+"eksik": 0,
+"iz": "8ebe363d6907",
+"kaynak": 0,
+"madde": [],
+"ornek": [],
+"sure": 7
+},
+"20240420": {
+"eksik": 13,
+"iz": "60358de7a69b",
+"kaynak": 23,
+"madde": [
+"20240420-34.pdf"
+],
+"ornek": [
+"Ercan SARI",
+"Atilla ÖZKAN",
+"Mustafa Yavuz ÜLKÜM",
+"Birol Baha BAĞ",
+"Burak BÜYÜKKUZUKIRAN",
+"Fatih Tuna TUNASOYLU",
+"Enes KETEN",
+"Emre İLHAN",
+"Turizm Müdürü Mehmet TANIR",
+"Züleyha ALDOĞAN",
+"Cafer ATASEVER",
+"Mahmut KAYNAR",
+"Songül AFŞAR"
+],
+"sure": 53
+},
+"20240511": {
+"eksik": 0,
+"iz": "c41c1765606a",
+"kaynak": 7,
+"madde": [
+"20240511-13.pdf"
+],
+"ornek": [],
+"sure": 42
+},
+"20240517": {
+"eksik": 0,
+"iz": "55d2c3f5da7c",
+"kaynak": 3,
+"madde": [
+"20240517-6.pdf"
+],
+"ornek": [],
+"sure": 44
+},
+"20240518": {
+"eksik": 0,
+"iz": "10a6e823ebd5",
+"kaynak": 41,
+"madde": [
+"20240518-15.pdf"
+],
+"ornek": [],
+"sure": 46
+},
+"20240522": {
+"eksik": 0,
+"iz": "25feb278c240",
+"kaynak": 0,
+"madde": [
+"20240522-7.pdf"
+],
+"ornek": [],
+"sure": 68
+},
+"20240525": {
+"eksik": 6,
+"iz": "1a6e7c348102",
+"kaynak": 25,
+"madde": [
+"20240525-20.pdf"
+],
+"ornek": [
+"Dr. Musa Kazım ARICAN",
+"Prot. Dr. Hakan ÖZKARDEŞ",
+"Dr. Zafer Asım KAPLANCIKLI",
+"Prof. Dr. Ersoy KOCABIÇAK",
+"Dr. Mustafa Ege YAZGAN",
+"Prof. Dr. Şeyma AYDINOĞLU"
+],
+"sure": 12
+},
+"20240528": {
+"eksik": 0,
+"iz": "e250dcbafdf8",
+"kaynak": 15,
+"madde": [
+"20240528-2.pdf"
+],
+"ornek": [],
+"sure": 45
+},
+"20240531": {
+"eksik": 22,
+"iz": "836de2050759",
+"kaynak": 26,
+"madde": [
+"20240531-12.pdf"
+],
+"ornek": [
+"Maliye Müfettişleri Bayram MAVİ",
+"Hanifi PEKDEMİR",
+"Oğuzhan UZUNER",
+"Pınar BİLGEN",
+"Talha KOÇ",
+"Hazine Kontrolörü Meryem KOŞAR",
+"Erdinç YILMAZ",
+"Mustafa BABUR",
+"Yunus Emre ASİL",
+"Emre AKGÜN",
+"Mustafa MERMER",
+"Safa ALAGÖZ",
+"Harun ÜNAL",
+"Esra DURSUN",
+"Sefa KAYA"
+],
+"sure": 46
+},
+"20240601": {
+"eksik": 0,
+"iz": "a3b0567073ae",
+"kaynak": 9,
+"madde": [
+"20240601-14.pdf"
+],
+"ornek": [],
+"sure": 41
+},
+"20240607": {
+"eksik": 0,
+"iz": "e6a811dafc99",
+"kaynak": 9,
+"madde": [
+"20240607-1.pdf"
+],
+"ornek": [],
+"sure": 45
+},
+"20240629": {
+"eksik": 0,
+"iz": "734d67b2811f",
+"kaynak": 0,
+"madde": [
+"20240629-1.pdf"
+],
+"ornek": [],
+"sure": 138
+},
+"20240702": {
+"eksik": 205,
+"iz": "fbb092331305",
+"kaynak": 247,
+"madde": [
+"20240702-12.pdf"
+],
+"ornek": [
+"Ayhan AKPAY",
+"Çubuk Kaymakamı Ali ARIKAN",
+"Bolvadin Kaymakamı Ali GÜLDOĞAN",
+"Torbalı Kaymakamı Ömer ÇİMŞİT",
+"Eğirdir Kaymakamı Taner TENGİR",
+"Şereflikoçhisar Kaymakamı Erdinç DOLU",
+"Kadirli Kaymakamı Ömer BİLGİN",
+"Kayapınar Kaymakamı Ersin TEPELİ",
+"Turhal Kaymakamı Cevat GÜN",
+"Çaycuma Kaymakamı Osman BİLİCİ",
+"Avanos Kaymakamı Furkan DUMAN",
+"Osmancık Kaymakamı Selami KORKUTATA",
+"Gazipaşa Kaymakamı Mesut TABAKCIOĞLU",
+"Ürgüp Kaymakamı Mustafa AKIN",
+"Tavas Kaymakamı Orhan ALTUN"
+],
+"sure": 15
+},
+"20240703": {
+"eksik": 0,
+"iz": "0f38a8ba4ecf",
+"kaynak": 51,
+"madde": [
+"20240703-4.pdf"
+],
+"ornek": [],
+"sure": 32
+},
+"20240710": {
+"eksik": 0,
+"iz": "e5796e95e31d",
+"kaynak": 11,
+"madde": [
+"20240710-1.pdf"
+],
+"ornek": [],
+"sure": 42
+},
+"20240718": {
+"eksik": 0,
+"iz": "4a619d2b3f71",
+"kaynak": 33,
+"madde": [
+"20240718-10.pdf"
+],
+"ornek": [],
+"sure": 48
+},
+"20240726": {
+"eksik": 36,
+"iz": "9b5ff63eba87",
+"kaynak": 71,
+"madde": [
+"20240726-10.pdf"
+],
+"ornek": [
+"Yusuf SEVEN",
+"Serkan Emir ERKMEN",
+"Vildan SATIK",
+"Aybala Yeşim DALKILIÇ",
+"Necran METİN",
+"Fatih Mehmet ÖZVEREN",
+"Feyzullah ÇİFTCİ",
+"Barış UZUNOĞLU",
+"Muhammed Ali GÜNEŞ",
+"Ahmet Volkan ERSOY",
+"Abdi DÖLEK",
+"Sayit YUSUP",
+"Fatih GÜRKAN",
+"Ahmet ÖZDEMİR",
+"Erhan BULUT"
+],
+"sure": 52
+},
+"20240802": {
+"eksik": 6,
+"iz": "2567d4a0a4c9",
+"kaynak": 7,
+"madde": [
+"20240802-14.pdf"
+],
+"ornek": [
+"Ayberk ÖZEŞ",
+"Ahmet ERDAŞ",
+"İbrahim YAZAR",
+"Zekeriyya NANE",
+"Recep ATEŞ",
+"Vedat DİKİCİ"
+],
+"sure": 16
+},
+"20240809": {
+"eksik": 27,
+"iz": "74d53302f7a7",
+"kaynak": 28,
+"madde": [
+"20240809-7.pdf",
+"20240809-6.pdf"
+],
+"ornek": [
+"Jorc. LEVENT ERGÜN",
+"Jors. METİN TOKEL",
+"İrümc. MEHMET YASİN",
+"Tuğc. AYHAN KALENDER",
+"Tuğ. FATİH DAĞLI",
+"Tuğc. LEVENT SABAHATTİN",
+"Tuğ. ERHAN YEŞİL",
+"Uv FCNP",
+"Tuğc. ZEYNEL ABİDİN",
+"İruğ. KAMİL TUMBA",
+"İtuğs. TAMER İLERİ",
+"Be HRK",
+"Oo İMURATKAYA İSTH",
+"Oo İNUMANKIRAL İKM",
+"Sek AHU"
+],
+"sure": 62
+},
+"20240810": {
+"eksik": 0,
+"iz": "306c44df8bcd",
+"kaynak": 25,
+"madde": [
+"20240810-2.pdf"
+],
+"ornek": [],
+"sure": 45
+},
+"20240816": {
+"eksik": 81,
+"iz": "9cfd9f082181",
+"kaynak": 104,
+"madde": [
+"20240816-13.pdf"
+],
+"ornek": [
+"Münir GÜZEL",
+"Aykut TANRIVERDİ",
+"Mustafa ERDEM",
+"Uğur ERTEKİN",
+"Bahittin Murat YAKIN",
+"Veysel YANIK",
+"Selami AKŞİT",
+"Şinasi GÜÇLÜ",
+"Fatih Cemal KİPER",
+"Ayhan AYGÜN",
+"Hasan SEMİZ",
+"Murat EVREN",
+"Ceylan YAMAN",
+"Şevket AVCI",
+"İbrahim KARAKULAK"
+],
+"sure": 56
+},
+"20240907": {
+"eksik": 0,
+"iz": "ce3221f3e7ea",
+"kaynak": 10,
+"madde": [
+"20240907-17.pdf"
+],
+"ornek": [],
+"sure": 12
+},
+"20240919": {
+"eksik": 0,
+"iz": "04157b15b29e",
+"kaynak": 27,
+"madde": [
+"20240919-1.pdf"
+],
+"ornek": [],
+"sure": 52
+},
+"20240921": {
+"eksik": 0,
+"iz": "28aa6c398986",
+"kaynak": 19,
+"madde": [
+"20240921-3.pdf"
+],
+"ornek": [],
+"sure": 47
+},
+"20241004": {
+"eksik": 0,
+"iz": "ca3bf8813ea9",
+"kaynak": 2,
+"madde": [
+"20241004-14.pdf"
+],
+"ornek": [],
+"sure": 48
+},
+"20241005": {
+"eksik": 0,
+"iz": "6847cc5dcb85",
+"kaynak": 27,
+"madde": [
+"20241005-6.pdf"
+],
+"ornek": [],
+"sure": 52
+},
+"20241009": {
+"eksik": 0,
+"iz": "fb1b1adf3e77",
+"kaynak": 0,
+"madde": [
+"20241009-1.pdf"
+],
+"ornek": [],
+"sure": 85
+},
+"20241019": {
+"eksik": 0,
+"iz": "ff5073ef4d4c",
+"kaynak": 59,
+"madde": [
+"20241019-11.pdf"
+],
+"ornek": [],
+"sure": 53
+},
+"20241025": {
+"eksik": 56,
+"iz": "f1f43bc30bca",
+"kaynak": 63,
+"madde": [
+"20241025-4.pdf"
+],
+"ornek": [
+"Adalet Müfettişleri Mikail TORUN",
+"Ahmet Hamdi KASAPOĞLU",
+"Zafer KANDEMİR",
+"Çağlar KÖSE",
+"Gökhan ATEŞ",
+"Naz BAŞARAN",
+"Hayriye KUMAŞCIOĞLU",
+"Ayşe Hilal SAYAN KOYTAK",
+"Hüseyin Barbaros DİCLE",
+"Şebnem İNCESU",
+"Cumhuriyeti Büyükelçiliğine Metin FEYZİOĞLU",
+"Ahmet Yesari EROĞLU",
+"Tolga TURAN",
+"Pivipjr BİROL SAYAN",
+"Gi FATMA OKUR"
+],
+"sure": 53
+},
+"20241103": {
+"eksik": 2,
+"iz": "9642b91843fc",
+"kaynak": 143,
+"madde": [
+"20241103-1.pdf",
+"20241103-3.pdf"
+],
+"ornek": [
+"İzmir Vali Yardımcısı YARGI",
+"Yenişehir Kaymakamı Hasan GÜÇ"
+],
+"sure": 102
+},
+"20241111": {
+"eksik": 0,
+"iz": "71cffdaf4f7d",
+"kaynak": 3,
+"madde": [
+"20241111-7.pdf"
+],
+"ornek": [],
+"sure": 10
+},
+"20241129": {
+"eksik": 0,
+"iz": "e82960f48e5a",
+"kaynak": 11,
+"madde": [
+"20241129-16.pdf",
+"20241129-1.pdf"
+],
+"ornek": [],
+"sure": 99
+},
+"20241206": {
+"eksik": 0,
+"iz": "46de9f1b9c8c",
+"kaynak": 3,
+"madde": [
+"20241206-11.pdf"
+],
+"ornek": [],
+"sure": 50
+},
+"20241207": {
+"eksik": 17,
+"iz": "42069c849389",
+"kaynak": 23,
+"madde": [
+"20241207-4.pdf"
+],
+"ornek": [
+"Mahmut ÇETİNKAYA",
+"Ali ÖMÜT",
+"Seval YILMAZ",
+"Hilal ÜNAL",
+"Selim KÖSE",
+"Emin TÜRKER",
+"Suat DEDE",
+"Serkan ÇÖMEN",
+"Rıdvan TÜRKSEVEN",
+"Oğuzhan ERTUĞRUL",
+"Cumhuriyeti Büyükelçiliğine Gürsel DÖNMEZ",
+"Cumluriyeti Büyükelçiliğine Bekir GEZER",
+"Ayşe Selcan ŞANLI",
+"Volkan ÖSKİPER",
+"Gözde ŞAHİN"
+],
+"sure": 49
+},
+"20241221": {
+"eksik": 0,
+"iz": "7454ce839716",
+"kaynak": 19,
+"madde": [
+"20241221-1.pdf"
+],
+"ornek": [],
+"sure": 50
+},
+"20241228": {
+"eksik": 86,
+"iz": "e54a515a48cb",
+"kaynak": 93,
+"madde": [
+"20241228-20-1.pdf"
+],
+"ornek": [
+"Oğuzhan YAŞAR",
+"İsmal OĞUZ",
+"Murat ÜNAL",
+"Vergi Başmüfettişliğine İrfan SAMSAMA",
+"Vergi Müfettişliğine Eyyüp BAYKARA",
+"Adem SEZER",
+"Mustafa KOÇ",
+"Abdullah KARABOYACI",
+"Turizm Müdürü Kemal GÜRGENCİ",
+"Turizm Müdürü Cemal ALMAZ",
+"Erhan BULUT",
+"Önder ARPACI",
+"Abdullah KODEK",
+"Fevzi KURT",
+"Adnan GÜRBÜZ"
+],
+"sure": 53
+}
+},
+"tarih": "2026-12-08"
+}
