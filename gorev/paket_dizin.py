@@ -18,6 +18,11 @@ kalan yil kaldigi gunden surer, yalniz son gunler gerekiyorsa gerisi hic indiril
 
 Metin, ozetler/<tarih>.html dosyasinin aynisidir (satir sonu LF); UTF-8 bayt sayisi index.json'daki "boyutlar"
 degerine esittir. Uygulama eksik ya da bayat gunu bundan anlar ve tek dosya olarak indirir.
+
+Ilk satirin sonunda 0-3 bosluk olabilir: GitHub (raw) bir dosyanin metin olup olmadigina ilk 2 MB'ina bakarak karar verir;
+kesim iki baytlik bir harfin ("ğ", "ı") ortasina denk gelirse dosyayi ikili sayar ve SIKISTIRMADAN gonderir. 09.12.2026'da
+2014.json bu yuzden 1,1 MB yerine 5,5 MB indi (kural, depodaki buyuk dosyalarin 48 eski surumunde sinandi: 48/48).
+Bosluk icerigi kaydirir, harf bolunmez.
 """
 import gzip
 import json
@@ -27,7 +32,8 @@ import zlib
 
 KLASOR = os.path.join("mevzuat", "paket")
 SURUM = 1
-BASLIK = re.compile(r'"n":(\d+),"b":(\d+),"z":(\d+),"iz":"([0-9a-f]{8})"')
+KESIM = 2 * 1024 * 1024  # GitHub'in metin mi diye baktigi ilk bolum (bkz. yukarida)
+BASLIK =re.compile(r'"n":(\d+),"b":(\d+),"z":(\d+),"iz":"([0-9a-f]{8})"')
 
 
 def _baslik(yol):
@@ -71,9 +77,14 @@ def yaz(kok, izler, boyutlar):
                 satirlar.append(json.dumps([t, f.read()], ensure_ascii=False, separators=(",", ":")))
         govde = ",\n".join(satirlar)
         z = len(gzip.compress(govde.encode("utf-8"), 6))
-        with open(yol, "w", encoding="utf-8", newline="\n") as f:
-            f.write('{"surum":%d,"yil":"%s","n":%d,"b":%d,"z":%d,"iz":"%s","g":[\n%s\n]}\n'
-                    % (SURUM, yil, len(gunler), toplam, z, yil_izi, govde))
+        bas = ('{"surum":%d,"yil":"%s","n":%d,"b":%d,"z":%d,"iz":"%s","g":['
+               % (SURUM, yil, len(gunler), toplam, z, yil_izi)).encode("ascii")
+        veri = bas + ("\n%s\n]}\n" % govde).encode("utf-8")
+        bosluk = 0
+        while _boler(veri, bosluk):
+            bosluk += 1
+        with open(yol, "wb") as f:
+            f.write(bas + b" " * bosluk + veri[len(bas):])
         sonuc[yil] = {"n": len(gunler), "b": toplam, "z": z}
     for ad in os.listdir(klasor):  # gunu kalmayan yilin paketi
         if re.fullmatch(r"\d{4}\.json", ad) and ad[:4] not in yillar:
@@ -81,9 +92,16 @@ def yaz(kok, izler, boyutlar):
     return sonuc
 
 
+def _boler(veri, kayma=0):
+    """[veri]'nin basina [kayma] bosluk eklense KESIM'inci bayt bir harfin ortasina denk gelir mi."""
+    return len(veri) > KESIM and (veri[KESIM - kayma] & 0xC0) == 0x80
+
+
 def _tam(yol):
-    """Paket yarim kalmamis mi (son satir kapanis). Es zamanli gonderimlerin birlestirmesi dosyayi bozmus olabilir."""
+    """Paket yarim kalmamis mi (son satir kapanis) ve GitHub onu metin sayar mi. Es zamanli gonderimlerin birlestirmesi
+    dosyayi bozmus olabilir."""
     with open(yol, "rb") as f:
+        bas = f.read(KESIM + 4096).replace(b"\r\n", b"\n")
         f.seek(0, os.SEEK_END)
         f.seek(max(0, f.tell() - 8))
-        return f.read().replace(b"\r\n", b"\n").endswith(b"\n]}\n")
+        return f.read().replace(b"\r\n", b"\n").endswith(b"\n]}\n") and not _boler(bas)
