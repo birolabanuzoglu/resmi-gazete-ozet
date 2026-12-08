@@ -517,7 +517,8 @@ def atama_tamamla(evren_key: str, tarih: str, html_icerik: str, denetim: str, he
             "karar başına tek satır yaz ve Yeni hücresine adları '; ' ile ayırarak listedeki sırayla hepsini yaz; Eski hücresi "
             "'Belirtilmemiş', kaynak hücresi '—' olsun. Görev yeri kişiye göre değişen atamalarda (kaymakam, il müdürü gibi) "
             "her görev ayrı satırdır; aynı kararda önceki görevli yazıyorsa Eski hücresine onu ve kaynak hücresine 'Bu karar' "
-            "yaz, yazmıyorsa 'Belirtilmemiş' ve '—'. Tabloda zaten olan satırları tekrar yazma.\n"
+            "yaz, yazmıyorsa 'Belirtilmemiş' ve '—'. Tabloda zaten olan satırları tekrar yazma. Satırlardan önce, bu sayıdaki "
+            "bütün atama kararlarının sayısını ve kapsadığı kurumları söyleyen tek cümlelik bir <p>...</p> paragrafı yaz.\n"
             f"Tabloda bulunmayan adlardan örnekler: {'; '.join(eksik[:40])}\n\n"
             "TABLODAKİ MEVCUT SATIRLAR:\n" + "\n".join(mevcut[-60:]) + "\n\nATAMA KARARLARININ METNİ:\n" + kaynak
         )
@@ -552,6 +553,12 @@ def atama_tamamla(evren_key: str, tarih: str, html_icerik: str, denetim: str, he
             return html_icerik, denetim
         if bolum and "</table>" in bolum.group(2):
             yeni_govde = bolum.group(2).replace("</table>", "\n".join(satirlar) + "\n</table>", 1)
+            # Giris cumlesi ("Bu sayida 4 atama karari var") artik eksik kalir; modelin yeni cumlesiyle degistirilir
+            giris = re.search(r"(?is)<p>(.*?)</p>", cikti.split("<tr", 1)[0])
+            ilk_p = re.search(r"(?is)<p>.*?</p>", yeni_govde.split("<table", 1)[0])
+            import arsiv as arsiv_mod
+            if giris and ilk_p and not arsiv_mod.DUZELTME_IZI.search(giris.group(1)) and len(giris.group(1)) < 600:
+                yeni_govde = yeni_govde.replace(ilk_p.group(0), "<p>" + giris.group(1).strip() + "</p>", 1)
         else:
             baslik = "<tr><th>Kurum ve görev</th><th>Eski</th><th>Yeni</th><th>Eski görevlinin kaynağı</th></tr>"
             yeni_govde = ("\n<p>Bu sayıdaki atama kararlarının görev ve adları aşağıdaki tablodadır.</p>\n<table>\n"
@@ -656,7 +663,38 @@ def main() -> int:
         if not klasor.is_absolute():
             klasor = KOK / klasor
 
+        # 08.12.2026: Ozetin tek sorunu eksik atama adlariysa (Atamalar disinda iz yok) sayfa bastan yazilmaz:
+        # mevcut ozet korunur, yalnizca eksik atama satirlari eklenir (atama_tamamla). Elle duzeltilmis ya da
+        # saglam ozetlerin geri kalani boylece degismez. Sonuc alinamazsa tam yeniden yazima gecilir.
+        sadece_atama = False
+        if duzeltme_kipi and eski_ozet:
+            import arsiv as arsiv_mod  # gec yukleme
+            eski_metin = eski_ozet.decode("utf-8", "replace")
+            atamasiz = re.sub(r"(?is)<h2[^>]*>\s*Atamalar.*?(?=<h2)", "", eski_metin)
+            sadece_atama = arsiv_mod.atama_eksik(eski_metin, tarih) and not arsiv_mod.okunamaz(atamasiz)
+
         try:
+            if sadece_atama:
+                print(f"[{tarih}] yalnız Atamalar tamamlanacak (sayfanın geri kalanı korunuyor)")
+                _, denetim = calistir([sys.executable, "gorev/denetle.py", tarih, "--arsiv"])
+                yeni_html, yeni_denetim = (eski_metin, denetim)
+                if "DENETIM_TAMAM" in denetim:
+                    yeni_html, yeni_denetim = atama_tamamla(evren_key, tarih, eski_metin, denetim, hedef_html)
+                if yeni_html != eski_metin and "DENETIM_TAMAM" in yeni_denetim:
+                    calistir(["git", "pull", "--rebase", "origin", "main"])
+                    yayin_kod, yayin_cikti = calistir([sys.executable, "gorev/yayinla.py", tarih, "main"])
+                    if yayin_kod != 0:
+                        calistir(["git", "pull", "--rebase", "origin", "main"])
+                        yayin_kod, yayin_cikti = calistir([sys.executable, "gorev/yayinla.py", tarih, "main"])
+                    print(f"[yayinla.py {tarih}] kod={yayin_kod}\n{yayin_cikti}")
+                    if yayin_kod != 0:
+                        return 1
+                    tamamlanan += 1
+                    print(f"Bu turda tamamlanan: {tamamlanan}/{hedef_adet}")
+                    continue
+                geri_al(hedef_html, eski_ozet)
+                print(f"[{tarih}] Atamalar tamamlanamadı; sayfa baştan yazılacak")
+
             # 05.12.2026: girdi 85 bin karakterdi; TALIMAT tek basina ~37 bin tuttugu icin belgelere ~47 bin
             # kaliyor, uzun belgeler kirpiliyor ve model "incelenemedi" yaziyordu (yeni gunlerin ~%35'i duzeltme
             # kuyruguna giriyordu). Gunluk kota bol (~23 milyon token/hesap); once genis girdi denenir, model
