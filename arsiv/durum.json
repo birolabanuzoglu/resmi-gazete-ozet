@@ -19740,7 +19740,9 @@
    "duzeltme": 1,
    "duzeltme2": 1,
    "kaynak": "tam",
-   "son": "2026-12-06 01:01"
+   "parca": 1,
+   "parca_iz": "ec82eeae669d",
+   "son": "2026-12-08 22:20"
   },
   "20221211": {
    "deneme": 2,
