@@ -19,6 +19,7 @@ import os
 import re
 import subprocess
 import sys
+import zlib
 
 KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -165,10 +166,12 @@ def index_yaz():
         (ad[:-5] for ad in os.listdir(klasor) if re.fullmatch(r"\d{8}\.html", ad)),
         reverse=True,
     )
-    gunler = {}
+    gunler, metin_izleri = {}, {}
     for t in tarihler:
         with open(os.path.join(klasor, t + ".html"), encoding="utf-8") as f:
-            gunler[t] = arama_kaydi(f.read())
+            metin = f.read()
+        gunler[t] = arama_kaydi(metin)
+        metin_izleri[t] = zlib.crc32(metin.encode("utf-8"))  # yil paketleri icin (paket_yaz)
 
     # Aylik parcalar (en yeni ay basta); gunu kalmayan ayin parcasi silinir
     parca_klasor = os.path.join(KOK, "arama")
@@ -188,12 +191,14 @@ def index_yaz():
     arama = os.path.join(KOK, "arama.json")
     json_yaz(arama, {"surum": 2, "kok": KOK_UZUNLUGU, "gunler": {t: gunler[t] for t in tarihler[:ARAMA_GUN]}})
     boyutlar = {t: boyut(os.path.join(klasor, t + ".html")) for t in tarihler}
+    paketler = paket_yaz(metin_izleri, boyutlar)  # 2.8.7: uygulama eski ozetleri gun gun degil yil yil indirir
     with open(os.path.join(KOK, "index.json"), "w", encoding="utf-8", newline="\n") as f:
         json.dump(
             {
                 "guncel": tarihler[0], "tarihler": tarihler, "boyutlar": boyutlar, "arama_boyut": boyut(arama),
                 "arama_parcalari": parcalar,
                 "arsiv_gunleri": [t for t in tarihler if gunler[t].get("arsiv_ozeti")],
+                "paketler": paketler,
             },
             f, separators=(",", ":"),
         )
@@ -244,6 +249,18 @@ def kaynak_isaretle(tarih):
     except Exception as hata:
         print("UYARI kaynak isareti yazilamadi:", hata)
         return False
+
+
+def paket_yaz(izler, boyutlar):
+    """Yıl paketleri (2.8.7; mevzuat/paket/YYYY.json). Hata yayını engellemez: index.json'da paket bilgisi boş kalır, uygulama
+    o zaman günleri tek tek indirir; paketler bir sonraki yayında yeniden yazılır."""
+    try:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import paket_dizin
+        return paket_dizin.yaz(KOK, izler, boyutlar)
+    except Exception as hata:
+        print("UYARI yıl paketleri yazılamadı:", hata)
+        return {}
 
 
 def iliski_yaz():
