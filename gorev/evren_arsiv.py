@@ -472,6 +472,108 @@ def sablon_kopyasi(tarih, html_icerik):
     baslik = m.group(1) if m else ""
     return any(sayi in baslik and tarih != gun for sayi, gun in SABLON_SAYILARI.items())
 
+
+# 08.12.2026: Uzun atama listeleri tek ciktiya sigmiyor (20.04.2023: 35 karar ~190 ad, ozete 4 karar girdi;
+# 29.05.2015: "dosya uzunluk siniri nedeniyle incelenemedi"). Ozet denetimden gectikten sonra kaynaktaki atama
+# adlarinin tabloda olmayanlari icin ayri cagri(lar) yapilir: model yalnizca eksik <tr> satirlarini yazar,
+# satirlar tabloya eklenir. Butun cikti butcesi yalniz satirlara gittigi icin binlerce ad da sigar.
+ATAMA_TAMAMLAMA_TURU = 4
+
+
+def _atama_kaynak_metni(tarih: str, sinir: int = 110000) -> str:
+    klasor = Path("calisma") / tarih
+    parcalar = []
+    for yol in sorted(klasor.glob("*.txt")):
+        if yol.name.startswith("fihrist"):
+            continue
+        metin = yol.read_text(encoding="utf-8", errors="replace")
+        if re.search(r"atanm[ıi][sş]t[ıi]r|atanm[ıi][sş]lard[ıi]r|g[öo]revden al[ıi]nm", metin, re.I):
+            parcalar.append(f"--- DOSYA: {yol.name} ---\n{metin}")
+    birlesik = "\n\n".join(parcalar)
+    return birlesik[:sinir]
+
+
+def atama_tamamla(evren_key: str, tarih: str, html_icerik: str, denetim: str, hedef_html: Path):
+    import denetle as dt  # gec yukleme
+    for tur in range(1, ATAMA_TAMAMLAMA_TURU + 1):
+        adlar = dt.kaynak_atama_adlari(tarih)
+        bolum = re.search(r"(?is)(<h2[^>]*>\s*Atamalar.*?</h2>)(.*?)(?=<h2|\Z)", html_icerik)
+        govde = dt._kok(dt.duz(bolum.group(2))) if bolum else ""
+        eksik = [gorunen for kok, gorunen in adlar if kok not in govde]
+        if len(eksik) < 3 or len(eksik) < 0.1 * max(1, len(adlar)):
+            return html_icerik, denetim
+        kaynak = _atama_kaynak_metni(tarih)
+        if not kaynak:
+            return html_icerik, denetim
+        mevcut = re.findall(r"(?is)<tr[^>]*>.*?</tr>", bolum.group(2)) if bolum else []
+        print(f"[{tarih}] atama tamamlama {tur}. tur: kaynakta {len(adlar)} ad, tabloda yok {len(eksik)}")
+        istem = (
+            "Aşağıda bir Resmî Gazete sayısının atama kararlarının metni ve özetteki Atamalar tablosunda şu an bulunan "
+            "satırlar var. Kararlarda olup tabloda henüz bulunmayan bütün atama, görevden alma ve görev yeri "
+            "değişikliklerini tablo satırı olarak yaz.\n"
+            "KURALLAR: Yalnızca <tr><td>Kurum · görev</td><td>Eski</td><td>Yeni</td><td>Eski görevlinin kaynağı</td></tr> "
+            "satırları yaz; başka hiçbir metin, başlık, açıklama ya da kod bloğu yazma. Adları kararlardaki yazımıyla harfi "
+            "harfine aktar; okuyamadığın adı yazma. Aynı unvana toplu atamada (müfettiş, başmüfettiş, uzman listeleri gibi) "
+            "karar başına tek satır yaz ve Yeni hücresine adları '; ' ile ayırarak listedeki sırayla hepsini yaz; Eski hücresi "
+            "'Belirtilmemiş', kaynak hücresi '—' olsun. Görev yeri kişiye göre değişen atamalarda (kaymakam, il müdürü gibi) "
+            "her görev ayrı satırdır; aynı kararda önceki görevli yazıyorsa Eski hücresine onu ve kaynak hücresine 'Bu karar' "
+            "yaz, yazmıyorsa 'Belirtilmemiş' ve '—'. Tabloda zaten olan satırları tekrar yazma.\n"
+            f"Tabloda bulunmayan adlardan örnekler: {'; '.join(eksik[:40])}\n\n"
+            "TABLODAKİ MEVCUT SATIRLAR:\n" + "\n".join(mevcut[-60:]) + "\n\nATAMA KARARLARININ METNİ:\n" + kaynak
+        )
+        mesajlar = [
+            {"role": "system", "content": "Resmî Gazete atama kararlarından HTML tablo satırı çıkaran dikkatli bir yardımcısın."},
+            {"role": "user", "content": istem},
+        ]
+        try:
+            cikti = evren_cagir(evren_key, mesajlar)
+        except GeciciApiHatasi as exc:
+            print(f"[{tarih}] atama tamamlama atlandı: {str(exc)[:120]}")
+            return html_icerik, denetim
+        satirlar = [r for r in re.findall(r"(?is)<tr[^>]*>.*?</tr>", cikti)
+                    if len(re.findall(r"(?is)<td[^>]*>", r)) == 4 and "<th" not in r.lower()]
+        # Kaynakta gecmeyen ad (OCR'dan "duzeltilmis" ya da uydurma) satirdan cikarilir; tabloda zaten olan atlanir
+        kaynak_kok = dt._kok(dt.kaynak_metni(tarih)[0])
+        var_olan = {dt._kok(dt.duz(r)) for r in mevcut}
+        temiz = []
+        for r in satirlar:
+            hucre = re.findall(r"(?is)<td[^>]*>(.*?)</td>", r)
+            adlar_ = [a.strip() for a in dt.duz(hucre[2]).split(";") if a.strip()]
+            kalan = [a for a in adlar_ if a in ("—", "-") or
+                     all(dt._kok(k) in kaynak_kok for k in re.findall(r"[A-ZÇĞİÖŞÜ]{3,}", a.split("(")[0]))]
+            if not kalan or dt._kok(dt.duz(r)) in var_olan:
+                continue
+            if kalan != adlar_:
+                r = r.replace(hucre[2], "; ".join(kalan), 1)
+            temiz.append(r)
+        satirlar = temiz
+        if not satirlar:
+            print(f"[{tarih}] atama tamamlama: yeni satır gelmedi")
+            return html_icerik, denetim
+        if bolum and "</table>" in bolum.group(2):
+            yeni_govde = bolum.group(2).replace("</table>", "\n".join(satirlar) + "\n</table>", 1)
+        else:
+            baslik = "<tr><th>Kurum ve görev</th><th>Eski</th><th>Yeni</th><th>Eski görevlinin kaynağı</th></tr>"
+            yeni_govde = ("\n<p>Bu sayıdaki atama kararlarının görev ve adları aşağıdaki tablodadır.</p>\n<table>\n"
+                          + baslik + "\n" + "\n".join(satirlar) + "\n</table>\n\n")
+        if bolum:
+            aday = html_icerik[:bolum.start(2)] + yeni_govde + html_icerik[bolum.end(2):]
+        else:
+            i = html_icerik.find("<h2>Maddeler</h2>")
+            if i < 0:
+                return html_icerik, denetim
+            aday = html_icerik[:i] + "<h2>Atamalar</h2>" + yeni_govde + html_icerik[i:]
+        hedef_html.write_text(aday, encoding="utf-8")
+        _, yeni_denetim = calistir([sys.executable, "gorev/denetle.py", tarih, "--arsiv"])
+        if "DENETIM_TAMAM" not in yeni_denetim:
+            # Uydurma ad ya da bozuk yapi: eklenen satirlar geri alinir
+            print(f"[{tarih}] atama tamamlama satırları denetimden geçmedi, geri alındı:\n{yeni_denetim[:400]}")
+            hedef_html.write_text(html_icerik, encoding="utf-8")
+            return html_icerik, denetim
+        print(f"[{tarih}] atama tamamlama: {len(satirlar)} satır eklendi")
+        html_icerik, denetim = aday, yeni_denetim
+    return html_icerik, denetim
+
 def main() -> int:
     # 01.12.2026: 1 Aralik tarih korumasi kullanicinin istegiyle kaldirildi.
     evren_key = os.environ.get("EVREN_API_KEY", "").strip()
@@ -614,6 +716,9 @@ def main() -> int:
                 print(f"[denetle.py {duzeltme + 1}. tur {tarih}]\n{denetim}")
                 if not duzeltme_kipi:
                     html_icerik, denetim = fihrist_onar(tarih, html_icerik, denetim, hedef_html)
+
+            if "DENETIM_TAMAM" in denetim:
+                html_icerik, denetim = atama_tamamla(evren_key, tarih, html_icerik, denetim, hedef_html)
 
             if "DENETIM_TAMAM" not in denetim:
                 geri_al(hedef_html, eski_ozet)
