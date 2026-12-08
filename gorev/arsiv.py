@@ -25,6 +25,7 @@ olarak gorunur. Elle bakildiktan sonra durum.json'dan silinirse yeniden denenir.
 import datetime
 import hashlib
 import json
+import random
 import os
 import re
 import sys
@@ -49,6 +50,7 @@ TR = datetime.timezone(datetime.timedelta(hours=3))
 # istedi). Her secimden once main'deki yayin ve deneme kayitlarina bakilir; baska bir calismanin
 # son MESGUL_DAKIKA icinde sectigi (ve henuz yayimlamadigi) gun atlanir.
 MESGUL_DAKIKA = 40
+ADAY_SAYISI = 25  # 08.12.2026: secimde rastgele secilen ilk uygun gun sayisi (paralel cakismayi azaltir)
 # 27.11.2026: "Metni incelenemedi" duzeltmesi. Okunamayan madde iceren arsiv ozeti (ARALIK_BAS -
 # DUZELTME_SON) bir kez yeniden yazilir; durum.json'da gunun kaydina "duzeltme": 1 yazilir. Yeni gunler
 # ve duzeltmeler sirayla secilir (dakikanin tek/ciftine gore once biri; o bos ise oteki).
@@ -246,12 +248,27 @@ def ana_dal():
     return yayinda, uzak
 
 
+SAYACLAR = ("deneme", "duzeltme", "duzeltme2", "atama3")
+
+
 def birlestir(gunler_, uzak):
-    """Iki deneme kaydini birlestirir: her gun icin daha yeni (son, deneme) olan kalir."""
+    """Iki deneme kaydini birlestirir: her gun icin daha yeni (son, deneme) olan kalir.
+
+    08.12.2026: sayaclar (deneme, duzeltme, duzeltme2, atama3) iki kayittan buyugu alinarak korunur. Paralel 13 tur
+    eski kopya uzerinden yazinca sayaclar geri dusuyor, ayni gun sinira hic ulasmadan defalarca yeniden yaziliyordu
+    (20220915, 5-8 Aralik arasinda 15 kez).
+    """
     for t, k in uzak.items():
         y = gunler_.get(t)
-        if y is None or (k.get("son", ""), k.get("deneme", 0)) > (y.get("son", ""), y.get("deneme", 0)):
+        if y is None:
             gunler_[t] = k
+            continue
+        yeni = dict(k) if (k.get("son", ""), k.get("deneme", 0)) > (y.get("son", ""), y.get("deneme", 0)) else dict(y)
+        for ad in SAYACLAR:
+            enbuyuk = max(k.get(ad, 0), y.get(ad, 0))
+            if enbuyuk:
+                yeni[ad] = enbuyuk
+        gunler_[t] = yeni
 
 
 def mesgul(kayit, simdi):
@@ -279,11 +296,20 @@ def sonraki():
     if simdi.minute % 2:
         sira.reverse()
     for tur, liste in sira:
+        # 08.12.2026: 13 paralel tur ayni dakikada listenin basindaki ayni gunu seciyordu (7 Aralik'ta 668 yayinin
+        # yalnizca 332'si farkli gundu). Uygun ilk ADAY_SAYISI gunden biri rastgele secilir; oncelik sirasi korunur.
+        adaylar = []
         for t in liste:
             kayit = veri["gunler"].get(t, {})
             if mesgul(kayit, simdi) or (tur == "yeni" and (kayit.get("deneme", 0) >= YENI_DENEME_SINIRI
                                                          or (kayit.get("hata") and kayit.get("deneme", 0) >= DENEME_SINIRI))):
                 continue
+            adaylar.append(t)
+            if len(adaylar) >= ADAY_SAYISI:
+                break
+        if adaylar:
+            t = random.choice(adaylar)
+            kayit = veri["gunler"].get(t, {})
             if tur == "duzeltme":
                 with open(os.path.join(KOK, "ozetler", t + ".html"), "rb") as f:
                     ham = f.read()
