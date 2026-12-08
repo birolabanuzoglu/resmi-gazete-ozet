@@ -154,14 +154,19 @@
 "sure": 3
 },
 "20170224": {
-"eksik": 0,
+"eksik": 4,
 "iz": "27f740caadaf",
-"kaynak": 0,
+"kaynak": 8,
 "madde": [
 "20170224-7.pdf",
 "20170224-8.pdf"
 ],
-"ornek": [],
+"ornek": [
+"Hayvancılık Müdürü Necmi ÇELİK",
+"Mehmet Emin GÜVEN",
+"Volkan Mutlu COŞKUN",
+"Serkan IŞIK"
+],
 "sure": 10
 },
 "20170310": {
@@ -213,15 +218,17 @@
 "sure": 1
 },
 "20170323": {
-"eksik": 0,
+"eksik": 1,
 "iz": "7f08d94ff26e",
-"kaynak": 0,
+"kaynak": 4,
 "madde": [
 "20170323-17.pdf",
 "20170323-18.pdf",
 "20170323-19.pdf"
 ],
-"ornek": [],
+"ornek": [
+"Binali YILDIRIM"
+],
 "sure": 12
 },
 "20170325": {
@@ -413,34 +420,48 @@
 "sure": 2
 },
 "20170620": {
-"eksik": 0,
+"eksik": 3,
 "iz": "a415c96ade45",
-"kaynak": 0,
+"kaynak": 11,
 "madde": [
 "20170620-8.pdf"
 ],
-"ornek": [],
+"ornek": [
+"Binali YILDIRIM",
+"Ömer Fanık DOĞAN",
+"Niteliğindeki Meslek Kuruluşu GÖREVİ"
+],
 "sure": 5
 },
 "20170621": {
-"eksik": 0,
+"eksik": 4,
 "iz": "f2b75691987c",
-"kaynak": 27,
+"kaynak": 55,
 "madde": [
 "20170621-17.pdf",
 "20170621-18.htm"
 ],
-"ornek": [],
+"ornek": [
+"Binali YILDIRIM",
+"Ertan PEYNİRCİOĞLU",
+"İbrahim TAŞ YAPAN",
+"Bingöl Valisi YENİ GÖREVİ"
+],
 "sure": 3
 },
 "20170624": {
-"eksik": 0,
+"eksik": 4,
 "iz": "0a5d16a2b9be",
-"kaynak": 0,
+"kaynak": 11,
 "madde": [
 "20170624-22.pdf"
 ],
-"ornek": [],
+"ornek": [
+"Bülent KALI",
+"Zekeriya KARAKOÇ",
+"Vergi Başmüfettişliğine Sabri GÖKÇE",
+"Maşuk Recep DEMİR"
+],
 "sure": 6
 },
 "20170705": {
@@ -465,13 +486,16 @@
 "sure": 2
 },
 "20170710": {
-"eksik": 0,
+"eksik": 2,
 "iz": "b3277498d460",
-"kaynak": 0,
+"kaynak": 3,
 "madde": [
 "20170710-1.pdf"
 ],
-"ornek": [],
+"ornek": [
+"Binali YILDIRIM",
+"Maliye Bakanı EROĞLU"
+],
 "sure": 5
 },
 "20170718": {
@@ -486,24 +510,37 @@
 "sure": 3
 },
 "20170722": {
-"eksik": 0,
+"eksik": 10,
 "iz": "f6520df4ebde",
-"kaynak": 0,
+"kaynak": 12,
 "madde": [
 "20170722-7.pdf"
 ],
-"ornek": [],
+"ornek": [
+"Süleyman SOYLU",
+"Bakanı Binali YILDIRIM",
+"Bakanı JANDARMA GENEL",
+"So RÜTBE",
+"Sicil. YEM GÖREVİ",
+"KORGENERAL KORGENERAL",
+"KIDEWİ ALBAY KIDEMLİ ALBAY",
+"ALBAY ALBAY KDEMLİ ALBAY",
+"ALBAY ALBAY ALBAY KIDEMLİ",
+"KIDEMLİ ALBAY ALBAY ALBAY"
+],
 "sure": 8
 },
 "20170728": {
-"eksik": 0,
+"eksik": 1,
 "iz": "edf5f8127ac2",
-"kaynak": 0,
+"kaynak": 3,
 "madde": [
 "20170728-26.pdf",
 "20170728-27.pdf"
 ],
-"ornek": [],
+"ornek": [
+"Binali YILDIRIM"
+],
 "sure": 8
 },
 "20170729": {
@@ -632,13 +669,15 @@
 "sure": 2
 },
 "20170917": {
-"eksik": 0,
+"eksik": 1,
 "iz": "9c146905d549",
-"kaynak": 0,
+"kaynak": 2,
 "madde": [
 "20170917-13.pdf"
 ],
-"ornek": [],
+"ornek": [
+"Binali YILDIRIM"
+],
 "sure": 5
 },
 "20170923": {
@@ -728,13 +767,19 @@
 "sure": 1
 },
 "20171026": {
-"eksik": 0,
+"eksik": 5,
 "iz": "e93f0c0c0dcc",
-"kaynak": 0,
+"kaynak": 35,
 "madde": [
 "20171026-1.pdf"
 ],
-"ornek": [],
+"ornek": [
+"Binali YILDIRIM",
+"Emine Bimur FERTEKLİGİL",
+"Vehbi Esgeı ETENSEL",
+"Ali ERSOY",
+"Müsteşan ATANDIĞI GÖREV"
+],
 "sure": 6
 },
 "20171101": {
@@ -853,15 +898,17 @@
 "sure": 2
 },
 "20171125": {
-"eksik": 0,
+"eksik": 1,
 "iz": "258732b93591",
-"kaynak": 3,
+"kaynak": 6,
 "madde": [
 "20171125-1.pdf",
 "20171125-2.pdf",
 "20171125-11.htm"
 ],
-"ornek": [],
+"ornek": [
+"Binali YILDIRIM"
+],
 "sure": 3
 },
 "20171129": {

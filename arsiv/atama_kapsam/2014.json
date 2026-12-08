@@ -999,13 +999,29 @@
 "sure": 5
 },
 "20140903": {
-"eksik": 0,
+"eksik": 407,
 "iz": "e9ceaba8c861",
-"kaynak": 0,
+"kaynak": 445,
 "madde": [
 "20140903-3.pdf"
 ],
-"ornek": [],
+"ornek": [
+"Kadim DOĞAYI",
+"Ürgüp Kaymakamı Tuğba YILMAZ",
+"Volkan Barış GÖÇMEZ",
+"Sivrihisar Kaymakamı Hüseyin ÇAKIRTAŞ",
+"Hacılar Kaymakamı Tülay BAYDAR BİLGİHAN",
+"Mülkiye Müfettişi Mustafa GÜNDÜZ",
+"Güneysu Kaymakamı Gökmen ÇİÇEK",
+"Zülkamin ÖZTÜRK",
+"Sait TOPOĞLU",
+"Halit DEVECİ",
+"Faruk Necmi KURT",
+"Cemal POLAT",
+"Mehmet TAŞDÖĞEN",
+"Şefik AYDIN",
+"Ali ŞANLIER"
+],
 "sure": 71
 },
 "20140912": {

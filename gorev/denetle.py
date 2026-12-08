@@ -179,7 +179,7 @@ AD_DISI = re.compile(r"^(?:ATAMA|KARARLARI|ERDO[GĞ]AN|CUMHURBA[SŞ]KANI|T\.?C\.
 
 # 08.12.2026: 2018 oncesi musterek kararlarda kalip baskadir: "... Ad SOYAD'in atanmasi, ... uygun gorulmustur. / 2 - Bu
 # Karari ... Bakani yurutur." Bu kararlarda ad yalnizca hukum bolumunde aranir (alttaki bakan imzalari atama degildir).
-ESKI_KARAR = re.compile(r"Karar Say[ıi]s[ıi](.*?)(?=Bu Karar[ıi]|\Z)", re.S | re.I)
+ESKI_KARAR = re.compile(r"Karar Say[ıi]s[ıi](.*?)(?=Bu Kara[rn]|Karar Say[ıi]s[ıi]|\Z)", re.S | re.I)
 ESKI_FIIL = re.compile(r"(?:atanma(?:s[ıi]|lar[ıi])|al[ıi]nma(?:s[ıi]|lar[ıi])|g[öo]revlendirilme)", re.I)
 
 
@@ -187,9 +187,12 @@ def atama_hukmu(metin):
     """Atama karari metninin adlarin gectigi kismi; metin atama karari degilse bos."""
     if ATAMA_FIILI.search(metin):
         return metin
-    if not re.search(r"ATAMA KARAR", metin) or not re.search(r"uygun g[öo]r[üu]lm[üu][şs]", metin, re.I):
-        return ""
-    return "\n".join(h for h in ESKI_KARAR.findall(metin) if ESKI_FIIL.search(h))
+    # 09.12.2026: taranmis PDF'lerde "ATAMA KARARLARI" basligi yok; her karar kendi hukmuyle taninir
+    hukumler = [h for h in ESKI_KARAR.findall(metin)
+                if ESKI_FIIL.search(h) and re.search(r"uygun\s+g[öo]r[üu]lm[üu][şs]|kararla[şs]t[ıi]r[ıi]lm[ıi][şs]", h, re.I)]
+    if any(re.search(r"ekli\s+liste", h, re.I) for h in hukumler):
+        return metin  # adlar imzadan sonraki listede
+    return "\n".join(hukumler)
 
 
 def kaynak_atama_adlari(tarih):

@@ -683,13 +683,29 @@
 "sure": 3
 },
 "20150628": {
-"eksik": 0,
+"eksik": 458,
 "iz": "d1df37adbf93",
-"kaynak": 0,
+"kaynak": 496,
 "madde": [
 "20150628-9.pdf"
 ],
-"ornek": [],
+"ornek": [
+"Sungurlu Kaymakamı Osman BEYAZ YILDIZ",
+"Akçadağ Kaymakamı Ramazan KESKN",
+"Ahmed Ramazan ALTINOK",
+"Musa USLAN",
+"Muammer SÖNMEZ",
+"Hülya KAY",
+"Şemseddin ERKAY",
+"Muhammet KIRILMAZ",
+"Mustafa ÖZTAŞ",
+"Murat DİKBAŞ",
+"Ahmet Ufuk HASÇAKAL",
+"Rahmi KÖSE",
+"Mehmet ŞAHN",
+"Rıfat ALTAN",
+"Cemalettin DEMİRCİOĞLU"
+],
 "sure": 63
 },
 "20150630": {
@@ -1105,14 +1121,17 @@
 "sure": 3
 },
 "20151111": {
-"eksik": 0,
+"eksik": 2,
 "iz": "c17c156309fb",
-"kaynak": 0,
+"kaynak": 6,
 "madde": [
 "20151111-23.pdf",
 "20151111-1.pdf"
 ],
-"ornek": [],
+"ornek": [
+"Ahmet DAVUTOĞLU",
+"Müsteşarı ATANDIĞI GÖREV"
+],
 "sure": 57
 },
 "20151113": {
@@ -1137,13 +1156,15 @@
 "sure": 1
 },
 "20151122": {
-"eksik": 0,
+"eksik": 1,
 "iz": "52da260c9c32",
-"kaynak": 0,
+"kaynak": 2,
 "madde": [
 "20151122-15.pdf"
 ],
-"ornek": [],
+"ornek": [
+"Ahmet DAVUTOĞLU"
+],
 "sure": 26
 },
 "20151218": {
@@ -1182,7 +1203,7 @@
 "20151224": {
 "eksik": 0,
 "iz": "6c83cc0993fd",
-"kaynak": 0,
+"kaynak": 2,
 "madde": [
 "20151224-2.pdf"
 ],
@@ -1202,7 +1223,7 @@
 "20151228": {
 "eksik": 0,
 "iz": "22baf2137a30",
-"kaynak": 0,
+"kaynak": 1,
 "madde": [
 "20151228-11.pdf"
 ],
@@ -1212,7 +1233,7 @@
 "20151230": {
 "eksik": 0,
 "iz": "6110b08a0388",
-"kaynak": 0,
+"kaynak": 4,
 "madde": [
 "20151230-1.pdf"
 ],

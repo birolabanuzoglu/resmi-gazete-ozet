@@ -1,19 +1,21 @@
 {
 "gunler": {
 "20160101": {
-"eksik": 0,
+"eksik": 1,
 "iz": "bf3c4f7e1cec",
-"kaynak": 0,
+"kaynak": 9,
 "madde": [
 "20160101-6.pdf"
 ],
-"ornek": [],
+"ornek": [
+"Mülkiye Başmüfettişi Mustafh UYSAL"
+],
 "sure": 8
 },
 "20160102": {
 "eksik": 0,
 "iz": "a951e84f016b",
-"kaynak": 0,
+"kaynak": 2,
 "madde": [
 "20160102-1.pdf"
 ],
@@ -23,7 +25,7 @@
 "20160107": {
 "eksik": 0,
 "iz": "c0181f4a2404",
-"kaynak": 0,
+"kaynak": 2,
 "madde": [
 "20160107-10.pdf"
 ],
@@ -31,21 +33,26 @@
 "sure": 45
 },
 "20160109": {
-"eksik": 0,
+"eksik": 4,
 "iz": "b65f52d234d3",
-"kaynak": 0,
+"kaynak": 6,
 "madde": [
 "20160109-9.pdf",
 "20160109-10.pdf",
 "20160109-11.htm"
 ],
-"ornek": [],
+"ornek": [
+"Ömer Hamidullah Ammax MÜSLÜMANOĞLU",
+"Belda ŞENEL PARLAK",
+"Orhan YEGİN",
+"Harun TÜFEKCİ"
+],
 "sure": 50
 },
 "20160113": {
 "eksik": 0,
 "iz": "c3c17d9385fd",
-"kaynak": 0,
+"kaynak": 7,
 "madde": [
 "20160113-10.pdf"
 ],
@@ -68,7 +75,7 @@
 "20160116": {
 "eksik": 0,
 "iz": "63cbd7e11846",
-"kaynak": 0,
+"kaynak": 2,
 "madde": [
 "20160116-7.pdf"
 ],
@@ -95,7 +102,7 @@
 "20160126": {
 "eksik": 0,
 "iz": "ff67d8e97f29",
-"kaynak": 0,
+"kaynak": 3,
 "madde": [
 "20160126-1.pdf",
 "20160126-2.pdf"
@@ -106,7 +113,7 @@
 "20160129": {
 "eksik": 0,
 "iz": "491d33d3ec01",
-"kaynak": 0,
+"kaynak": 11,
 "madde": [
 "20160129-2.pdf"
 ],
@@ -116,7 +123,7 @@
 "20160210": {
 "eksik": 0,
 "iz": "2ba57cc90e00",
-"kaynak": 0,
+"kaynak": 2,
 "madde": [
 "20160210-16.pdf"
 ],
@@ -134,13 +141,15 @@
 "sure": 44
 },
 "20160213": {
-"eksik": 0,
+"eksik": 1,
 "iz": "1d89c37324d8",
-"kaynak": 0,
+"kaynak": 8,
 "madde": [
 "20160213-7.pdf"
 ],
-"ornek": [],
+"ornek": [
+"Yalçın AKDOĞAN"
+],
 "sure": 52
 },
 "20160223": {
@@ -156,7 +165,7 @@
 "20160225": {
 "eksik": 0,
 "iz": "a2d1edf0db51",
-"kaynak": 0,
+"kaynak": 2,
 "madde": [
 "20160225-7.pdf",
 "20160225-8.pdf"
@@ -167,7 +176,7 @@
 "20160226": {
 "eksik": 0,
 "iz": "6ab7c5da3c54",
-"kaynak": 0,
+"kaynak": 1,
 "madde": [
 "20160226-11.pdf",
 "20160226-12.pdf"
@@ -176,56 +185,73 @@
 "sure": 46
 },
 "20160227": {
-"eksik": 0,
+"eksik": 1,
 "iz": "e333e8e0414f",
-"kaynak": 0,
+"kaynak": 32,
 "madde": [
 "20160227-9.pdf"
 ],
-"ornek": [],
+"ornek": [
+"Naci AĞBAL"
+],
 "sure": 15
 },
 "20160301": {
-"eksik": 0,
+"eksik": 1,
 "iz": "8dae130d1be5",
-"kaynak": 0,
+"kaynak": 2,
 "madde": [
 "20160301-1.pdf",
 "20160301-2.pdf",
 "20160301-3.pdf",
 "20160301-4.pdf"
 ],
-"ornek": [],
+"ornek": [
+"Ahmet DAVUTOĞLU"
+],
 "sure": 85
 },
 "20160309": {
-"eksik": 0,
+"eksik": 7,
 "iz": "96b32fd13730",
-"kaynak": 0,
+"kaynak": 15,
 "madde": [
 "20160309-29.pdf"
 ],
-"ornek": [],
+"ornek": [
+"Satılmış KARAKAYA",
+"Mehmet KARAMAN",
+"Kerim ÜSTÜN",
+"Ticaret Başmüfettişliğine Mehmet GELEN",
+"Ercihan ALTINKAYA",
+"Uzm. Dr. Mehmet BAKAR",
+"Murat KAVAK"
+],
 "sure": 47
 },
 "20160310": {
-"eksik": 0,
+"eksik": 1,
 "iz": "a39d55529543",
-"kaynak": 0,
+"kaynak": 2,
 "madde": [
 "20160310-11.pdf"
 ],
-"ornek": [],
+"ornek": [
+"Ahmet DAVUTOĞLU"
+],
 "sure": 44
 },
 "20160312": {
-"eksik": 0,
+"eksik": 2,
 "iz": "5e9376bb76df",
-"kaynak": 0,
+"kaynak": 5,
 "madde": [
 "20160312-1.pdf"
 ],
-"ornek": [],
+"ornek": [
+"Ahmet DAVUTOĞLU",
+"Üye ADAY GÖSTEREN"
+],
 "sure": 47
 },
 "20160315": {
@@ -241,7 +267,7 @@
 "20160317": {
 "eksik": 0,
 "iz": "d41177e8eb54",
-"kaynak": 0,
+"kaynak": 3,
 "madde": [
 "20160317-6.pdf"
 ],
@@ -261,7 +287,7 @@
 "20160319": {
 "eksik": 0,
 "iz": "bbc5af8de892",
-"kaynak": 0,
+"kaynak": 1,
 "madde": [
 "20160319-12.pdf",
 "20160319-13.pdf"
@@ -272,7 +298,7 @@
 "20160322": {
 "eksik": 0,
 "iz": "f49e34b96172",
-"kaynak": 0,
+"kaynak": 6,
 "madde": [
 "20160322-7.pdf",
 "20160322-8.pdf",
@@ -296,7 +322,7 @@
 "20160326": {
 "eksik": 0,
 "iz": "598f1e16c0a1",
-"kaynak": 0,
+"kaynak": 8,
 "madde": [
 "20160326-6.pdf"
 ],
@@ -306,7 +332,7 @@
 "20160329": {
 "eksik": 0,
 "iz": "43eec4e26151",
-"kaynak": 0,
+"kaynak": 1,
 "madde": [
 "20160329-10.pdf"
 ],
@@ -314,20 +340,22 @@
 "sure": 7
 },
 "20160406": {
-"eksik": 0,
+"eksik": 1,
 "iz": "28b4859ff7f5",
-"kaynak": 0,
+"kaynak": 6,
 "madde": [
 "20160406-8.pdf",
 "20160406-9.pdf"
 ],
-"ornek": [],
+"ornek": [
+"Ahmet Fethi TOP TAŞ"
+],
 "sure": 48
 },
 "20160407": {
 "eksik": 0,
 "iz": "cc2784f1d80d",
-"kaynak": 0,
+"kaynak": 2,
 "madde": [
 "20160407-11.pdf",
 "20160407-12.pdf",
@@ -337,13 +365,26 @@
 "sure": 87
 },
 "20160408": {
-"eksik": 0,
+"eksik": 12,
 "iz": "f0d9ab35c0a7",
-"kaynak": 0,
+"kaynak": 15,
 "madde": [
 "20160408-31.pdf"
 ],
-"ornek": [],
+"ornek": [
+"Ertuğrul ALTIN",
+"Abdullah TANCAN",
+"Ahmet DAVUTOĞLU",
+"Süleyman ASLAN",
+"Ticaret Müfettişi Yakup AKKAYA",
+"Ticaret Müfettişi Hasan TEPELİ",
+"Vergi Başmüfettişliğine Ferhat ALEMDAR",
+"Naci AĞBAL",
+"Tufan BÜYÜKUZUN",
+"Halis İŞLER",
+"Mehmet KUŞCU",
+"Güven ARTIRAN"
+],
 "sure": 11
 },
 "20160414": {
@@ -357,13 +398,15 @@
 "sure": 40
 },
 "20160417": {
-"eksik": 0,
+"eksik": 1,
 "iz": "6ec631d20513",
-"kaynak": 0,
+"kaynak": 2,
 "madde": [
 "20160417-2.pdf"
 ],
-"ornek": [],
+"ornek": [
+"Ahmet DAVUTOĞLU"
+],
 "sure": 44
 },
 "20160420": {
@@ -406,20 +449,35 @@
 "sure": 51
 },
 "20160505": {
-"eksik": 0,
+"eksik": 14,
 "iz": "1bcab7d5b9ee",
-"kaynak": 0,
+"kaynak": 28,
 "madde": [
 "20160505-33.pdf",
 "20160505-4.pdf"
 ],
-"ornek": [],
+"ornek": [
+"Ahmet DAVUTOĞLU",
+"Emine ÇİFT",
+"Songül OZAN",
+"Kemal Onur ÖZÇERİ",
+"Muhittin Ahmet YAZAL",
+"Haldun TEKNECİ",
+"Gökhan TURAN",
+"Korhan KARAKOÇ",
+"Özlem Gülsün ERGÜN ULUEREN",
+"İbrahim YILDIZ",
+"Muhammed ADAK",
+"Ticaret Müfettişi Tuğrul KAYNARCA",
+"Fatih AKIN",
+"Bülent ÇİFTCİ"
+],
 "sure": 88
 },
 "20160513": {
 "eksik": 0,
 "iz": "1e6962bc624c",
-"kaynak": 0,
+"kaynak": 9,
 "madde": [
 "20160513-3.pdf"
 ],
@@ -456,7 +514,7 @@
 "20160521": {
 "eksik": 0,
 "iz": "f28e50c6233a",
-"kaynak": 0,
+"kaynak": 1,
 "madde": [
 "20160521-6.pdf"
 ],
@@ -466,7 +524,7 @@
 "20160523": {
 "eksik": 0,
 "iz": "efbf1c5a094c",
-"kaynak": 0,
+"kaynak": 2,
 "madde": [
 "20160523-24.pdf",
 "20160523-25.pdf"
@@ -485,19 +543,28 @@
 "sure": 47
 },
 "20160527": {
-"eksik": 0,
+"eksik": 8,
 "iz": "61be815fb899",
-"kaynak": 0,
+"kaynak": 10,
 "madde": [
 "20160527-1.pdf"
 ],
-"ornek": [],
+"ornek": [
+"Bakan Yardımcılığına Fatih ÇİFTCİ",
+"Mehmet DANİŞ",
+"Sebahattin ÖZTÜRK",
+"Iüseyin YAYMAN",
+"Dr. Cengiz YAVİLİOĞLU",
+"Bakan Yardımcılığına Orhan ERDEM",
+"Bakan Yardımcılığına Şuay ALPAY",
+"Bakan Yardımcılığına Yüksel COŞKUNYÜREK"
+],
 "sure": 44
 },
 "20160529": {
 "eksik": 0,
 "iz": "458cff0d2f9b",
-"kaynak": 0,
+"kaynak": 9,
 "madde": [
 "20160529-4.pdf"
 ],
@@ -505,19 +572,27 @@
 "sure": 44
 },
 "20160601": {
-"eksik": 0,
+"eksik": 7,
 "iz": "9c745b6434c6",
-"kaynak": 0,
+"kaynak": 62,
 "madde": [
 "20160601-18.pdf"
 ],
-"ornek": [],
+"ornek": [
+"Binali YILDIRIM",
+"Orhan ALİMO LU",
+"Enver SALİHO LU",
+"Selim CEBİRO LU",
+"Münir KARALO LU",
+"Günay ZDEMİR",
+"Bartın Valisi YENİG REVİ"
+],
 "sure": 45
 },
 "20160609": {
-"eksik": 7,
+"eksik": 6,
 "iz": "e144505e0ab2",
-"kaynak": 14,
+"kaynak": 15,
 "madde": [
 "20160609-14.pdf"
 ],
@@ -527,8 +602,7 @@
 "Berat ALBAYRAK",
 "Faruk ÇELİK",
 "Naci AĞBAL",
-"Recep AKDAĞ",
-"Bayburt Defterdarı Davut KARADAĞÖ"
+"Recep AKDAĞ"
 ],
 "sure": 44
 },
@@ -543,7 +617,7 @@
 "20160622": {
 "eksik": 0,
 "iz": "194e6b6f2591",
-"kaynak": 0,
+"kaynak": 6,
 "madde": [
 "20160622-11.pdf"
 ],
@@ -551,19 +625,21 @@
 "sure": 49
 },
 "20160628": {
-"eksik": 0,
+"eksik": 1,
 "iz": "ad0098bfa490",
-"kaynak": 0,
+"kaynak": 2,
 "madde": [
 "20160628-23.pdf"
 ],
-"ornek": [],
+"ornek": [
+"Binali YILDIRIM"
+],
 "sure": 43
 },
 "20160629": {
 "eksik": 0,
 "iz": "53ec08b360b6",
-"kaynak": 0,
+"kaynak": 1,
 "madde": [
 "20160629-35.pdf"
 ],
@@ -573,7 +649,7 @@
 "20160630": {
 "eksik": 0,
 "iz": "00d951587581",
-"kaynak": 0,
+"kaynak": 1,
 "madde": [
 "20160630-24.pdf"
 ],
@@ -583,7 +659,7 @@
 "20160701": {
 "eksik": 0,
 "iz": "d829eb3d1eb6",
-"kaynak": 0,
+"kaynak": 1,
 "madde": [
 "20160701-5.pdf"
 ],
@@ -593,7 +669,7 @@
 "20160703": {
 "eksik": 0,
 "iz": "c63b48afac49",
-"kaynak": 0,
+"kaynak": 1,
 "madde": [
 "20160703-6.pdf"
 ],
@@ -603,7 +679,7 @@
 "20160722": {
 "eksik": 0,
 "iz": "7ea01a03da11",
-"kaynak": 0,
+"kaynak": 1,
 "madde": [
 "20160722-2.pdf"
 ],
@@ -611,13 +687,15 @@
 "sure": 7
 },
 "20160723": {
-"eksik": 0,
+"eksik": 1,
 "iz": "621fb92202d2",
-"kaynak": 0,
+"kaynak": 7,
 "madde": [
 "20160723-11.pdf"
 ],
-"ornek": [],
+"ornek": [
+"Mehmet Akif SARI"
+],
 "sure": 43
 },
 "20160727": {
@@ -663,15 +741,31 @@
 "sure": 2
 },
 "20160802": {
-"eksik": 0,
+"eksik": 17,
 "iz": "69f60794c040",
-"kaynak": 4,
+"kaynak": 29,
 "madde": [
 "20160802-12.pdf",
 "20160802-13.pdf",
 "20160802-14.pdf"
 ],
-"ornek": [],
+"ornek": [
+"Hayvancılık Müdürü Ömer TERCAN",
+"Refik Kayhan ÜNAL",
+"Hüseyin TOP",
+"Ömer ALTINTAŞ",
+"Mehmet ŞAHİN",
+"Ferhat ŞELLİ",
+"Murat YILDIZ",
+"İbrahim GÜL",
+"Adem ÇEKİÇ",
+"Masum BURAK",
+"Müsteşar Yardımcısı Neşet AKKOÇ",
+"Muharrem MURAT",
+"Adnan KORKMAZ",
+"Gültekin HADİ",
+"Cevat AKGÖNÜLLÜ"
+],
 "sure": 115
 },
 "20160803": {
@@ -726,15 +820,18 @@
 "sure": 224
 },
 "20160816": {
-"eksik": 0,
+"eksik": 2,
 "iz": "d5429d56b249",
-"kaynak": 0,
+"kaynak": 5,
 "madde": [
 "20160816-7.pdf",
 "20160816-8.pdf",
 "20160816-5.pdf"
 ],
-"ornek": [],
+"ornek": [
+"Binali YILDIRIM",
+"Maliye Bakam EROĞLU"
+],
 "sure": 52
 },
 "20160822": {
@@ -748,33 +845,47 @@
 "sure": 43
 },
 "20160826": {
-"eksik": 0,
+"eksik": 8,
 "iz": "a8db0b1e7b6b",
-"kaynak": 0,
+"kaynak": 28,
 "madde": [
 "20160826-9.pdf",
 "20160826-10.pdf",
 "20160826-11.pdf",
 "20160826-12.pdf"
 ],
-"ornek": [],
+"ornek": [
+"Binali YILDIRIM",
+"Düzce Valisi Ali FİDAN",
+"Yunus Emre KARAOSMANOĞLU",
+"Abdullah YALDIZ",
+"Recep Kemal AKYÜREK",
+"Suat Hayri AKA",
+"Bekir GEZER",
+"Erdem DIREKLER"
+],
 "sure": 138
 },
 "20160901": {
-"eksik": 0,
+"eksik": 4,
 "iz": "f5a8fcdab2e2",
-"kaynak": 0,
+"kaynak": 4,
 "madde": [
 "20160901-28.pdf",
 "20160901-29.pdf"
 ],
-"ornek": [],
+"ornek": [
+"Binali YILDIRIM",
+"Dr. Aşkın ASAN",
+"Dr. Ahmet Emre BİLGİLİ",
+"Osman Nuri KABAKTEPE"
+],
 "sure": 47
 },
 "20160902": {
 "eksik": 0,
 "iz": "f4050ae87510",
-"kaynak": 0,
+"kaynak": 5,
 "madde": [
 "20160902-3.pdf"
 ],
@@ -784,7 +895,7 @@
 "20160907": {
 "eksik": 0,
 "iz": "63db2e539863",
-"kaynak": 0,
+"kaynak": 15,
 "madde": [
 "20160907-3.pdf"
 ],
@@ -802,31 +913,39 @@
 "sure": 44
 },
 "20160920": {
-"eksik": 0,
+"eksik": 4,
 "iz": "eced4ca69566",
-"kaynak": 0,
+"kaynak": 41,
 "madde": [
 "20160920-6.pdf",
 "20160920-7.pdf",
 "20160920-8.pdf"
 ],
-"ornek": [],
+"ornek": [
+"Binali YILDIRIM",
+"Hüseyin Avni KARSLIO LU",
+"Genci Müdür ATANDIĞI GÖREV",
+"Birinci Sınıf Başkonsolosu ATANDIĞI GÖREV"
+],
 "sure": 134
 },
 "20160928": {
-"eksik": 0,
+"eksik": 2,
 "iz": "2207b127bb67",
-"kaynak": 0,
+"kaynak": 11,
 "madde": [
 "20160928-1.pdf"
 ],
-"ornek": [],
+"ornek": [
+"Binali YILDIRIM",
+"Fikri IŞIK"
+],
 "sure": 43
 },
 "20160929": {
 "eksik": 0,
 "iz": "d30e1a145a85",
-"kaynak": 0,
+"kaynak": 2,
 "madde": [
 "20160929-2.pdf"
 ],
@@ -834,19 +953,22 @@
 "sure": 43
 },
 "20160930": {
-"eksik": 0,
+"eksik": 2,
 "iz": "0bf97c2dce7b",
-"kaynak": 0,
+"kaynak": 5,
 "madde": [
 "20160930-1.pdf"
 ],
-"ornek": [],
+"ornek": [
+"Binali YILDIRIM",
+"Mutali ÜNAL"
+],
 "sure": 7
 },
 "20161001": {
 "eksik": 0,
 "iz": "ba97fabc8e37",
-"kaynak": 0,
+"kaynak": 3,
 "madde": [
 "20161001-1.pdf"
 ],
@@ -856,7 +978,7 @@
 "20161002": {
 "eksik": 0,
 "iz": "752e58733a40",
-"kaynak": 0,
+"kaynak": 1,
 "madde": [
 "20161002-7.pdf"
 ],
@@ -864,15 +986,31 @@
 "sure": 43
 },
 "20161004": {
-"eksik": 0,
+"eksik": 31,
 "iz": "b0e685231b87",
-"kaynak": 0,
+"kaynak": 34,
 "madde": [
 "20161004-19.pdf",
 "20161004-20.pdf",
 "20161004-21.pdf"
 ],
-"ornek": [],
+"ornek": [
+"Binali YILDIRIM",
+"Uğur DOĞAN",
+"Atılay ERSAN",
+"Deniz ÖZMEN",
+"Lebbe Gülhan ULUTEKİN",
+"Hatice Aslıgül ÛĞDÜL",
+"Ebru BARUTÇU GÖKDENİZLER",
+"Mehmet Hasan GÖĞÜŞ",
+"Ferden ÇARIKÇI",
+"Ah Nad KORU",
+"Mehmet Kemal BOZAY",
+"Tanju BİLGİÇ",
+"Muhmin Ahmet YAZAL",
+"Türkip Cumhuriyeü Büyükelçisi ATANDIĞI GÖREV",
+"Şükran KODALAK"
+],
 "sure": 93
 },
 "20161005": {
@@ -886,72 +1024,119 @@
 "sure": 46
 },
 "20161014": {
-"eksik": 0,
+"eksik": 1,
 "iz": "7c28f73dfaac",
-"kaynak": 0,
+"kaynak": 20,
 "madde": [
 "20161014-15.pdf",
 "20161014-16.pdf"
 ],
-"ornek": [],
+"ornek": [
+"Binali YILDIRIM"
+],
 "sure": 48
 },
 "20161015": {
-"eksik": 0,
+"eksik": 5,
 "iz": "6ae73ab53cc3",
-"kaynak": 0,
+"kaynak": 11,
 "madde": [
 "20161015-17.pdf",
 "20161015-18.pdf"
 ],
-"ornek": [],
+"ornek": [
+"Turan AKP NAR",
+"Mahmut BAY RAM",
+"Hakan CIRIT",
+"Ayşegül ÖZBEK",
+"İjyeliğine Salim ÖZPAK"
+],
 "sure": 55
 },
 "20161020": {
-"eksik": 0,
+"eksik": 21,
 "iz": "b99aa38ee446",
-"kaynak": 0,
+"kaynak": 35,
 "madde": [
 "20161020-12.pdf",
 "20161020-13.pdf"
 ],
-"ornek": [],
+"ornek": [
+"Cemal BOYALI",
+"Mehmet Fethi SUAY",
+"Müsteşarı Yusuf TEKİN",
+"Adnan ERTÜRK",
+"Mehmet ŞİŞMAN",
+"Bilal Yılmaz ÇANDIROĞLU",
+"Cengiz MET",
+"Coşkun ESEN",
+"Müdiiıii Yakup SARI",
+"Abidin AYDIN",
+"Yunus DEMİR",
+"Hayrettin YILDIRIM",
+"Bahtiyar KABADAYJ",
+"Murat DAĞDEVİREN",
+"Mevlüt AYDIN"
+],
 "sure": 60
 },
 "20161022": {
-"eksik": 0,
+"eksik": 2,
 "iz": "ae2db3350d93",
-"kaynak": 0,
+"kaynak": 2,
 "madde": [
 "20161022-21.pdf"
 ],
-"ornek": [],
+"ornek": [
+"Erdem SÜRMEN",
+"Ali Faik HACIOĞLU"
+],
 "sure": 7
 },
 "20161025": {
-"eksik": 0,
+"eksik": 3,
 "iz": "ea24ab06bd06",
-"kaynak": 0,
+"kaynak": 6,
 "madde": [
 "20161025-5.pdf"
 ],
-"ornek": [],
+"ornek": [
+"Ahmet Cemalettin PARLAKIŞIK",
+"Yunus KESKİN",
+"Deniz GÜNHAN"
+],
 "sure": 44
 },
 "20161026": {
-"eksik": 0,
+"eksik": 30,
 "iz": "e1604aaf8d4e",
-"kaynak": 0,
+"kaynak": 98,
 "madde": [
 "20161026-2.pdf"
 ],
-"ornek": [],
+"ornek": [
+"Ömer ÇELİK",
+"Birliği Bakam Binali YILDIRIM",
+"Süleyman SOYLU",
+"Emniyet Müdürü Arnavutköy POMEM",
+"Gaffar Okkan POMEM",
+"Polis Başmüfettişi Aksaray POMEM",
+"Emniyet Müdürü Kırıkkale PMYO",
+"Eskişehir POMEM",
+"Ağrı Emniyet Müdürü YENİ GÖREVİ",
+"Necati DENİZCİ",
+"Mermerci POMEM",
+"Emniyet Müdürü Gaziantep POMEM",
+"Bilecik POMEM",
+"Polis Başmüfettişi Erzincan POMEM",
+"Polis Başmüfettişi TEM"
+],
 "sure": 44
 },
 "20161028": {
-"eksik": 0,
+"eksik": 1,
 "iz": "3a16c3d97be9",
-"kaynak": 0,
+"kaynak": 1,
 "madde": [
 "20161028-4.pdf",
 "20161028-5.pdf",
@@ -960,24 +1145,28 @@
 "20161028-8.htm",
 "20161028-9.pdf"
 ],
-"ornek": [],
+"ornek": [
+"Binali YILDIRIM"
+],
 "sure": 182
 },
 "20161029": {
-"eksik": 0,
+"eksik": 1,
 "iz": "53024927e41f",
-"kaynak": 0,
+"kaynak": 7,
 "madde": [
 "20161029-7.pdf",
 "20161029-8.pdf"
 ],
-"ornek": [],
+"ornek": [
+"Şeyh Abdurrahman ÇELİK"
+],
 "sure": 50
 },
 "20161104": {
 "eksik": 0,
 "iz": "fa761c95feb4",
-"kaynak": 0,
+"kaynak": 2,
 "madde": [
 "20161104-1.pdf"
 ],
@@ -985,14 +1174,16 @@
 "sure": 43
 },
 "20161105": {
-"eksik": 0,
+"eksik": 1,
 "iz": "00f6fa5a38ef",
-"kaynak": 0,
+"kaynak": 8,
 "madde": [
 "20161105-1.pdf",
 "20161105-2.pdf"
 ],
-"ornek": [],
+"ornek": [
+"Binali YILDIRIM"
+],
 "sure": 48
 },
 "20161110": {
@@ -1006,16 +1197,19 @@
 "sure": 46
 },
 "20161111": {
-"eksik": 0,
+"eksik": 2,
 "iz": "ea6158ae84dd",
-"kaynak": 0,
+"kaynak": 9,
 "madde": [
 "20161111-24.pdf",
 "20161111-25.pdf",
 "20161111-16.pdf",
 "20161111-17.pdf"
 ],
-"ornek": [],
+"ornek": [
+"Müsteşar Yardımcısı Abdülkadir AKIL",
+"Binali YILDIRIM"
+],
 "sure": 94
 },
 "20161113": {
@@ -1031,7 +1225,7 @@
 "20161115": {
 "eksik": 0,
 "iz": "dee5ab474159",
-"kaynak": 0,
+"kaynak": 3,
 "madde": [
 "20161115-6.pdf"
 ],
@@ -1041,7 +1235,7 @@
 "20161116": {
 "eksik": 0,
 "iz": "7051656bef17",
-"kaynak": 0,
+"kaynak": 1,
 "madde": [
 "20161116-16.pdf"
 ],
@@ -1051,7 +1245,7 @@
 "20161117": {
 "eksik": 0,
 "iz": "67544288819f",
-"kaynak": 0,
+"kaynak": 2,
 "madde": [
 "20161117-24.pdf",
 "20161117-23.pdf"
@@ -1070,29 +1264,47 @@
 "sure": 44
 },
 "20161201": {
-"eksik": 0,
+"eksik": 307,
 "iz": "db8255e18ef3",
-"kaynak": 0,
+"kaynak": 355,
 "madde": [
 "20161201-2.pdf"
 ],
-"ornek": [],
+"ornek": [
+"Akçakoca Kaymakamı Melunet ÖZER",
+"Murat GİRGN",
+"Aydın TETİKOĞLU",
+"Hatice BAYAR",
+"Maltepe Kaymakamı Necip ÇAKMAK",
+"Görele Kaymakamı Ünal KILIÇARSLAN",
+"Altıeylül Kaymakamı Bayram GALE",
+"Çınarcık Kaymakamı Cafer SARILI",
+"Dursunbey Kaymakamı Yaşar AKSANYAR",
+"Bolvadin Kaymakamı Ayhan AKPAY",
+"Arsuz Kaymakamı Fatih BAYSAL",
+"Kulu Kaymakamı Hüseyin AVCI",
+"İpekyolu Kaymakamı Sabri UZUN",
+"Sarayönü Kaymakamı Harun YÜCEL",
+"Pervari Kaymakm Murat KAHRAMANIMI"
+],
 "sure": 33
 },
 "20161202": {
-"eksik": 0,
+"eksik": 1,
 "iz": "4fe9a0954b7e",
-"kaynak": 0,
+"kaynak": 7,
 "madde": [
 "20161202-8.pdf"
 ],
-"ornek": [],
+"ornek": [
+"Yönetim Müşaviri Ahmet TAŞKIN"
+],
 "sure": 14
 },
 "20161203": {
 "eksik": 0,
 "iz": "87e3b2b0e9a7",
-"kaynak": 0,
+"kaynak": 2,
 "madde": [
 "20161203-8.pdf"
 ],
@@ -1108,19 +1320,35 @@
 "sure": 2
 },
 "20161208": {
-"eksik": 0,
+"eksik": 19,
 "iz": "591ca4e0ba45",
-"kaynak": 0,
+"kaynak": 34,
 "madde": [
 "20161208-21.pdf"
 ],
-"ornek": [],
+"ornek": [
+"Müftüsü Ramazan ÇOR TUL",
+"Müftüsü İbrahim ÖCÜT",
+"Müftüsü Arif GÖKCE",
+"Müftülüğüne Hasan ÇINAR",
+"Müftüsü İsmail İPEK",
+"Müftülüğüne Abdulkadir KEŞVELİOĞLU",
+"Müftüsü İzani TURAN",
+"Müftülüğüne Orhan GENÇ",
+"Müftüsü Mehmet Feysal GEYLANİ",
+"Müftüsü Bekir GEREK",
+"Müftülüğüne Şahin YILDIRIM",
+"Müftülüğüne Turgut AÇARİ",
+"Müftülüğüne Hüseyin HAZIRLAR",
+"Müftülüğüne Mehmet SÖNMEZOĞLU",
+"Müftülüğüne Celal SÜRGEÇ"
+],
 "sure": 50
 },
 "20161209": {
 "eksik": 0,
 "iz": "34e3e1a6abe7",
-"kaynak": 0,
+"kaynak": 1,
 "madde": [
 "20161209-6.pdf"
 ],
@@ -1128,30 +1356,34 @@
 "sure": 43
 },
 "20161210": {
-"eksik": 0,
+"eksik": 1,
 "iz": "42a0d33b2c6d",
-"kaynak": 0,
+"kaynak": 2,
 "madde": [
 "20161210-6.pdf",
 "20161210-7.pdf"
 ],
-"ornek": [],
+"ornek": [
+"Binali YILDIRIM"
+],
 "sure": 48
 },
 "20161216": {
-"eksik": 0,
+"eksik": 1,
 "iz": "c4041bbfd944",
-"kaynak": 0,
+"kaynak": 14,
 "madde": [
 "20161216-10.pdf"
 ],
-"ornek": [],
+"ornek": [
+"Hamza GÜNTŞ"
+],
 "sure": 45
 },
 "20161222": {
 "eksik": 0,
 "iz": "464080d46523",
-"kaynak": 0,
+"kaynak": 9,
 "madde": [
 "20161222-1.pdf"
 ],
