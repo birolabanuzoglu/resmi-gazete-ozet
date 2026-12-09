@@ -234,6 +234,28 @@ def kaynak_atama_adlari(tarih):
     return list(adlar.items())
 
 
+OCR_ON_EKI = re.compile(r"^[ijl]{1,2}(?=[^\W\d_]{4,}$)")  # tablo cizgisinden gelen "|" OCR'da adin basina I/J/l olur
+
+
+def ad_tabloda(kok, govde):
+    """kaynak_atama_adlari anahtari ("son ad soyad", _kok'lu) Atamalar bolumunun _kok'lu metninde geciyor mu.
+
+    09.12.2026: OCR adin basina tablo cizgisinden harf ("İJABDULHAKİM POLAT") ya da soyaddan sonra 1-2 harflik
+    parca ("Sabri HAFİF ME") ekleyebiliyor; tabloda dogru yazilmis ad bu yuzden hep eksik sayiliyor, gun "tamam"
+    olamiyor ve deneme haklari boşa gidiyordu. Tam eslesme yoksa bu iki OCR artigi atilarak bir kez daha bakilir.
+    """
+    if kok in govde:
+        return True
+    parca = kok.split()
+    if len(parca) < 2:
+        return False
+    if len(parca) > 2 and len(parca[-1]) <= 2:
+        parca = parca[:-1]
+    parca[0] = OCR_ON_EKI.sub("", parca[0])
+    # kirpilmis anahtar tabloda sozcuk basindan baslayip sozcuk sonunda bitmeli ("lhan kaya" "Gülhan KAYA" sayilmaz)
+    return bool(re.search(r"(?<!\w)%s(?!\w)" % re.escape(" ".join(parca)), govde))
+
+
 def atama_kapsami_uyarisi(ozet, tarih):
     """Kaynaktaki atama adlarinin (soyad olarak) Atamalar bolumunde gecmeyenleri; cogu eksikse UYARI."""
     adlar = kaynak_atama_adlari(tarih)
@@ -241,7 +263,7 @@ def atama_kapsami_uyarisi(ozet, tarih):
         return []
     bolum = re.search(r"(?is)<h2[^>]*>\s*Atamalar.*?</h2>(.*?)(?=<h2|\Z)", ozet)
     govde = _kok(duz(bolum.group(1))) if bolum else ""
-    eksik = [gorunen for kok, gorunen in adlar if kok not in govde]
+    eksik = [gorunen for kok, gorunen in adlar if not ad_tabloda(kok, govde)]
     if len(eksik) < 3 or len(eksik) < 0.1 * len(adlar):
         return []
     return ["Atamalar tablosu eksik olabilir: atama kararlarinda gecen %d kisiden %d'i tabloda yok. Kararlari yeniden tara "
@@ -311,8 +333,17 @@ def kaynak_metni(tarih):
         for ad in sorted(os.listdir(klasor)):
             if ad.lower().endswith((".txt", ".htm", ".html")):
                 with open(os.path.join(klasor, ad), encoding="utf-8", errors="replace") as f:
-                    parcalar.append(f.read())
-    return _kok(duz(" ".join(parcalar))), tam
+                    icerik = f.read()
+                if ad.lower().endswith(".txt"):
+                    # 09.12.2026: duz metinde etiket yalniz gercek etiket boyunda silinir ve her dosya ayri temizlenir.
+                    # Once butun dosyalar birlestirilip duz() ile temizleniyordu: metindeki tek basina bir '<' (OCR
+                    # gurultusu, bozuk yazi tipi, "&lt;") sonraki dosyalar dahil ilk '>'a kadar her seyi siliyordu
+                    # (yerelde bozuk yazi tipli 20251231M4 metinlerinin yaklasik yarisi boyle gidiyordu).
+                    icerik = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^<>]{0,200}>", " ", icerik))).strip()
+                else:
+                    icerik = duz(icerik)
+                parcalar.append(icerik)
+    return _kok(" ".join(parcalar)), tam
 
 
 KAYNAK_ALT = 1500  # bundan kisa kaynak metniyle adlar denetlenmez (taranmis PDF, eksik indirme)

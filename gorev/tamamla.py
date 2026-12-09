@@ -138,6 +138,12 @@ def _atama_kaynagi(tarih, sinir=CAGRI_KARAKTERI):
     return "\n\n".join(parcalar)[:sinir]
 
 
+def _kaynakta_olmayan(ad, kaynak):
+    """Teshis: adin kaynakta gecmeyen sozcukleri (dt.ad_kaynakta ile ayni olcut)."""
+    ad = re.sub(r"[’'`´][^\s;,]*", "", ad.split("(")[0]).strip()
+    return [k for k in re.findall(r"[^\W\d_]{3,}", dt._kok(ad)) if k not in kaynak]
+
+
 def kaynaktaki_adlar(hucre, kaynak):
     """Hucredeki "; " ile ayrilmis adlardan kaynakta gecenler.
 
@@ -155,6 +161,39 @@ def kaynaktaki_adlar(hucre, kaynak):
     return sonuc
 
 
+def kaynak_adina_oturt(parca, adlar):
+    """Kaynakta aynen gecmeyen ad parcasinin icindeki, kaynaktan cikarilmis adlar ([(anahtar, gorunen)]) - kaynaktaki
+    yazimiyla, parcadaki sirayla.
+
+    09.12.2026: Model adi dogru okuyup yanina kaynakta o bicimde gecmeyen sozcuk ekleyince ("Tarık TANGUROĞLU atandı",
+    "... - Genel Müdür Yardımcısı") ad bütünüyle atiliyordu. Parcada kaynaktaki bir adin anahtari ("son ad soyad")
+    sozcuk olarak geciyorsa kaynaktaki ad yazilir. Yalniz kaynaktan cikarilmis adlar yazilabildigi icin uydurma ad
+    bu yoldan giremez.
+    """
+    def sozcukler(s):
+        return " %s " % " ".join(re.findall(r"[^\W\d_]+", s))
+
+    metin = sozcukler(dt._kok(parca))
+    bulunan = []
+    for anahtar, gorunen in adlar:
+        a = sozcukler(anahtar)
+        if len(a.split()) < 2 or a not in metin:
+            continue
+        # Kaynaktaki adin, parcada da aynen gecen en uzun sonu yazilir: "Büyükelçiliğine Gürsel DÖNMEZ" (kaynaktan
+        # yanlis cikarilmis on sozcuk) parcada "Gürsel DÖNMEZ atandı" ise "Gürsel DÖNMEZ"; "Prof. Dr." korunur.
+        kelimeler = gorunen.split()
+        for t in range(len(kelimeler), 0, -1):
+            aday = sozcukler(dt._kok(" ".join(kelimeler[-t:])))
+            if a in aday and aday in metin:
+                bulunan.append((metin.find(aday), " ".join(kelimeler[-t:])))
+                break
+    sonuc = []
+    for _, ad in sorted(bulunan):
+        if ad not in sonuc:
+            sonuc.append(ad)
+    return sonuc
+
+
 def atama_tamamla(tarih, metin, cagir):
     """Kaynaktaki atama adlarindan tabloda olmayanlari satir olarak ekler; baska hicbir yere dokunmaz."""
     for tur in range(1, ATAMA_TURU + 1):
@@ -163,7 +202,7 @@ def atama_tamamla(tarih, metin, cagir):
         adsiz = arsiv.adsiz_satirlar(bolum.group(2)) if bolum else []
         tablo_var = bool(bolum and len(re.findall(r"(?i)<tr[^>]*>(?=\s*<td)", bolum.group(2))) > len(adsiz))
         govde = dt._kok(dt.duz(bolum.group(2))) if bolum else ""
-        eksik = [gorunen for kok, gorunen in adlar if kok not in govde]
+        eksik = [gorunen for kok, gorunen in adlar if not dt.ad_tabloda(kok, govde)]
         if tablo_var and (len(eksik) < 3 or len(eksik) < 0.1 * max(1, len(adlar))):
             return metin
         kaynak = _atama_kaynagi(tarih)
@@ -192,13 +231,23 @@ def atama_tamamla(tarih, metin, cagir):
         # Kaynakta gecmeyen ad (OCR'dan "duzeltilmis" ya da uydurma) satirdan cikarilir; tabloda zaten olan atlanir
         kaynak_kok = dt.kaynak_metni(tarih)[0]
         var_olan = {dt._kok(dt.duz(r)) for r in mevcut}
-        temiz, atilan = [], 0
+        temiz, atilan, atilan_ornek, oturan = [], 0, [], 0
         for r in satirlar:
             hucre = [dt.duz(h) for h in re.findall(r"(?is)<td[^>]*>(.*?)</td>", r)]
             yeni, eski = hucre[2], hucre[1]
             if not arsiv.BOS_HUCRE.match(yeni):
-                kalan = kaynaktaki_adlar(yeni, kaynak_kok)
-                atilan += len([a for a in yeni.split(";") if a.strip()]) - len(kalan)
+                kalan = []
+                for parca in (a.strip() for a in yeni.split(";")):
+                    if not parca:
+                        continue
+                    bulunan = kaynaktaki_adlar(parca, kaynak_kok)
+                    if not bulunan:
+                        bulunan = kaynak_adina_oturt(parca, adlar)
+                        oturan += len(bulunan)
+                    if not bulunan:
+                        atilan += 1
+                        atilan_ornek.append("%s (%s)" % (parca, ", ".join(_kaynakta_olmayan(parca, kaynak_kok)) or "?"))
+                    kalan += [b for b in bulunan if b not in kalan]
                 if not kalan:
                     continue
                 yeni = "; ".join(kalan)
@@ -213,8 +262,12 @@ def atama_tamamla(tarih, metin, cagir):
                 continue
             temiz.append(r)
             var_olan.add(dt._kok(dt.duz(r)))
+        if oturan:
+            print("[%s] kaynakta aynen geçmeyen %d ad kaynaktaki yazımıyla alındı" % (tarih, oturan))
         if atilan:
             print("[%s] kaynakla uyuşmayan %d ad ayıklandı" % (tarih, atilan))
+            # 09.12.2026: hangi adin hangi sozcugu kaynakta bulunamadi (atilmanin nedeni kayitta gorunsun)
+            print("[%s] ayıklanan adlardan örnek (kaynakta olmayan sözcük): %s" % (tarih, "; ".join(atilan_ornek[:8])))
         if not temiz:
             print("[%s] atama tamamlama: yeni satır gelmedi" % tarih)
             return metin

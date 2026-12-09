@@ -73,7 +73,7 @@ def gun_denetle(t):
     ozet = ham.decode("utf-8", "replace")
     bolum = re.search(r"(?is)<h2[^>]*>\s*Atamalar.*?</h2>(.*?)(?=<h2|\Z)", ozet)
     govde = denetle._kok(denetle.duz(bolum.group(1))) if bolum else ""
-    eksik = [gorunen for kok, gorunen in adlar if kok not in govde]
+    eksik = [gorunen for kok, gorunen in adlar if not denetle.ad_tabloda(kok, govde)]
     shutil.rmtree(klasor, ignore_errors=True)
     return {"madde": indirilen, "kaynak": len(adlar), "eksik": len(eksik), "ornek": eksik[:15], "iz": arsiv.ozet_izi(ham)}
 
