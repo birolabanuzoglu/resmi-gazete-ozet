@@ -4,6 +4,9 @@
    "deneme": 1,
    "son": "2026-12-09 19:24"
   },
+  "20110724": {
+   "kaynak": "tam"
+  },
   "20110725": {
    "deneme": 1,
    "kaynak": "tam",
@@ -20924,9 +20927,9 @@
    "duzeltme": 1,
    "duzeltme2": 1,
    "kaynak": "tam",
-   "parca": 8,
+   "parca": 7,
    "parca_iz": "59c8a0a22fc1",
-   "son": "2026-12-09 19:06"
+   "son": "2026-12-09 16:42"
   },
   "20220626": {
    "deneme": 1,
