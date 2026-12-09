@@ -36,6 +36,10 @@ YURURLUK_UZUNLUGU = 90
 # Bu kadar düzenlemesi olmayan "kurum ve kuruluşlar" rafları "Diğer kurumlar" rafına katılır;
 # arşiv doldukça kurum bu sayıyı geçince kendi rafını kazanır.
 EN_AZ_KURUM_RAFI = 3
+# GitHub (raw.githubusercontent.com) bir dosyanın metin olup olmadığına ilk 2 MB'ına bakarak karar verir. Bu sınır bir
+# Türkçe harfin baytlarını bölerse dosyayı ikili sayar ve sıkıştırmadan gönderir: uni.json 0,6 yerine 4,1 MB inerdi
+# (09.12.2026). _ikili gerekirse açılış parantezinden sonra 0-3 boşluk koyar; JSON'un anlamı değişmez.
+KESIM = 2 * 1024 * 1024
 
 G_CB = "Cumhurbaşkanlığı ve TBMM"
 G_BAK = "Bakanlıklar"
@@ -397,7 +401,12 @@ def uret(klasor=None):
 
 
 def _ikili(veri):
-    return (json.dumps(veri, ensure_ascii=False, separators=(",", ":")) + "\n").encode("utf-8")
+    ham = (json.dumps(veri, ensure_ascii=False, separators=(",", ":")) + "\n").encode("utf-8")
+    # KESIM'inci bayt bir harfin devam baytıysa (10xxxxxx) sınır harfi böler; baştaki boşluklar onu kaydırır
+    bosluk = 0
+    while len(ham) > KESIM and (ham[KESIM - bosluk] & 0xC0) == 0x80:
+        bosluk += 1
+    return ham[:1] + b" " * bosluk + ham[1:]
 
 
 def _yaz(yol, icerik):
