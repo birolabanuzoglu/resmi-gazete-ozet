@@ -438,8 +438,17 @@ def main() -> int:
                 # maddeler) tamamlanir. Sonuc alinamazsa eski ozet oldugu gibi kalir.
                 if eski_ozet is not None:
                     eski_metin = eski_ozet.decode("utf-8", "replace").replace("\r\n", "\n")
-                    yeni_metin = tamamla.eksikleri_tamamla(
-                        tarih, eski_metin, parca_cagir)
+                    kesinti = None
+                    try:
+                        yeni_metin = tamamla.eksikleri_tamamla(
+                            tarih, eski_metin, parca_cagir)
+                    except Exception as exc:
+                        # 09.12.2026: hata onceki cagrilarla eklenip denetimden gecmis parcalardan sonra geldiyse once o
+                        # kisim yayimlanir, sonra hata asagida her zamanki gibi ele alinir (evren_arsiv.py ile ayni).
+                        yeni_metin, kesinti = tamamla.kismi_metin(exc), exc
+                        if yeni_metin is None:
+                            raise
+                        print(f"[{tarih}] tamamlama yarıda kaldı; o ana kadar eklenen kısım yayımlanıyor")
                     if yeni_metin == eski_metin:
                         geri_al(hedef_html, eski_ozet)
                         print(f"[{tarih}] eksik parça tamamlanamadı; özet olduğu gibi kaldı")
@@ -456,6 +465,9 @@ def main() -> int:
                         return 1
                     tamamlanan += 1
                     print(f"Bu turda tamamlanan: {tamamlanan}/{hedef_adet} (yalnız eksik parça)")
+                    if kesinti is not None:
+                        eski_ozet = hedef_html.read_bytes()  # yayimlanan hal: asagidaki geri_al bunu yazar, yayin bozulmaz
+                        raise kesinti
                     gun_basarili = True
                     break
                 if tamamla.baskasi_yazdi(tarih, None):

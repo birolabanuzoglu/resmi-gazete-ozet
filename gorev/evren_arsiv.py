@@ -565,8 +565,18 @@ def main() -> int:
             # maddeler) tamamlanir. Sonuc alinamazsa eski ozet oldugu gibi kalir.
             if eski_ozet is not None:
                 eski_metin = eski_ozet.decode("utf-8", "replace").replace("\r\n", "\n")
-                yeni_metin = tamamla.eksikleri_tamamla(
-                    tarih, eski_metin, parca_cagir)
+                kesinti = None
+                try:
+                    yeni_metin = tamamla.eksikleri_tamamla(
+                        tarih, eski_metin, parca_cagir)
+                except Exception as exc:
+                    # 09.12.2026: hata (yogunluk, kota) onceki turlarda eklenip denetimden gecmis satirlardan sonra
+                    # geldiyse once o kisim yayimlanir, sonra hata asagida her zamanki gibi ele alinir. Eskiden hepsi
+                    # geri aliniyordu.
+                    yeni_metin, kesinti = tamamla.kismi_metin(exc), exc
+                    if yeni_metin is None:
+                        raise
+                    print(f"[{tarih}] tamamlama yarıda kaldı; o ana kadar eklenen kısım yayımlanıyor")
                 if yeni_metin == eski_metin:
                     geri_al(hedef_html, eski_ozet)
                     print(f"[{tarih}] eksik parça tamamlanamadı; özet olduğu gibi kaldı")
@@ -581,6 +591,9 @@ def main() -> int:
                     return 1
                 tamamlanan += 1
                 print(f"Bu turda tamamlanan: {tamamlanan}/{hedef_adet} (yalnız eksik parça)")
+                if kesinti is not None:
+                    eski_ozet = hedef_html.read_bytes()  # yayimlanan hal: asagidaki geri_al bunu yazar, yayin bozulmaz
+                    raise kesinti
                 continue
             if tamamla.baskasi_yazdi(tarih, None):
                 print(f"[{tarih}] başka bir tur zaten yayımladı; atlandı")
@@ -649,6 +662,8 @@ def main() -> int:
                 try:
                     html_icerik = tamamla.eksikleri_tamamla(tarih, html_icerik, parca_cagir)
                 except (GeciciApiHatasi, GunlukKotaDolduHatasi) as exc:
+                    # 09.12.2026: hatadan once eklenip denetimden gecmis tamamlama parcalari da yayimlanir
+                    html_icerik = tamamla.kismi_metin(exc) or html_icerik
                     print(f"[{tarih}] tamamlama sonraya kaldı: {str(exc)[:120]}")
                     hedef_html.write_text(html_icerik, encoding="utf-8")
 

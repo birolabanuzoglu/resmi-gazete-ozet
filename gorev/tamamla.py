@@ -12,7 +12,8 @@ Her adimdan sonra denetim yapilir; adim yeni bir HATA getirirse geri alinir. Hic
 gibi kalir ve yayin yapilmaz.
 
 Evren, Gemini ve Karinca betikleri kullanir. cagir(sistem, istem) -> metin: modele tek istek gonderen islev;
-API/kota hatalari cagirana aynen gecer (ozet dosyasini o geri alir).
+API/kota hatalari cagirana aynen gecer (ozet dosyasini o geri alir). 09.12.2026: hatadan once denetimden gecip eklenen
+parcalar istisnada kalir (kismi_metin); cagiran once onlari yayimlar.
 """
 import html
 import os
@@ -69,6 +70,11 @@ def _hatalar(tarih, metin):
     return set(dt.denetle(tarih, True)[0])
 
 
+# 09.12.2026: gune gore denetimden gecip kabul edilen son metin. Sonraki bir cagri hata verirse (yogunluk, kota) o ana
+# kadar eklenenler kaybolmasin diye eksikleri_tamamla bunu istisnaya ekler (kismi_metin).
+_SON_KABUL = {}
+
+
 def _kabul(tarih, onceki, aday, ad):
     """aday metin yeni bir denetim hatasi getirmiyorsa aday, getiriyorsa onceki."""
     eski = _hatalar(tarih, onceki)
@@ -77,6 +83,7 @@ def _kabul(tarih, onceki, aday, ad):
         print("[%s] %s denetimden geçmedi, geri alındı: %s" % (tarih, ad, "; ".join(sorted(yeni))[:300]))
         _yaz(tarih, onceki)
         return onceki
+    _SON_KABUL[tarih] = aday
     return aday
 
 
@@ -431,12 +438,29 @@ def eksikleri_tamamla(tarih, metin, cagir):
     """Ozetin yalniz eksik parcalarini tamamlar; yeni metni dondurur (degisiklik yoksa ayni metin).
 
     Dosya donuste bu metni icerir. Cagirma hatasinda (kota, ag) istisna gecer; dosyayi cagiran geri alir.
+    09.12.2026: hata, onceki cagrilarla eklenip denetimden gecmis parcalardan sonra gelirse (ornegin 2. turda yogunluk)
+    o ana kadar kabul edilen metin dosyaya yazilir ve istisnaya eklenir; cagiran kismi_metin(exc) ile alip yayimlar.
+    Eskiden bu parcalar gunle birlikte geri aliniyordu (14.08.2025'e iki calismada eklenen 52 ve 25 satir kayboldu).
     """
-    metin = metin.replace("\r\n", "\n")
-    # 09.12.2026: atama_eksik'e bakilmaz; uzun suren tur kapsam dosyalarini basta okuyup bellekte tuttugu icin sonradan
-    # eklenen gunler "eksik degil" sanilip atlaniyordu. atama_tamamla zaten kaynaktaki adlara bakar, eksik yoksa cagri yapmaz.
-    metin = atama_tamamla(tarih, metin, cagir)
-    metin = madde_tamamla(tarih, metin, cagir)
-    metin = ust_tamamla(tarih, metin, cagir)
+    metin = girdi = metin.replace("\r\n", "\n")
+    _SON_KABUL[tarih] = girdi
+    try:
+        # 09.12.2026: atama_eksik'e bakilmaz; uzun suren tur kapsam dosyalarini basta okuyup bellekte tuttugu icin sonradan
+        # eklenen gunler "eksik degil" sanilip atlaniyordu. atama_tamamla zaten kaynaktaki adlara bakar, eksik yoksa cagri yapmaz.
+        metin = atama_tamamla(tarih, metin, cagir)
+        metin = madde_tamamla(tarih, metin, cagir)
+        metin = ust_tamamla(tarih, metin, cagir)
+    except Exception as exc:
+        son = _SON_KABUL.pop(tarih, girdi)
+        if son != girdi:
+            exc.kismi = son
+            _yaz(tarih, son)
+        raise
+    _SON_KABUL.pop(tarih, None)
     _yaz(tarih, metin)
     return metin
+
+
+def kismi_metin(exc):
+    """eksikleri_tamamla yarida kaldiysa o ana kadar denetimden gecip eklenen metin; hic ilerleme yoksa None."""
+    return getattr(exc, "kismi", None)
