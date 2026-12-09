@@ -80,7 +80,8 @@ ATAMA_SINIRI = 2  # 05.12.2026: eksik atamali gun en cok bu kadar yeniden secili
 # (gorev/tamamla.py). Secim sayaci "parca", secildigi andaki ozet izi "parca_iz". Eski sayaclar (duzeltme,
 # duzeltme2, atama3) gecmis kayittir, secimde kullanilmaz. Gun en cok PARCA_SINIRI kez secilir.
 PARCA_SINIRI = 2
-ATAMA_PARCA_SINIRI = 5  # 09.12.2026: eksik atamali gunler; ilk haklari tamamla.py'deki hatalarla bosa gitmisti
+ATAMA_PARCA_SINIRI = 8  # 09.12.2026: eksik atamali gunler; ilk haklari tamamla.py'deki hatalarla bosa gitmisti.
+# 09.12.2026 (2): 5'ten 8'e: dogru okunan adlarin atilmasi duzeltildi; hakki biten gunler 3 kez daha denensin.
 ATAMALAR_BOLUMU = re.compile(r"<h2>\s*Atamalar\s*</h2>(.*?)(?=<h2|\Z)", re.S | re.I)
 
 
