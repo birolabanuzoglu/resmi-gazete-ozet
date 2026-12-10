@@ -1313,7 +1313,10 @@
    "kaynak": "tam"
   },
   "20110730": {
-   "kaynak": "tam"
+   "kaynak": "tam",
+   "parca": 1,
+   "parca_iz": "90059b43790c",
+   "son": "2026-12-10 07:50"
   },
   "20110731": {
    "deneme": 1,
