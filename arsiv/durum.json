@@ -12,7 +12,9 @@
    "kaynak": "kisa"
   },
   "20101001": {
-   "kaynak": "tam"
+   "deneme": 1,
+   "kaynak": "tam",
+   "son": "2026-12-10 08:21"
   },
   "20101002": {
    "deneme": 1,
