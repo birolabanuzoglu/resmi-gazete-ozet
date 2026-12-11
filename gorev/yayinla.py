@@ -28,7 +28,7 @@ def git(*args, check=True, capture=False):
     return subprocess.run(["git", "-C", KOK] + list(args), check=check, capture_output=capture, text=True)
 
 
-def gonder_dene(hedef, deneme=6, tarih=None):
+def gonder_dene(hedef, deneme=15, tarih=None):  # 11.12.2026: 6 -> 15 (20 paralel tur push yarisinda kaybediyordu)
     """HEAD'i hedef dala gonderir; baska bir is ayni anda gonderdiyse (reddedildi) rebase edip yeniden dener.
 
     Uretilen dizin dosyalari (index.json, arama*) ve durum.json cakisirsa uzaktaki surum alinir, dizin
@@ -41,7 +41,7 @@ def gonder_dene(hedef, deneme=6, tarih=None):
             return True
         if sira == deneme:
             break
-        time.sleep(random.uniform(2, 9))
+        time.sleep(random.uniform(2, 9) + min(sira, 8) * random.uniform(1, 3))
         if git("fetch", "-q", "origin", hedef, check=False).returncode != 0:
             continue
         if git("rebase", "--autostash", "-X", "ours", "FETCH_HEAD", check=False).returncode != 0:

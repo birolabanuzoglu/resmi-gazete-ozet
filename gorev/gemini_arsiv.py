@@ -310,7 +310,7 @@ def main() -> int:
         indir_ilk = indir_cikti.splitlines()[0].strip() if indir_cikti else ""
         print(f"[indir.py {tarih}] {indir_ilk}")
 
-        if indir_ilk == "ZATEN_VAR":
+        if indir_ilk.startswith("ZATEN_VAR"):  # 11.12.2026: cikti "ZATEN_VAR <tarih>" bicimindedir
             continue
         if indir_ilk == "YAYINLANMADI":
             calistir([sys.executable, "gorev/arsiv.py", "hata", tarih, "sayı bulunamadı"])
